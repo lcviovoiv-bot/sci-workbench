@@ -1,0 +1,5 @@
+- id: ui-brand-official
+  disabled: true
+- insert:
+    - id: sci-brand
+      name: '@sci-workbench/dsh-brand'

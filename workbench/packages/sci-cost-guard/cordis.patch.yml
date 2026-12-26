@@ -1,0 +1,9 @@
+- insert:
+    - id: sci-cost-guard
+      name: '@sci-workbench/dsh-cost-guard'
+      config:
+        maxStepsPerTurn: 12
+        maxToolCallsPerTurn: 25
+        maxEstimatedTokensPerSession: 120000
+        softWarningRatio: 0.75
+        creditRatePer1kTokens: 1

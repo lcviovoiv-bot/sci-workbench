@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Research Budget Guard",
+    "description": "Caps per-turn reasoning steps, tool calls, and estimated session tokens/credits, with a read-only sci_budget_status tool."
+  }
+}

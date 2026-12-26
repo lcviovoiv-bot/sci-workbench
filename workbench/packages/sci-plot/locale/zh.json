@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "顶刊科研绘图工作台",
+    "description": "内置 Nature/Science/Cell/ACS/IEEE 配色规范，导出矢量 SVG、可复现 Python 脚本与 SHA-256 溯源清单。"
+  }
+}

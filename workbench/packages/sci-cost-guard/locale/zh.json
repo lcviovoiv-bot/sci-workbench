@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "课题组算力熔断守卫",
+    "description": "限制单轮推理步数、工具调用次数与会话估算 Token/点数上限，并提供只读 sci_budget_status 查询工具。"
+  }
+}

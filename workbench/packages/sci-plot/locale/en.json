@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Publication Plotting Studio",
+    "description": "Generates Nature/Science/Cell/ACS/IEEE-styled vector SVG figures with standalone reproducible Python scripts and SHA-256 provenance."
+  }
+}

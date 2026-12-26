@@ -1,0 +1,325 @@
+/**
+ * Budget and runaway-loop guard plugin for SciWorkbench.
+ * Enforces per-turn step caps, per-turn tool-call caps, and session token/credit caps
+ * via `agent/pre-step`, `tools/pre-execute`, and `session/event`, and exposes a
+ * read-only `sci_budget_status` tool for transparency.
+ */
+
+export const name = 'sci-cost-guard'
+export const inject = ['tools']
+
+export const DEFAULT_CONFIG = Object.freeze({
+  maxStepsPerTurn: 12,
+  maxToolCallsPerTurn: 25,
+  maxEstimatedTokensPerSession: 120000,
+  softWarningRatio: 0.75,
+  creditRatePer1kTokens: 1,
+})
+
+function assertPositiveInt(value, field) {
+  if (!Number.isInteger(value) || value < 1) {
+    throw new Error(`sci-cost-guard: "${field}" must be a positive integer (received ${JSON.stringify(value)})`)
+  }
+  return value
+}
+
+function assertPositiveNumber(value, field) {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) {
+    throw new Error(`sci-cost-guard: "${field}" must be a positive finite number (received ${JSON.stringify(value)})`)
+  }
+  return value
+}
+
+function assertRatio(value, field) {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0 || value >= 1) {
+    throw new Error(`sci-cost-guard: "${field}" must be strictly between 0 and 1 (received ${JSON.stringify(value)})`)
+  }
+  return value
+}
+
+/**
+ * Validate and normalize plugin configuration (fails loud on invalid values).
+ * @param {object} raw - Raw plugin configuration.
+ */
+export function resolveConfig(raw = {}) {
+  if (raw === null || typeof raw !== 'object') {
+    throw new Error('sci-cost-guard: config must be an object')
+  }
+  const merged = { ...DEFAULT_CONFIG, ...raw }
+  return Object.freeze({
+    maxStepsPerTurn: assertPositiveInt(merged.maxStepsPerTurn, 'maxStepsPerTurn'),
+    maxToolCallsPerTurn: assertPositiveInt(merged.maxToolCallsPerTurn, 'maxToolCallsPerTurn'),
+    maxEstimatedTokensPerSession: assertPositiveInt(merged.maxEstimatedTokensPerSession, 'maxEstimatedTokensPerSession'),
+    softWarningRatio: assertRatio(merged.softWarningRatio, 'softWarningRatio'),
+    creditRatePer1kTokens: assertPositiveNumber(merged.creditRatePer1kTokens, 'creditRatePer1kTokens'),
+  })
+}
+
+function estimateCredits(tokens, creditRatePer1kTokens) {
+  return Math.round(((tokens / 1000) * creditRatePer1kTokens) * 1000) / 1000
+}
+
+/**
+ * Pure per-agent budget tracker used by the plugin and unit tests.
+ * @param {object} rawConfig - Optional config overrides.
+ */
+export function createBudgetTracker(rawConfig = {}) {
+  const config = resolveConfig(rawConfig)
+  const states = new WeakMap()
+
+  function stateOf(agent) {
+    let state = states.get(agent)
+    if (!state) {
+      state = {
+        turnSteps: 0,
+        turnToolCalls: 0,
+        totalSteps: 0,
+        totalToolCalls: 0,
+        warnedSoftCap: false,
+      }
+      states.set(agent, state)
+    }
+    return state
+  }
+
+  function resetTurn(agent) {
+    if (!agent) return
+    const state = stateOf(agent)
+    state.turnSteps = 0
+    state.turnToolCalls = 0
+  }
+
+  function checkPreStep(agent, estimatedTokens = 0) {
+    const state = stateOf(agent)
+    const safeTokens = (typeof estimatedTokens === 'number' && Number.isFinite(estimatedTokens) && estimatedTokens >= 0)
+      ? Math.round(estimatedTokens)
+      : 0
+
+    if (state.turnSteps >= config.maxStepsPerTurn) {
+      return {
+        allowed: false,
+        code: 'MAX_STEPS_EXCEEDED',
+        reason: `已达到单轮最大推理步数上限（${config.maxStepsPerTurn} 步），为避免课题组算力浪费已自动暂停。请缩小任务范围或发起新对话继续。`,
+        snapshot: snapshotOf(agent, safeTokens),
+      }
+    }
+
+    if (safeTokens >= config.maxEstimatedTokensPerSession) {
+      const credits = estimateCredits(safeTokens, config.creditRatePer1kTokens)
+      const capCredits = estimateCredits(config.maxEstimatedTokensPerSession, config.creditRatePer1kTokens)
+      return {
+        allowed: false,
+        code: 'MAX_TOKENS_EXCEEDED',
+        reason: `当前会话估算用量已达 ${safeTokens} tokens（约 ${credits} 点），超过上限 ${config.maxEstimatedTokensPerSession} tokens（约 ${capCredits} 点），已触发费用熔断。`,
+        snapshot: snapshotOf(agent, safeTokens),
+      }
+    }
+
+    state.turnSteps += 1
+    state.totalSteps += 1
+
+    let warning = null
+    if (!state.warnedSoftCap && safeTokens >= Math.floor(config.maxEstimatedTokensPerSession * config.softWarningRatio)) {
+      state.warnedSoftCap = true
+      warning = `软预警：会话估算用量已达 ${safeTokens}/${config.maxEstimatedTokensPerSession} tokens（>= ${Math.round(config.softWarningRatio * 100)}%）。`
+    }
+
+    return {
+      allowed: true,
+      warning,
+      snapshot: snapshotOf(agent, safeTokens),
+    }
+  }
+
+  function checkPreTool(agent, toolName, isNested = false) {
+    if (!agent || isNested || toolName === 'sci_budget_status') {
+      return { allowed: true }
+    }
+    const state = stateOf(agent)
+    if (state.turnToolCalls >= config.maxToolCallsPerTurn) {
+      return {
+        allowed: false,
+        code: 'MAX_TOOL_CALLS_EXCEEDED',
+        reason: `已达到单轮最大工具调用次数上限（${config.maxToolCallsPerTurn} 次），为防止死循环耗尽额度已拒绝调用 "${toolName}"。`,
+      }
+    }
+    state.turnToolCalls += 1
+    state.totalToolCalls += 1
+    return { allowed: true }
+  }
+
+  function snapshotOf(agent, estimatedTokens = 0) {
+    const state = agent ? stateOf(agent) : {
+      turnSteps: 0,
+      turnToolCalls: 0,
+      totalSteps: 0,
+      totalToolCalls: 0,
+    }
+    const safeTokens = (typeof estimatedTokens === 'number' && Number.isFinite(estimatedTokens) && estimatedTokens >= 0)
+      ? Math.round(estimatedTokens)
+      : 0
+    const estimatedCredits = estimateCredits(safeTokens, config.creditRatePer1kTokens)
+    const maxCredits = estimateCredits(config.maxEstimatedTokensPerSession, config.creditRatePer1kTokens)
+    const remainingTokens = Math.max(0, config.maxEstimatedTokensPerSession - safeTokens)
+    return {
+      turnSteps: state.turnSteps,
+      maxStepsPerTurn: config.maxStepsPerTurn,
+      remainingStepsThisTurn: Math.max(0, config.maxStepsPerTurn - state.turnSteps),
+      turnToolCalls: state.turnToolCalls,
+      maxToolCallsPerTurn: config.maxToolCallsPerTurn,
+      remainingToolCallsThisTurn: Math.max(0, config.maxToolCallsPerTurn - state.turnToolCalls),
+      totalSteps: state.totalSteps,
+      totalToolCalls: state.totalToolCalls,
+      estimatedTokens: safeTokens,
+      maxEstimatedTokensPerSession: config.maxEstimatedTokensPerSession,
+      remainingEstimatedTokens: remainingTokens,
+      estimatedCredits,
+      maxCredits,
+      remainingCredits: Math.max(0, Math.round((maxCredits - estimatedCredits) * 1000) / 1000),
+      softWarningThresholdTokens: Math.floor(config.maxEstimatedTokensPerSession * config.softWarningRatio),
+    }
+  }
+
+  return {
+    config,
+    resetTurn,
+    checkPreStep,
+    checkPreTool,
+    snapshotOf,
+  }
+}
+
+function measureEstimatedTokens(ctx, agent) {
+  if (!agent?.session) return 0
+  try {
+    const meter = typeof ctx.get === 'function' ? ctx.get('tokenMeter') : ctx.tokenMeter
+    if (meter && typeof meter.measure === 'function') {
+      const result = meter.measure(agent.session)
+      if (result && typeof result.totalTokens === 'number' && Number.isFinite(result.totalTokens)) {
+        return result.totalTokens
+      }
+    }
+  } catch {
+    // tokenMeter is optional; fall back to 0 when unavailable or session is uninitialized.
+  }
+  return 0
+}
+
+function formatBudgetText(snapshot) {
+  return [
+    'SciWorkbench 算力预算状态：',
+    `- 本轮步数：${snapshot.turnSteps} / ${snapshot.maxStepsPerTurn}（剩余 ${snapshot.remainingStepsThisTurn}）`,
+    `- 本轮工具调用：${snapshot.turnToolCalls} / ${snapshot.maxToolCallsPerTurn}（剩余 ${snapshot.remainingToolCallsThisTurn}）`,
+    `- 会话估算用量：${snapshot.estimatedTokens} / ${snapshot.maxEstimatedTokensPerSession} tokens（剩余 ${snapshot.remainingEstimatedTokens}）`,
+    `- 估算算力点数：${snapshot.estimatedCredits} / ${snapshot.maxCredits} 点（剩余 ${snapshot.remainingCredits} 点）`,
+    `- 累计步数 / 工具调用：${snapshot.totalSteps} / ${snapshot.totalToolCalls}`,
+  ].join('\n')
+}
+
+export function apply(ctx, rawConfig = {}) {
+  const tracker = createBudgetTracker(rawConfig)
+
+  ctx.on('session/event', (session, event) => {
+    if (!event || event.type !== 'turn/start') return
+    const agents = typeof ctx.get === 'function' ? ctx.get('agents') : ctx.agents
+    const agent = agents && typeof agents.get === 'function' && session?.id
+      ? agents.get(session.id)
+      : undefined
+    if (agent) {
+      tracker.resetTurn(agent)
+    }
+  })
+
+  ctx.on('agent/pre-step', async (payload, next) => {
+    const agent = payload?.agent
+    if (agent) {
+      const estimatedTokens = measureEstimatedTokens(ctx, agent)
+      const check = tracker.checkPreStep(agent, estimatedTokens)
+      if (!check.allowed) {
+        console.warn(`[sci-cost-guard] ${check.code}: ${check.reason}`)
+        return { kind: 'reject' }
+      }
+      if (check.warning) {
+        console.warn(`[sci-cost-guard] ${check.warning}`)
+      }
+    }
+    return next()
+  })
+
+  ctx.on('tools/pre-execute', async (exec, next) => {
+    const check = tracker.checkPreTool(exec?.agent, exec?.name, exec?.parent !== undefined)
+    if (!check.allowed) {
+      console.warn(`[sci-cost-guard] ${check.code}: ${check.reason}`)
+      return {
+        kind: 'deny',
+        reason: check.reason,
+      }
+    }
+    return next()
+  })
+
+  ctx.tools.register({
+    name: 'sci_budget_status',
+    description: 'Inspect current SciWorkbench session quota and budget guard limits (steps, tool calls, estimated tokens, and estimated credits). Read-only and free of budget count.',
+    parameters: {
+      type: 'object',
+      properties: {},
+      additionalProperties: false,
+    },
+    output: {
+      schema: {
+        type: 'object',
+        properties: {
+          turnSteps: { type: 'integer' },
+          maxStepsPerTurn: { type: 'integer' },
+          remainingStepsThisTurn: { type: 'integer' },
+          turnToolCalls: { type: 'integer' },
+          maxToolCallsPerTurn: { type: 'integer' },
+          remainingToolCallsThisTurn: { type: 'integer' },
+          totalSteps: { type: 'integer' },
+          totalToolCalls: { type: 'integer' },
+          estimatedTokens: { type: 'integer' },
+          maxEstimatedTokensPerSession: { type: 'integer' },
+          remainingEstimatedTokens: { type: 'integer' },
+          estimatedCredits: { type: 'number' },
+          maxCredits: { type: 'number' },
+          remainingCredits: { type: 'number' },
+          softWarningThresholdTokens: { type: 'integer' },
+        },
+        required: [
+          'turnSteps',
+          'maxStepsPerTurn',
+          'remainingStepsThisTurn',
+          'turnToolCalls',
+          'maxToolCallsPerTurn',
+          'remainingToolCallsThisTurn',
+          'totalSteps',
+          'totalToolCalls',
+          'estimatedTokens',
+          'maxEstimatedTokensPerSession',
+          'remainingEstimatedTokens',
+          'estimatedCredits',
+          'maxCredits',
+          'remainingCredits',
+          'softWarningThresholdTokens',
+        ],
+        additionalProperties: false,
+      },
+      render: (_args, value) => [{ type: 'text', text: formatBudgetText(value) }],
+    },
+    presentCall: () => ({
+      card: 'generic',
+      title: 'Check research budget status',
+      kind: 'read',
+    }),
+    presentResult: (_args, { content, isError }) => ({
+      card: 'generic',
+      title: isError ? 'Budget status unavailable' : 'Research budget status',
+      content,
+    }),
+    async execute(_args, exec) {
+      const estimatedTokens = measureEstimatedTokens(ctx, exec?.agent)
+      return tracker.snapshotOf(exec?.agent, estimatedTokens)
+    },
+  })
+}
