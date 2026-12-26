@@ -1,0 +1,180 @@
+{
+  "format": 1,
+  "title": {
+    "en": "SciWorkbench Research Plugin Market",
+    "zh": "SciWorkbench 科研插件市场"
+  },
+  "description": {
+    "en": "Modular scientific analysis, publication plotting, and lab quota plugins for university research groups.",
+    "zh": "面向高校课题组的模块化科研分析、顶刊绘图与算力管控插件市场。"
+  },
+  "metadata": {
+    "categories": {
+      "general-science": {
+        "title": { "en": "General Science", "zh": "泛科研通用" }
+      },
+      "lab-ops": {
+        "title": { "en": "Lab Management", "zh": "课题组管控" }
+      },
+      "bioinformatics": {
+        "title": { "en": "Bioinformatics", "zh": "生信组学" }
+      },
+      "chemistry": {
+        "title": { "en": "Chemistry & Spectra", "zh": "化学波谱" }
+      }
+    },
+    "labels": {
+      "commercial-safe": {
+        "title": { "en": "Commercial Safe (MIT/Apache)", "zh": "商用安全协议" }
+      },
+      "academic-byod": {
+        "title": { "en": "Academic BYOD", "zh": "学术自备数据" }
+      },
+      "reproducible": {
+        "title": { "en": "SHA-256 Reproducible", "zh": "SHA-256 可复现" }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "@sci-workbench/dsh-sci-plot",
+      "title": {
+        "en": "Publication Plotting Studio",
+        "zh": "顶刊科研绘图工作台"
+      },
+      "description": {
+        "en": "Nature/Science/Cell/ACS/IEEE styled vector SVG figures with standalone reproducible Python scripts and SHA-256 provenance.",
+        "zh": "内置 Nature/Science/Cell/ACS/IEEE 配色与排版规范，输出矢量 SVG、可复现 Python 脚本与 SHA-256 溯源清单。"
+      },
+      "icon": "icons/sci-plot.svg",
+      "author": "SciWorkbench Team",
+      "homepage": "https://github.com/lcviovoiv-bot/sci-workbench",
+      "repository": {
+        "url": "https://github.com/lcviovoiv-bot/sci-workbench",
+        "directory": "workbench/packages/sci-plot"
+      },
+      "metadata": {
+        "category": "general-science",
+        "labels": ["commercial-safe", "reproducible"]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798254800,
+          "engines": { "dsh": ">=0.4.0-alpha.1" },
+          "source": {
+            "type": "git",
+            "url": "https://github.com/lcviovoiv-bot/sci-workbench",
+            "commit": "0d4d3ae43a4de9726521233a12940fe038d43907",
+            "path": "workbench/packages/sci-plot"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@sci-workbench/dsh-cost-guard",
+      "title": {
+        "en": "Research Budget Guard",
+        "zh": "课题组算力熔断守卫"
+      },
+      "description": {
+        "en": "Protects lab grants with per-turn step caps, tool-call caps, session token/credit limits, and sci_budget_status.",
+        "zh": "限制单轮推理步数、工具调用次数与会话估算 Token/点数上限，并提供只读 sci_budget_status 查询工具。"
+      },
+      "icon": "icons/sci-cost-guard.svg",
+      "author": "SciWorkbench Team",
+      "homepage": "https://github.com/lcviovoiv-bot/sci-workbench",
+      "repository": {
+        "url": "https://github.com/lcviovoiv-bot/sci-workbench",
+        "directory": "workbench/packages/sci-cost-guard"
+      },
+      "metadata": {
+        "category": "lab-ops",
+        "labels": ["commercial-safe"]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798254800,
+          "engines": { "dsh": ">=0.4.0-alpha.1" },
+          "source": {
+            "type": "git",
+            "url": "https://github.com/lcviovoiv-bot/sci-workbench",
+            "commit": "0d4d3ae43a4de9726521233a12940fe038d43907",
+            "path": "workbench/packages/sci-cost-guard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@sci-workbench/dsh-brand",
+      "title": {
+        "en": "SciWorkbench Branding",
+        "zh": "SciWorkbench 品牌壳层"
+      },
+      "description": {
+        "en": "Replaces sidebar mark, wordmark, hero headline, and browser title with SciWorkbench Research Studio.",
+        "zh": "将侧边栏徽标、首屏标题与页面标题切换为 SciWorkbench 科研智能工作台。"
+      },
+      "icon": "icons/sci-brand.svg",
+      "author": "SciWorkbench Team",
+      "homepage": "https://github.com/lcviovoiv-bot/sci-workbench",
+      "repository": {
+        "url": "https://github.com/lcviovoiv-bot/sci-workbench",
+        "directory": "workbench/packages/sci-brand"
+      },
+      "metadata": {
+        "category": "lab-ops",
+        "labels": ["commercial-safe"]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798254800,
+          "engines": { "dsh": ">=0.4.0-alpha.1" },
+          "source": {
+            "type": "git",
+            "url": "https://github.com/lcviovoiv-bot/sci-workbench",
+            "commit": "0d4d3ae43a4de9726521233a12940fe038d43907",
+            "path": "workbench/packages/sci-brand"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@sci-workbench/dsh-sci-profile",
+      "title": {
+        "en": "SciWorkbench Research Profile",
+        "zh": "SciWorkbench 科研工作台配置"
+      },
+      "description": {
+        "en": "Enables the default science agent preset, local plugin market index server, and Discover tab.",
+        "zh": "启用默认科研模式（science）、自定义科研插件索引服务与「发现」插件市场标签页。"
+      },
+      "icon": "icons/sci-profile.svg",
+      "author": "SciWorkbench Team",
+      "homepage": "https://github.com/lcviovoiv-bot/sci-workbench",
+      "repository": {
+        "url": "https://github.com/lcviovoiv-bot/sci-workbench",
+        "directory": "workbench/packages/sci-workbench-profile"
+      },
+      "metadata": {
+        "category": "general-science",
+        "labels": ["commercial-safe", "reproducible"]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798254800,
+          "engines": { "dsh": ">=0.4.0-alpha.1" },
+          "source": {
+            "type": "git",
+            "url": "https://github.com/lcviovoiv-bot/sci-workbench",
+            "commit": "0d4d3ae43a4de9726521233a12940fe038d43907",
+            "path": "workbench/packages/sci-workbench-profile"
+          }
+        }
+      ]
+    }
+  ]
+}
