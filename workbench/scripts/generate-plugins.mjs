@@ -448,7 +448,8 @@ function buildValidatorJs() {
  * Runtime parameter validator and security/compliance guardrails.
  */
 
-import { basename, isAbsolute, relative, resolve } from 'node:path'
+import { existsSync, lstatSync, readlinkSync, realpathSync } from 'node:fs'
+import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path'
 
 export const MIN_TIMEOUT_MS = 1000
 export const MAX_TIMEOUT_MS = 600000
@@ -519,6 +520,37 @@ export function validateSafePath(rawPath, fieldName) {
     const rel = relative(cwd, resolved)
     if (rel === '..' || rel.startsWith('../') || rel.startsWith('..\\\\')) {
       throw new ValidationError('PATH_TRAVERSAL', \`\${fieldName} escapes working directory\`)
+    }
+    const realCwd = realpathSync(cwd)
+    let probe = resolved
+    const suffixParts = []
+    while (true) {
+      let st = null
+      try {
+        st = lstatSync(probe)
+      } catch {
+        st = null
+      }
+      if (st !== null) {
+        if (st.isSymbolicLink() && !existsSync(probe)) {
+          const resolvedLink = resolve(dirname(probe), readlinkSync(probe))
+          const relLink = relative(realCwd, resolvedLink)
+          if (relLink === '..' || relLink.startsWith('../') || relLink.startsWith('..\\\\') || isAbsolute(relLink)) {
+            throw new ValidationError('PATH_TRAVERSAL', \`\${fieldName} escapes working directory via symlink\`)
+          }
+        }
+        break
+      }
+      const parent = dirname(probe)
+      if (parent === probe) break
+      suffixParts.unshift(basename(probe))
+      probe = parent
+    }
+    const realAncestor = existsSync(probe) ? realpathSync(probe) : probe
+    const realTarget = suffixParts.length > 0 ? join(realAncestor, ...suffixParts) : realAncestor
+    const relReal = relative(realCwd, realTarget)
+    if (relReal === '..' || relReal.startsWith('../') || relReal.startsWith('..\\\\') || isAbsolute(relReal)) {
+      throw new ValidationError('PATH_TRAVERSAL', \`\${fieldName} escapes working directory via symlink\`)
     }
   }
   return resolved
@@ -887,12 +919,14 @@ export async function executeAdapter(rawArgs = {}, options = {}) {
   }
 
   if (validated.action === 'byod_fetch') {
-    if (!validated.executeFetch) {
+    if (validated.dryRun || !validated.executeFetch) {
       return {
         ...base,
         status: 'planned',
         planSteps: fetchRecipe.commands,
-        notes: 'BYOD fetch recipe generated. Pass execute_fetch: true with an explicit output_dir to clone.',
+        notes: validated.dryRun
+          ? 'Dry-run BYOD fetch plan generated without creating directories or invoking git clone.'
+          : 'BYOD fetch recipe generated. Pass execute_fetch: true with an explicit output_dir to clone.',
       }
     }
     if (!fetchRecipe.cloneUrl) {

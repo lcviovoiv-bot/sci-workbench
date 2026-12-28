@@ -1495,7 +1495,7 @@ async function main() {
     `- **Authoritative Prior Catalog (Notion, snapshotted in \`workbench/inventory/seed-notion.json\`)**:`,
     `  - \`AI for Science 项目总表\` (\`425bfeee-e491-8130-a3a3-000b1e9ee9ab\`): **${seed.sources.master.rowCount}** raw rows`,
     `  - \`AI for Science 科研智能体\` (\`425bfeee-e491-8178-aa19-000b6db83fa0\`): **${seed.sources.agents.rowCount}** raw rows`,
-    '- **Cross-Table Merge, URL Verification & Global Web Research**: Deduplicated Notion rows (including resolving `GraphCast`/`GenCast`/`WeatherNext` monorepo overlaps, dead/404 GitHub links such as `google-deepmind/alphaproteo` and `google-deepmind/alphaqubit`, and results-only `google-deepmind/alphaproof-nexus-results`), merged **28** curated 2025–2026 global additions, and verified GitHub SPDX licenses via `gh api graphql` (`workbench/inventory/github-licenses-cache.json`).',
+    `- **Cross-Table Merge, URL Verification & Global Web Research**: Deduplicated Notion rows (including resolving \`GraphCast\`/\`GenCast\`/\`WeatherNext\` monorepo overlaps, dead/404 GitHub links such as \`google-deepmind/alphaproteo\` and \`google-deepmind/alphaqubit\`, and results-only \`google-deepmind/alphaproof-nexus-results\`), merged **${WEB_RESEARCH_ADDITIONS.length}** curated 2025–2026 global additions, and verified GitHub SPDX licenses via \`gh api graphql\` (\`workbench/inventory/github-licenses-cache.json\`).`,
     '',
     '## 2. Summary Statistics',
     '',
@@ -1559,7 +1559,9 @@ async function main() {
   console.log(JSON.stringify({ summary, outputs: [OUT_JSON_PATH, OUT_CSV_PATH, OUT_MD_PATH] }, null, 2))
 }
 
-main().catch((err) => {
-  console.error(err)
-  process.exit(1)
-})
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error(err)
+    process.exit(1)
+  })
+}

@@ -1,6 +1,6 @@
 # Global AI for Science (AI4S) Unified Inventory
 
-Generated: `2026-12-28T01:22:06.595Z` | Total Unique Projects: **704**
+Generated: `2026-12-28T01:39:15.211Z` | Total Unique Projects: **704**
 
 ## 1. Local Disk Discovery & Authoritative Sources Audit
 
@@ -8,7 +8,7 @@ Generated: `2026-12-28T01:22:06.595Z` | Total Unique Projects: **704**
 - **Authoritative Prior Catalog (Notion, snapshotted in `workbench/inventory/seed-notion.json`)**:
   - `AI for Science 项目总表` (`425bfeee-e491-8130-a3a3-000b1e9ee9ab`): **673** raw rows
   - `AI for Science 科研智能体` (`425bfeee-e491-8178-aa19-000b6db83fa0`): **54** raw rows
-- **Cross-Table Merge, URL Verification & Global Web Research**: Deduplicated Notion rows (including resolving `GraphCast`/`GenCast`/`WeatherNext` monorepo overlaps, dead/404 GitHub links such as `google-deepmind/alphaproteo` and `google-deepmind/alphaqubit`, and results-only `google-deepmind/alphaproof-nexus-results`), merged **28** curated 2025–2026 global additions, and verified GitHub SPDX licenses via `gh api graphql` (`workbench/inventory/github-licenses-cache.json`).
+- **Cross-Table Merge, URL Verification & Global Web Research**: Deduplicated Notion rows (including resolving `GraphCast`/`GenCast`/`WeatherNext` monorepo overlaps, dead/404 GitHub links such as `google-deepmind/alphaproteo` and `google-deepmind/alphaqubit`, and results-only `google-deepmind/alphaproof-nexus-results`), merged **27** curated 2025–2026 global additions, and verified GitHub SPDX licenses via `gh api graphql` (`workbench/inventory/github-licenses-cache.json`).
 
 ## 2. Summary Statistics
 

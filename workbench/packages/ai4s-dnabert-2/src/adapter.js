@@ -170,12 +170,14 @@ export async function executeAdapter(rawArgs = {}, options = {}) {
   }
 
   if (validated.action === 'byod_fetch') {
-    if (!validated.executeFetch) {
+    if (validated.dryRun || !validated.executeFetch) {
       return {
         ...base,
         status: 'planned',
         planSteps: fetchRecipe.commands,
-        notes: 'BYOD fetch recipe generated. Pass execute_fetch: true with an explicit output_dir to clone.',
+        notes: validated.dryRun
+          ? 'Dry-run BYOD fetch plan generated without creating directories or invoking git clone.'
+          : 'BYOD fetch recipe generated. Pass execute_fetch: true with an explicit output_dir to clone.',
       }
     }
     if (!fetchRecipe.cloneUrl) {
