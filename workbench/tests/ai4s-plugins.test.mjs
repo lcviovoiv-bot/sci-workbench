@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { execFile } from 'node:child_process'
 import { existsSync } from 'node:fs'
-import { mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readdir, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -1292,4 +1292,80 @@ test('validator enforces compliance gates and rejects shell injection, path trav
     () => boltzRun.execute({ action: 'byod_fetch', execute_fetch: true }, {}),
     err => err.code === 'OUTPUT_DIR_REQUIRED_FOR_FETCH',
   )
+})
+
+test('byod_fetch with execute_fetch and dry_run returns planned without creating output_dir', async () => {
+  const { run: boltzRun } = await loadPluginTools('ai4s-boltz-2')
+  const scratchRoot = await mkdtemp(join(tmpdir(), 'ai4s-dry-fetch-'))
+  const nonExistentOut = join(scratchRoot, 'nested', 'never-created-output')
+
+  try {
+    for (const signal of [undefined, AbortSignal.abort(new Error('dry_run ignores pre-aborted fetch'))]) {
+      const res = await boltzRun.execute(
+        {
+          action: 'byod_fetch',
+          execute_fetch: true,
+          dry_run: true,
+          output_dir: nonExistentOut,
+        },
+        signal ? { signal } : {},
+      )
+      assert.equal(res.status, 'planned')
+      assert.equal(res.dryRun, true)
+      assert.equal(res.action, 'byod_fetch')
+      assert.equal(res.outputDir, nonExistentOut)
+      assert.equal(existsSync(nonExistentOut), false)
+      assert.equal(existsSync(join(scratchRoot, 'nested')), false)
+      assert.deepEqual(validateJsonSchemaValue(boltzRun.output.schema, res, 'dryFetchRes'), [])
+    }
+  } finally {
+    await rm(scratchRoot, { recursive: true, force: true })
+  }
+})
+
+test('validator rejects relative symlink escapes outside cwd while allowing safe intra-cwd symlinks', async () => {
+  const { run: boltzRun } = await loadPluginTools('ai4s-boltz-2')
+  const tempCwd = await mkdtemp(join(tmpdir(), 'ai4s-symlink-cwd-'))
+  const outsideDir = await mkdtemp(join(tmpdir(), 'ai4s-symlink-out-'))
+  const prevCwd = process.cwd()
+
+  try {
+    const outsideFile = join(outsideDir, 'secret.txt')
+    await writeFile(outsideFile, 'outside-secret', 'utf8')
+    await symlink(outsideFile, join(tempCwd, 'escape-file.txt'))
+    await symlink(outsideDir, join(tempCwd, 'escape-dir'))
+    await symlink(join(outsideDir, 'dangling-outside.txt'), join(tempCwd, 'dangling-escape.txt'))
+
+    const insideFile = join(tempCwd, 'inside.txt')
+    await writeFile(insideFile, 'inside-safe', 'utf8')
+    await symlink('inside.txt', join(tempCwd, 'safe-link.txt'))
+    await mkdir(join(tempCwd, 'subdir'))
+    await symlink('../inside.txt', join(tempCwd, 'subdir', 'safe-nested-link.txt'))
+
+    process.chdir(tempCwd)
+
+    for (const escapePath of ['escape-file.txt', 'escape-dir/nonexistent.txt', 'dangling-escape.txt']) {
+      await assert.rejects(
+        () => boltzRun.execute({ action: 'plan', input_path: escapePath }, {}),
+        err => err.code === 'PATH_TRAVERSAL',
+        `expected PATH_TRAVERSAL for input_path=${escapePath}`,
+      )
+      await assert.rejects(
+        () => boltzRun.execute({ action: 'plan', output_dir: escapePath }, {}),
+        err => err.code === 'PATH_TRAVERSAL',
+        `expected PATH_TRAVERSAL for output_dir=${escapePath}`,
+      )
+    }
+
+    const expectedSha = createHash('sha256').update('inside-safe').digest('hex')
+    for (const safePath of ['safe-link.txt', 'subdir/safe-nested-link.txt']) {
+      const res = await boltzRun.execute({ action: 'plan', input_path: safePath }, {})
+      assert.equal(res.status, 'planned')
+      assert.equal(res.inputSha256, expectedSha)
+    }
+  } finally {
+    process.chdir(prevCwd)
+    await rm(tempCwd, { recursive: true, force: true })
+    await rm(outsideDir, { recursive: true, force: true })
+  }
 })
