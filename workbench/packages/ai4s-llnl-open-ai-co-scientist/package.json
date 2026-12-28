@@ -1,0 +1,22 @@
+{
+  "name": "@sci-workbench/dsh-ai4s-llnl-open-ai-co-scientist",
+  "version": "0.1.0",
+  "description": "[Commercial-Safe | MIT] LLNL Open AI Co-Scientist (Autonomous Scientific Agents - Co-Scientist 开源复现 / 轻量原型与 Gradio UI).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.4.0-alpha.1"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "BindCraft",
+    "description": "[商用安全集成 | MIT] 使用 AlphaFold2 反向传播、MPNN 和 PyRosetta 进行简单而准确的从头蛋白质结合剂设计流程，以实现自动化结合剂发现"
+  }
+}

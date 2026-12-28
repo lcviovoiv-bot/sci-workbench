@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MedRAG",
+    "description": "[学术自备与许可核验 | Unspecified] 系统性医学 RAG 工具包，用于通过 PubMed、StatPearls、教科书和维基百科进行问答，支持多个检索器、领域法学硕士和基准临床/生物医学 QA 的后续查询工作流程"
+  }
+}

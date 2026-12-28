@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ProtTrans",
+    "description": "[商用安全集成 | MIT] 使用 Transformer 架构在数千个 GPU 和 Google TPU 上训练的最先进的蛋白质预训练语言模型"
+  }
+}

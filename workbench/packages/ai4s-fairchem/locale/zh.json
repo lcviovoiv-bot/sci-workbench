@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "FAIRChem",
+    "description": "[学术自备与许可核验 | MIT (code) + CC-BY-NC-4.0 (weights)] Meta 针对材料/化学的全面 ML 生态系统，具有 118M+ DFT 计算，EquiformerV2 模型实现顶级 Matbench Discovery 性能"
+  }
+}

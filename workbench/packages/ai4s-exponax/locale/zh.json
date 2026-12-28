@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "exponax",
+    "description": "[商用安全集成 | MIT] 基于 JAX 和 Equinox 构建的高效可微分 n 维 PDE 求解器，提供 46 个以上带有傅里叶谱方法、指数时间差分的内置方程"
+  }
+}

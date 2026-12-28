@@ -1,0 +1,3 @@
+- insert:
+    - id: ai4s-chat2plot
+      name: '@sci-workbench/dsh-ai4s-chat2plot'

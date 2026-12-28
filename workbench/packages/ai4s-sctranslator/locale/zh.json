@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "scTranslator",
+    "description": "[学术自备与许可核验 | Unspecified] 预训练的大型生成模型以免比对方式将单细胞转录组翻译为蛋白质组，为 CITE-seq、空间 CITE-seq、REAP-seq 生成缺失的蛋白质丰度数据"
+  }
+}

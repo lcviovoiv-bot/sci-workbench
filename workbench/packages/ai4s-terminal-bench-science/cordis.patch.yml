@@ -1,0 +1,3 @@
+- insert:
+    - id: ai4s-terminal-bench-science
+      name: '@sci-workbench/dsh-ai4s-terminal-bench-science'

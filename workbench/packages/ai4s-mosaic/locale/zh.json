@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "mosaic",
+    "description": "[商用安全集成 | MIT] 复合目标蛋白质设计框架通过连续松弛序列空间上基于 JAX 的梯度优化集成了 Boltz、AlphaFold2、OpenFold3、ProteinMPNN 和 ESM，用于多属性结合剂设计"
+  }
+}

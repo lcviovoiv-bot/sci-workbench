@@ -1,0 +1,22 @@
+{
+  "name": "@sci-workbench/dsh-ai4s-openscientist",
+  "version": "0.1.0",
+  "description": "[Commercial-Safe | Apache-2.0] OpenScientist (General Science & Workbench - 自主科研工作台 / 隔离执行沙箱与数据分析闭环).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.4.0-alpha.1"
+  }
+}

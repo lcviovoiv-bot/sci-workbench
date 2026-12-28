@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "NanoResearch",
+    "description": "[商用安全集成 | MIT] 端到端自主人工智能研究引擎，通过将真实的计算实验分派到本地 GPU 或 SLURM 集群、收集实际结果、生成图形/表格，将想法转化为完整的 LaTeX 论文"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "exoplanet",
+    "description": "[商用安全集成 | MIT] 快速且可扩展的 MCMC 工具包，用于基于 PyMC 和 Aesara/JAX 构建的系外行星表征，为凌日光曲线、径向速度提供可微分的概率模型"
+  }
+}

@@ -1,0 +1,3 @@
+- insert:
+    - id: ai4s-rdkit
+      name: '@sci-workbench/dsh-ai4s-rdkit'

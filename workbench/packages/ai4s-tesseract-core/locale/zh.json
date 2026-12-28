@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Tesseract Core",
+    "description": "[商用安全集成 | Apache-2.0] 用于可微分科学计算的通用组件，将异构科学工具打包成具有自动生成模式、CLI/REST API/Python SDK 接口的独立、可移植、梯度传播组件"
+  }
+}

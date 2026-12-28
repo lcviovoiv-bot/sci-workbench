@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "torchdiffeq",
+    "description": "[商用安全集成 | MIT] 神经常微分方程的 PyTorch 实现"
+  }
+}

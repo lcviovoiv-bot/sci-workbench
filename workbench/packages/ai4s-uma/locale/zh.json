@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "UMA",
+    "description": "[学术自备与许可核验 | MIT (code) + FAIR Research License (Non-Commercial) (weights)] 原子通用模型：单一预训练的通用原子间势，在涵盖无机材料（OMat24、sAlex）和分子（OMol25）的 235M+ DFT 计算上联合训练"
+  }
+}

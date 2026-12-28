@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Helical",
+    "description": "[学术自备与许可核验 | AGPL-3.0] 跨基因组学和转录组学的最先进的预训练生物基础模型的统一框架，为 DNA、RNA 和单细胞模型（包括 Evo 2、Geneformer、scGPT）提供标准化接口和管道"
+  }
+}

@@ -1,0 +1,3 @@
+- insert:
+    - id: ai4s-llava-med
+      name: '@sci-workbench/dsh-ai4s-llava-med'

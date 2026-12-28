@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "braindecode",
+    "description": "[商用安全集成 | BSD-3-Clause] 用于解码 EEG、ECG 或 MEG 信号的深度学习软件，为脑机接口和认知神经科学研究提供标准化神经网络模型、预处理管道和评估工作流程"
+  }
+}

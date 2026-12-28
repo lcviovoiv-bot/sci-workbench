@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "PyDMD",
+    "description": "[商用安全集成 | MIT] 用于动态模式分解 (DMD) 及其变体（精确、增量、多分辨率 MR-DMD、高阶 HODMD、参数、BOP-DMD、DMD 控制和 DL-DMD 神经网络扩展）的 Python 包"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "StructEval",
+    "description": "[商用安全集成 | Apache-2.0] 用于通过基于渲染和视觉一致性检查来评估 LLM 生成的结构输出（Matplotlib、Vega、SVG、TikZ 和 Web UI 代码）的基准"
+  }
+}

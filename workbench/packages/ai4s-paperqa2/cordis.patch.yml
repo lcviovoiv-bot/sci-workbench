@@ -1,0 +1,3 @@
+- insert:
+    - id: ai4s-paperqa2
+      name: '@sci-workbench/dsh-ai4s-paperqa2'

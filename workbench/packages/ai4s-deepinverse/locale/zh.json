@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepInverse",
+    "description": "[商用安全集成 | BSD-3-Clause] PyTorch 库和基准，用于通过深度学习、统一即插即用、展开、扩散来解决成像反问题（MRI、CT、去模糊、修复、相位检索）"
+  }
+}

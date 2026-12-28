@@ -1,0 +1,3 @@
+- insert:
+    - id: ai4s-gpn-star
+      name: '@sci-workbench/dsh-ai4s-gpn-star'

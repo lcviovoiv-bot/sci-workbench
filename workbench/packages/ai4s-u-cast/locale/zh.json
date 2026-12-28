@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "U-Cast",
+    "description": "[商用安全集成 | Apache-2.0] 令人惊讶的简单而高效的前沿概率天气预报器，建立在标准 U-Net 上，经过确定性 MAE 预训练，然后通过 Monte Carlo Dropout 进行短 CRPS 微调"
+  }
+}

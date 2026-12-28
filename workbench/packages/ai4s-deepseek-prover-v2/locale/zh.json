@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek-Prover-V2",
+    "description": "[学术自备与许可核验 | Unspecified] DeepSeek 的开源大型语言模型，用于 Lean 4 中的形式定理证明，通过由 DeepSeek-V3 提供支持的递归子目标分解和强化学习来集成非正式和形式数学推理"
+  }
+}

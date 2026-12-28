@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "HelixFold3",
+    "description": "[学术自备与许可核验 | Unspecified] 百度在PaddlePaddle中开源复制AlphaFold3，提供预训练权重和推理管道，用于跨蛋白质、核酸、配体、离子的统一生物分子结构预测"
+  }
+}

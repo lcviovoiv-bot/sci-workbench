@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "TensorMesh",
+    "description": "[商用安全集成 | Apache-2.0] 适用于 PyTorch 的快速、可微分、免 JIT 有限元库，支持使用本机 autograd、张量化装配和稀疏线性代数进行 GPU 本机 PDE 求解"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "OpenScientist",
+    "description": "[商用安全集成 | Apache-2.0] 发表于 Nature Medicine (2026) 的开源自主科研工作台（Apache-2.0，198★）。支持输入研究问题与数据文件，自动探索数据、检索文献、在隔离沙箱中运行分析并撰写报告。采用 Agent / Executor / Launcher 多容器隔离架构与 Alembic 数据库迁移，适合作为多课题组科研工作台工程蓝本。"
+  }
+}

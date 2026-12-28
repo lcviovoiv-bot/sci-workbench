@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Genesis World",
+    "description": "[商用安全集成 | Apache-2.0] 通用生成物理模拟平台，在单个可微分场景中集成刚体、FEM、MPM、粒子 (PBD/SPH) 和布料解算器，并具有显式多解算器耦合"
+  }
+}

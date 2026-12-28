@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Clay Foundation Model",
+    "description": "[商用安全集成 | Apache-2.0] Clay 基金会（非营利）用于地球观测的开源自监督视觉基础模型，这是一个在多模态卫星图像（Sentinel-1/2、Landsat 8-9、NAIP、MODIS）上进行预训练的 Masked Autoencoder ViT"
+  }
+}

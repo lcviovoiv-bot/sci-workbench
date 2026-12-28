@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepReviewer-v2",
+    "description": "[商用安全集成 | MIT] 开源的学术论文多视角自动同行评审框架（MIT），支持深度检索核验与模拟多审稿人评审意见（与 Google 闭源 Deep Review 区分）。"
+  }
+}

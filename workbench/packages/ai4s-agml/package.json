@@ -1,0 +1,22 @@
+{
+  "name": "@sci-workbench/dsh-ai4s-agml",
+  "version": "0.1.0",
+  "description": "[Commercial-Safe | Apache-2.0] AgML (Bioinformatics & Life Sciences - 农业人工智能).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.4.0-alpha.1"
+  }
+}

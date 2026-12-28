@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "SpikeInterface",
+    "description": "[商用安全集成 | MIT] 用于细胞外电生理学的统一 Python 框架，标准化 10 多种基于 ML 的尖峰排序算法的接口，包括用于可重复的神经尖峰排序工作流程的 Kilosort"
+  }
+}

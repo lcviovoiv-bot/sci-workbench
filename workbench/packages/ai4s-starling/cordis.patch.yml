@@ -1,0 +1,3 @@
+- insert:
+    - id: ai4s-starling
+      name: '@sci-workbench/dsh-ai4s-starling'

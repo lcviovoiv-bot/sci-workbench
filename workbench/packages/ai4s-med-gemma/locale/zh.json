@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Med-Gemma",
+    "description": "[商用安全集成 | Apache-2.0] Google 的开放式多模态医学 LLM 系列基于 Gemma 3，包括处理医学图像（放射学、病理学、皮肤病学）以及文本的 4B 多模态模型和用于临床推理的 27B 文本模型"
+  }
+}

@@ -1,0 +1,3 @@
+- insert:
+    - id: ai4s-scprint
+      name: '@sci-workbench/dsh-ai4s-scprint'

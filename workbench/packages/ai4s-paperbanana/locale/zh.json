@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "PaperBanana",
+    "description": "[商用安全集成 | Apache-2.0] 为 AI 科学家自动生成学术插图，使用 VLM 和迭代细化的扩散模型将研究论文转换为可供出版的图表"
+  }
+}

@@ -1,0 +1,3 @@
+- insert:
+    - id: ai4s-dynamicbind
+      name: '@sci-workbench/dsh-ai4s-dynamicbind'

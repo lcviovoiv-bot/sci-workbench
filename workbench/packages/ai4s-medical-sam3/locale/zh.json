@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Medical SAM3",
+    "description": "[学术自备与许可核验 | Unspecified] 用于通用提示驱动的医学图像分割的基础模型，将 SAM3 扩展到临床成像，支持 2D 公共基准和带有文本和框提示的 3D 训练/评估"
+  }
+}

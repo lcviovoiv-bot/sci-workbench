@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "paper-search-mcp",
+    "description": "[商用安全集成 | MIT] MCP 服务器、CLI 和代理技能，用于从多个开源（arXiv、PubMed、bioRxiv、Semantic Scholar、OpenAlex、CORE、Europe PMC 等）搜索和下载学术论文，并具有统一的重复数据删除功能"
+  }
+}

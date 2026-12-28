@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "FourCastNet",
+    "description": "[学术自备与许可核验 | BSD-3-Clause (code) + CC-BY-NC-4.0 (weights)] 基于 Adaptive Fourier Neural Operator (AFNO) 的全球高分辨率数据驱动气象预报模型。"
+  }
+}

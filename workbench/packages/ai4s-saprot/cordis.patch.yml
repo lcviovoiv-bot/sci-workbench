@@ -1,0 +1,3 @@
+- insert:
+    - id: ai4s-saprot
+      name: '@sci-workbench/dsh-ai4s-saprot'

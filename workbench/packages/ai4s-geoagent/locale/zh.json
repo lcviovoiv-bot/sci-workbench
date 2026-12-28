@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "GeoAgent",
+    "description": "[商用安全集成 | MIT] 用于地理空间 Python 包（leafmap、geoai、geemap、STAC、NASA Earthdata）和 QGIS 的共享多模式 AI 智能体层，通过结构化元数据、确认挂钩和 OpenAI 支持向 LLM 公开地理空间工具"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "NeuralHydrology",
+    "description": "[商用安全集成 | BSD-3-Clause] 来自 KIT 的 Python 库，用于训练大样本水文学深度学习模型，引入基于 LSTM 的降雨径流建模，该模型可学习数百个流域的普遍、区域和局部水文行为"
+  }
+}

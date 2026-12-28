@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "SimpleFold",
+    "description": "[商用安全集成 | MIT] 仅使用通用 Transformer 层的流匹配蛋白质折叠模型，缩放至 3B 参数并在 8.6M+ 蒸馏结构上进行训练"
+  }
+}

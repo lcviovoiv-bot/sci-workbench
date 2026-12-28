@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Poseidon",
+    "description": "[学术自备与许可核验 | Unspecified] 偏微分方程的高效基础模型，具有预训练的基于Transformer的神经算子和下游任务微调管道，模型和数据集的 HuggingFace 集成"
+  }
+}

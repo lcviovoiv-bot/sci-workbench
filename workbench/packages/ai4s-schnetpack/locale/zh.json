@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "SchNetPack",
+    "description": "[商用安全集成 | MIT] PyTorch 工具包，用于原子模拟中的深度神经网络，实现分子动力学和量子化学的 SchNet、DimeNet++、PaiNN 和 GemNet"
+  }
+}

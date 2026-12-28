@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Brain2Qwerty",
+    "description": "[学术自备与许可核验 | Unspecified] 使用卷积编码器、转换器和字符级语言模型对 MEG 和 EEG 大脑记录中的打字句子进行非侵入性解码"
+  }
+}

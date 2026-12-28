@@ -1,0 +1,3 @@
+- insert:
+    - id: ai4s-deepqmc
+      name: '@sci-workbench/dsh-ai4s-deepqmc'

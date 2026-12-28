@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "BiomedParse",
+    "description": "[商用安全集成 | Apache-2.0] 用于跨九种成像模式对生物医学对象进行联合分割、检测和识别的基础模型，其中 v2 引入了用于端到端 3D 推理的 BoltzFormer 架构"
+  }
+}

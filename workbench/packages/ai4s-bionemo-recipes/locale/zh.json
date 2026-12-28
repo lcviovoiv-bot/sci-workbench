@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "BioNeMo Recipes",
+    "description": "[学术自备与许可核验 | Unspecified] TransformerEngine 加速的检查点和训练方案，用于将生物基础模型（ESM-2、AMPLIFY、Geneformer、CodonFM）从单 GPU 原型设计扩展到具有 FP8/MXFP8/NVFP4 精度的多节点 FSDP 训练"
+  }
+}

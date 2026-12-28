@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Goedel-Prover-V2",
+    "description": "[学术自备与许可核验 | Unspecified] Lean 4 中最强的开源自动化定理证明器，8B 模型与 DeepSeek-Prover-V2-671B 相匹配，达到 84.6% MiniF2F、32B 模型通过自我校正达到 90.4%"
+  }
+}

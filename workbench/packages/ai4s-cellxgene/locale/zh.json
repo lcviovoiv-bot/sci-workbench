@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "cellxgene",
+    "description": "[商用安全集成 | MIT] 单细胞转录组数据的交互式浏览器，通过基于 Web 的快速界面实现 UMAP/t-SNE 嵌入、差异表达分析和跨数据集比较的可视化"
+  }
+}

@@ -1,0 +1,3 @@
+- insert:
+    - id: ai4s-transcriptformer
+      name: '@sci-workbench/dsh-ai4s-transcriptformer'

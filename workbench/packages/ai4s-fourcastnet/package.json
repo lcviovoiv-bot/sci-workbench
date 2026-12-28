@@ -1,0 +1,22 @@
+{
+  "name": "@sci-workbench/dsh-ai4s-fourcastnet",
+  "version": "0.1.0",
+  "description": "[Academic BYOD | BSD-3-Clause (code) + CC-BY-NC-4.0 (weights)] Fourier Neural Operator-based high-resolution global weather forecasting model by NVIDIA & LBNL.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.4.0-alpha.1"
+  }
+}

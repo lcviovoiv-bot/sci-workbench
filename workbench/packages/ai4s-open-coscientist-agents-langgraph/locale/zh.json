@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Open Coscientist Agents (LangGraph)",
+    "description": "[商用安全集成 | MIT] 基于 LangGraph 状态图与 GPT Researcher 实现的 Google DeepMind AI Co-Scientist 复现（MIT，69★），展示如何以显式状态图编排文献检索与假设迭代流转。"
+  }
+}

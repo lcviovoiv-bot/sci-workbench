@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DiffDock",
+    "description": "[商用安全集成 | MIT] 基于扩散的分子对接实现了 SOTA 盲对接性能，将配体位姿预测视为 SE(3) 上的生成扩散，并通过 DiffDock-L 更新来改进泛化"
+  }
+}

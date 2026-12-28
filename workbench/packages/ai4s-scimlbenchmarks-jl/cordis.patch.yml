@@ -1,0 +1,3 @@
+- insert:
+    - id: ai4s-scimlbenchmarks-jl
+      name: '@sci-workbench/dsh-ai4s-scimlbenchmarks-jl'

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "RhoFold+",
+    "description": "[商用安全集成 | Apache-2.0] 使用在 23.7M 序列上预训练的 RNA 语言模型进行端到端 RNA 3D 结构预测"
+  }
+}

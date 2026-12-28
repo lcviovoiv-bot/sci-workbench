@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "matminer",
+    "description": "[商用安全集成 | BSD-3-Clause] 用于材料科学的数据挖掘工具包，提供 100 多个特征器，可将晶体结构、成分和能带结构转换为 ML 就绪描述符，以及来自 Materials Project、AFLOW 的编程检索"
+  }
+}

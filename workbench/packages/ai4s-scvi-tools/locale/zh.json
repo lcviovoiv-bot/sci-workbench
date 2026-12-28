@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "scvi-tools",
+    "description": "[商用安全集成 | BSD-3-Clause] 用于单细胞和空间组学分析的深度概率框架，集成 scVI、scANVI、totalVI 和其他基于 VAE 的模型，用于批量校正、细胞注释、多组学集成和 RNA 速度"
+  }
+}

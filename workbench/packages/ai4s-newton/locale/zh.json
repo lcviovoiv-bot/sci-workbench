@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Newton",
+    "description": "[商用安全集成 | Apache-2.0] 基于 NVIDIA Warp 构建的 GPU 加速的可微物理模拟引擎，支持科学 ML 的刚体/软体、布料和基于梯度的优化，由 Disney Research、DeepMind 和 NVIDIA 发起"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "TotalSegmentator",
+    "description": "[商用安全集成 | Apache-2.0] 基于 nnU-Net 的 CT 和 MR 图像中超过 100 个解剖结构的基于深度学习的稳健分割，在临床放射学和手术计划工作流程中广泛采用"
+  }
+}

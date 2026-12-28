@@ -1,0 +1,3 @@
+- insert:
+    - id: ai4s-climatebench
+      name: '@sci-workbench/dsh-ai4s-climatebench'
