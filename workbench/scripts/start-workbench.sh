@@ -13,7 +13,15 @@ DSH_HOME="${DSH_HOME:-$HOME/.dsh-sci-workbench}"
 PORT="${PORT:-3089}"
 HOST="${HOST:-127.0.0.1}"
 
-export PATH="$NODE_DIR:$PNPM_DIR:$PATH"
+SHIM_DIR="$DSH_HOME/.bin"
+mkdir -p "$SHIM_DIR"
+cat > "$SHIM_DIR/pnpm" <<EOF
+#!/usr/bin/env bash
+exec "$NODE_BIN" "$PNPM_DIR/pnpm.cjs" "\$@"
+EOF
+chmod +x "$SHIM_DIR/pnpm"
+
+export PATH="$SHIM_DIR:$NODE_DIR:$PNPM_DIR:$PATH"
 export DSH_HOME
 
 CHECK_ONLY=0
