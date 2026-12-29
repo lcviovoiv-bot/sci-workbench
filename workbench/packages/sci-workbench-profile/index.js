@@ -16,6 +16,10 @@ import {
   listStarterTemplates,
   prepareStarterWorkspace,
 } from './src/starter-templates.js'
+import { verifyNmrSpectrum } from './src/toolkits/nmr-verify.js'
+import { analyzeSurvival } from './src/toolkits/survival-km.js'
+import { analyzeClimateSeries } from './src/toolkits/climate-xarray.js'
+import { buildLabHandoffArchive } from './src/toolkits/lab-handoff.js'
 
 const PACKAGE_DIR = fileURLToPath(new URL('.', import.meta.url))
 const DEFAULT_MARKET_DIR = resolve(PACKAGE_DIR, '..', '..', 'market')
@@ -101,6 +105,100 @@ export function apply(ctx, rawConfig = {}) {
           examplesDir,
           cwd,
           outputDir: args.output_dir ?? 'sci-starter-demo',
+        })
+      },
+    })
+    toolsSvc.register({
+      name: 'sci_nmr_verify',
+      description: 'Verify observed 1H/13C NMR chemical shifts (ppm), multiplicity, and integration against expected assignments with tolerance checking.',
+      parameters: {
+        type: 'object',
+        properties: {
+          nucleus: { type: 'string', enum: ['1H', '13C'], description: 'NMR nucleus (default: 1H).' },
+          observed_peaks: { type: 'array', description: 'Observed NMR peak objects or ppm numbers.', items: { anyOf: [{ type: 'number' }, { type: 'object', additionalProperties: true }] } },
+          expected_peaks: { type: 'array', description: 'Expected NMR peak objects or ppm numbers.', items: { anyOf: [{ type: 'number' }, { type: 'object', additionalProperties: true }] } },
+          tolerance_ppm: { type: 'number', description: 'Chemical shift match tolerance in ppm.' },
+        },
+        required: ['observed_peaks', 'expected_peaks'],
+        additionalProperties: false,
+      },
+      async execute(args) {
+        return verifyNmrSpectrum({
+          nucleus: args.nucleus ?? '1H',
+          observedPeaks: args.observed_peaks,
+          expectedPeaks: args.expected_peaks,
+          tolerancePpm: args.tolerance_ppm,
+        })
+      },
+    })
+    toolsSvc.register({
+      name: 'sci_survival_km',
+      description: 'Compute Kaplan-Meier survival curves (with 95% Greenwood CI and median survival), two-group log-rank test, and a reproducible Python lifelines script.',
+      parameters: {
+        type: 'object',
+        properties: {
+          records: {
+            type: 'array',
+            description: 'Array of cohort records: { time: number, event: 0|1|boolean, group?: string }.',
+            items: { type: 'object', additionalProperties: true },
+          },
+        },
+        required: ['records'],
+        additionalProperties: false,
+      },
+      async execute(args) {
+        return analyzeSurvival(args.records)
+      },
+    })
+    toolsSvc.register({
+      name: 'sci_climate_xarray',
+      description: 'Analyze climate/meteorology time series anomalies and linear trend per decade, and generate a reproducible Python xarray/NetCDF script.',
+      parameters: {
+        type: 'object',
+        properties: {
+          variable: { type: 'string', description: 'NetCDF variable name (default: tas).' },
+          unit: { type: 'string', description: 'Physical unit (default: C).' },
+          years: { type: 'array', items: { type: 'number' } },
+          values: { type: 'array', items: { type: 'number' } },
+          baseline_start: { type: 'number' },
+          baseline_end: { type: 'number' },
+          dataset_path: { type: 'string' },
+        },
+        required: ['years', 'values'],
+        additionalProperties: false,
+      },
+      async execute(args) {
+        return analyzeClimateSeries({
+          variable: args.variable,
+          unit: args.unit,
+          years: args.years,
+          values: args.values,
+          baselineStart: args.baseline_start,
+          baselineEnd: args.baseline_end,
+          datasetPath: args.dataset_path,
+        })
+      },
+    })
+    toolsSvc.register({
+      name: 'sci_lab_handoff',
+      description: 'Create a research group graduation handover archive manifest (HANDOFF_MANIFEST.json + HANDOFF_README.md) with SHA-256 checksums while excluding secrets and caches.',
+      parameters: {
+        type: 'object',
+        properties: {
+          source_dir: { type: 'string', description: 'Project directory to archive (defaults to current workspace cwd).' },
+          output_dir: { type: 'string', description: 'Output directory for manifest files.' },
+          project_name: { type: 'string' },
+          author: { type: 'string' },
+        },
+        additionalProperties: false,
+      },
+      async execute(args, toolCtx) {
+        const cwd = toolCtx?.cwd ?? process.cwd()
+        return await buildLabHandoffArchive({
+          sourceDir: args.source_dir ?? cwd,
+          outputDir: args.output_dir,
+          projectName: args.project_name,
+          author: args.author,
         })
       },
     })
