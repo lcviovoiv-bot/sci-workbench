@@ -1,0 +1,68 @@
+name: SciWorkbench Plugin Tarballs Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag name (e.g. sci-v0.1.0)'
+        required: true
+        default: 'sci-v0.1.0'
+  push:
+    tags:
+      - 'sci-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  pack-and-release:
+    name: Pack 663 lightweight .tgz plugins & publish Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Resolve release tag
+        id: meta
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "base_url=https://github.com/${{ github.repository }}/releases/download/${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Pack all 663 plugins into .tgz tarballs
+        run: |
+          node workbench/scripts/pack-plugins.mjs \
+            --out workbench/dist/tarballs \
+            --registry "${{ steps.meta.outputs.base_url }}" \
+            --tarball-base-url "${{ steps.meta.outputs.base_url }}" \
+            --emit-static-npm
+
+      - name: Bundle all tarballs into single offline archive
+        run: |
+          tar -czf "workbench/dist/sci-workbench-plugins-${{ steps.meta.outputs.tag }}.tar.gz" \
+            -C workbench/dist/tarballs .
+          ls -lh "workbench/dist/sci-workbench-plugins-${{ steps.meta.outputs.tag }}.tar.gz"
+
+      - name: Publish GitHub Release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          BUNDLE="workbench/dist/sci-workbench-plugins-${TAG}.tar.gz"
+          MANIFEST="workbench/dist/tarballs/tarball-manifest.json"
+          SUMS="workbench/dist/tarballs/SHA256SUMS.txt"
+          INDEX="workbench/dist/tarballs/market-npm-index.json"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$BUNDLE" "$MANIFEST" "$SUMS" "$INDEX" --clobber
+          else
+            gh release create "$TAG" "$BUNDLE" "$MANIFEST" "$SUMS" "$INDEX" \
+              --title "SciWorkbench Plugin Tarballs ${TAG}" \
+              --notes "663 SciWorkbench plugins packed as lightweight .tgz tarballs (~6.6 MB total) with SHA-256/SHA-512 integrity manifests. Extract into \`workbench/dist/tarballs/\` and start with \`SCI_WORKBENCH_MARKET_MODE=tarball\` for instant offline/local plugin installation."
+          fi

@@ -34,6 +34,10 @@
 
 # 自定义端口（市场索引 URL 会自动联动到 3090）
 PORT=3090 ./workbench/scripts/start-workbench.sh
+
+# 本地轻量 `.tgz` 模式（打包或解压 Release 约 6.6 MB 轻包至 workbench/dist/tarballs/，免整仓克隆秒装插件）
+node workbench/scripts/pack-plugins.mjs
+SCI_WORKBENCH_MARKET_MODE=tarball ./workbench/scripts/start-workbench.sh
 ```
 
 脚本会**主动忽略外层环境变量中的 `DSH_HOME`**，防止在 DSH 会话内执行时误污染桌面版 `~/.dsh`。如需自定义隔离目录，请显式设置 `SCI_WORKBENCH_DSH_HOME`。

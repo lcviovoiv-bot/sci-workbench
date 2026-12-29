@@ -4,17 +4,25 @@
  *
  * Packs every plugin under `workbench/packages/*` (4 core + 659 AI4S) into
  * standard npm-compatible `.tgz` archives (`package/...` layout) using pure
- * Node.js POSIX ustar + gzip, writes `tarball-manifest.json` with SHA-256/SHA-512
- * integrity, and optionally emits a DSH `format: 1` npm-registry market index.
+ * Node.js POSIX ustar + gzip, writes `tarball-manifest.json` with SHA-1/SHA-256/SHA-512
+ * integrity + `SHA256SUMS.txt`, and optionally emits:
+ * - DSH `format: 1` npm-registry market index (`market-npm-index.json`)
+ * - Static npm registry packument metadata (`npm/@sci-workbench/<pkg>`) for
+ *   Releases / static hosting / local `/sci-market/npm` serving.
  *
  * Usage:
- *   node workbench/scripts/pack-plugins.mjs [--out workbench/dist/tarballs] [--only sci-plot,rdkit] [--registry https://npm.example.com]
+ *   node workbench/scripts/pack-plugins.mjs \
+ *     [--out workbench/dist/tarballs] \
+ *     [--only sci-plot,rdkit] \
+ *     [--registry <registry-url>] \
+ *     [--tarball-base-url <tarball-base-url>] \
+ *     [--emit-static-npm]
  */
 
 import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
-import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises'
-import { join, relative, resolve } from 'node:path'
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
+import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 
@@ -80,6 +88,26 @@ async function collectFiles(dir, rootDir) {
   return files
 }
 
+export function buildNpmPackument(pkgMeta, tarballUrl) {
+  return {
+    name: pkgMeta.name,
+    'dist-tags': {
+      latest: pkgMeta.version,
+    },
+    versions: {
+      [pkgMeta.version]: {
+        name: pkgMeta.name,
+        version: pkgMeta.version,
+        dist: {
+          tarball: tarballUrl,
+          shasum: pkgMeta.shasum,
+          integrity: pkgMeta.integrity,
+        },
+      },
+    },
+  }
+}
+
 export async function packSinglePlugin(pkgDir, outDir) {
   const pkgJsonPath = join(pkgDir, 'package.json')
   const pkgJson = JSON.parse(await readFile(pkgJsonPath, 'utf8'))
@@ -105,6 +133,7 @@ export async function packSinglePlugin(pkgDir, outDir) {
   const outPath = join(outDir, fileName)
   await writeFile(outPath, gzBuffer)
 
+  const shasum = createHash('sha1').update(gzBuffer).digest('hex')
   const sha256 = createHash('sha256').update(gzBuffer).digest('hex')
   const sha512 = `sha512-${createHash('sha512').update(gzBuffer).digest('base64')}`
 
@@ -115,6 +144,7 @@ export async function packSinglePlugin(pkgDir, outDir) {
     fileName,
     fileCount: files.length,
     sizeBytes: gzBuffer.byteLength,
+    shasum,
     sha256,
     integrity: sha512,
   }
@@ -127,6 +157,10 @@ export async function packAllPlugins(options = {}) {
   const registry = typeof options.registry === 'string' && options.registry.trim().length > 0
     ? options.registry.trim().replace(/\/+$/, '')
     : null
+  const tarballBaseUrl = typeof options.tarballBaseUrl === 'string' && options.tarballBaseUrl.trim().length > 0
+    ? options.tarballBaseUrl.trim().replace(/\/+$/, '')
+    : registry
+  const emitStaticNpm = Boolean(options.emitStaticNpm)
 
   await mkdir(outDir, { recursive: true })
   const dirs = (await readdir(packagesDir, { withFileTypes: true }))
@@ -157,6 +191,24 @@ export async function packAllPlugins(options = {}) {
   const manifestPath = join(outDir, 'tarball-manifest.json')
   await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8')
 
+  const checksumsPath = join(outDir, 'SHA256SUMS.txt')
+  const checksumLines = results.map(r => `${r.sha256}  ${r.fileName}`)
+  await writeFile(checksumsPath, `${checksumLines.join('\n')}\n`, 'utf8')
+
+  let staticNpmDir = null
+  if (emitStaticNpm && tarballBaseUrl) {
+    staticNpmDir = join(outDir, 'npm')
+    await mkdir(staticNpmDir, { recursive: true })
+    for (const item of results) {
+      const tarballUrl = `${tarballBaseUrl}/${item.fileName}`
+      const packument = buildNpmPackument(item, tarballUrl)
+      const relPkgPath = item.name.replace(/^\/+/, '')
+      const targetPath = join(staticNpmDir, relPkgPath)
+      await mkdir(dirname(targetPath), { recursive: true })
+      await writeFile(targetPath, `${JSON.stringify(packument, null, 2)}\n`, 'utf8')
+    }
+  }
+
   let npmIndexPath = null
   if (registry && existsSync(MARKET_INDEX_PATH)) {
     const index = JSON.parse(await readFile(MARKET_INDEX_PATH, 'utf8'))
@@ -181,7 +233,7 @@ export async function packAllPlugins(options = {}) {
     await writeFile(npmIndexPath, `${JSON.stringify(rewritten, null, 2)}\n`, 'utf8')
   }
 
-  return { manifest, manifestPath, npmIndexPath }
+  return { manifest, manifestPath, checksumsPath, npmIndexPath, staticNpmDir }
 }
 
 function parseArgs(argv) {
@@ -194,6 +246,10 @@ function parseArgs(argv) {
       opts.only = argv[++i].split(',').map(s => s.trim()).filter(Boolean)
     } else if (arg === '--registry' && argv[i + 1]) {
       opts.registry = argv[++i]
+    } else if (arg === '--tarball-base-url' && argv[i + 1]) {
+      opts.tarballBaseUrl = argv[++i]
+    } else if (arg === '--emit-static-npm') {
+      opts.emitStaticNpm = true
     }
   }
   return opts
@@ -201,13 +257,15 @@ function parseArgs(argv) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   packAllPlugins(parseArgs(process.argv.slice(2)))
-    .then(({ manifest, manifestPath, npmIndexPath }) => {
+    .then(({ manifest, manifestPath, checksumsPath, npmIndexPath, staticNpmDir }) => {
       console.log(JSON.stringify({
         packageCount: manifest.packageCount,
         totalBytes: manifest.totalBytes,
         totalMB: manifest.totalMB,
         manifestPath,
+        checksumsPath,
         npmIndexPath,
+        staticNpmDir,
       }, null, 2))
     })
     .catch(err => {
