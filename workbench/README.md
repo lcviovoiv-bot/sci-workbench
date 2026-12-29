@@ -17,6 +17,14 @@
 
 ## 快速启动
 
+### 方式一：零命令行双击启动（推荐，macOS / Windows）
+- **macOS**：直接双击 [`Start-SciWorkbench.command`](./Start-SciWorkbench.command)（首次如提示安全限制，右键选择“打开”即可）。
+- **Windows**：直接双击 [`Start-SciWorkbench.bat`](./Start-SciWorkbench.bat)（无需安装 Git Bash 或 WSL）。
+
+启动器会自动检测 Node.js（>= 20，缺失时自动引导前往 `nodejs.org`）、隔离配置目录至 `~/.dsh-sci-workbench`、自动避开被占用的端口，并在服务就绪后自动打开浏览器进入工作台。
+
+### 方式二：终端命令启动
+
 ```bash
 # 仅校验安装与 Cordis 配置树（默认隔离在 ~/.dsh-sci-workbench）
 ./workbench/scripts/start-workbench.sh --check
