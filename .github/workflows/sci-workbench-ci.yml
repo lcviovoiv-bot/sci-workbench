@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js 24
         uses: actions/setup-node@v4
@@ -43,4 +45,6 @@ jobs:
           ! grep -q "'http://127.0.0.1:3089/sci-market/index.json'" workbench/packages/sci-workbench-profile/cordis.patch.yml
 
       - name: Run SciWorkbench test suite
+        env:
+          VERIFY_MARKET_COMMITS: '1'
         run: node --test workbench/tests/*.test.mjs

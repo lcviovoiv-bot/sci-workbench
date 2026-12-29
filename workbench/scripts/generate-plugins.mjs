@@ -1353,9 +1353,16 @@ async function main() {
   const inventory = JSON.parse(await readFile(INVENTORY_PATH, 'utf8'))
   const existingIndex = JSON.parse(await readFile(MARKET_INDEX_PATH, 'utf8'))
 
-  const mvpPlugins = (existingIndex.plugins ?? []).filter(
-    p => typeof p.name === 'string' && !p.name.startsWith('@sci-workbench/dsh-ai4s-'),
-  )
+  const mvpPlugins = (existingIndex.plugins ?? [])
+    .filter(p => typeof p.name === 'string' && !p.name.startsWith('@sci-workbench/dsh-ai4s-'))
+    .map(p => ({
+      ...p,
+      versions: (p.versions ?? []).map(v =>
+        v?.source?.type === 'git'
+          ? { ...v, source: { ...v.source, commit: commitSha } }
+          : v,
+      ),
+    }))
   if (mvpPlugins.length !== 4) {
     throw new Error(`Expected 4 preserved sci-* MVP plugins in market/index.json, found ${mvpPlugins.length}`)
   }
