@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "CAREamics",
-    "description": "[商用安全集成 | BSD-3-Clause] 用于 AI 显微镜图像恢复的深度学习库，实现 CARE（内容感知恢复，NatureMethods 2018）、Noise2Void/Noise2Fast 自监督去噪以及相关像素恢复算法作为统一"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | BSD-3-Clause] 用于 AI 显微镜图像恢复的深度学习库，实现 CARE（内容感知恢复，NatureMethods 2018）、Noise2Void/Noise2Fast 自监督去噪以及相关像素恢复算法作为统一"
   }
 }

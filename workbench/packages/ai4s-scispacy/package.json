@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-scispacy",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | Apache-2.0] scispacy (Literature & Knowledge Graphs - 科学文本处理和 NLP).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | Apache-2.0] scispacy (Literature & Knowledge Graphs - 科学文本处理和 NLP).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

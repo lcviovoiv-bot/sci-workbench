@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-chinese-medical-dataset",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Unspecified] Chinese Medical Dataset (Benchmarks & Open Datasets - 生物学与医学).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | Unspecified] Chinese Medical Dataset (Benchmarks & Open Datasets - 生物学与医学).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

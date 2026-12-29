@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-scvi-tools",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | BSD-3-Clause] scvi-tools (Bioinformatics & Life Sciences - 基因组学与生物信息学).",
+  "description": "[Commercial-Safe | Tier A Executable | BSD-3-Clause] scvi-tools (Bioinformatics & Life Sciences - 基因组学与生物信息学).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

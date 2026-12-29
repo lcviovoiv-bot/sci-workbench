@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-motif",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] Motif (Autonomous Scientific Agents - 领域、平台与工程专项项目).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] Motif (Autonomous Scientific Agents - 领域、平台与工程专项项目).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

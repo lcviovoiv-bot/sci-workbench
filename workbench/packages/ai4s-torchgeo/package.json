@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-torchgeo",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] TorchGeo (Earth & Climate Science - 遥感与地理空间人工智能).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] TorchGeo (Earth & Climate Science - 遥感与地理空间人工智能).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

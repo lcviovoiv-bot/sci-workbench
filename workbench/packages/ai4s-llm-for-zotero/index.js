@@ -62,7 +62,7 @@ export function apply(ctx) {
 
   ctx.tools.register({
     name: RUN_TOOL_NAME,
-    description: "[Academic BYOD | AGPL-3.0] llm-for-zotero (General Science & Workbench - 文献管理插件). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
+    description: "[Academic BYOD | Tier B Catalog+BYOD | AGPL-3.0] llm-for-zotero (General Science & Workbench - 文献管理插件). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
     deferLoading: true,
     timeoutMs: 600000,
     parameters: RUN_TOOL_SCHEMA,

@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-uni",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Unspecified] UNI (Bioinformatics & Life Sciences - 计算病理学与数字病理学).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | Unspecified] UNI (Bioinformatics & Life Sciences - 计算病理学与数字病理学).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

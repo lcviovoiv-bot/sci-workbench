@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-medgeclaw",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Unspecified] MedgeClaw (General Science & Workbench - 交互式研究环境).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | Unspecified] MedgeClaw (General Science & Workbench - 交互式研究环境).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "TRIDENT",
-    "description": "[学术自备与许可核验 | Unspecified] 用于大规模全幻灯片图像处理的工具包，支持 22+ 补丁编码器（UNI、CONCH、Virchow、H-Optimus-0 等）、幻灯片编码器（TITAN、GigaPath、PRISM、CHIEF、Madeleine、Feather）、组织分割"
+    "description": "[学术自备与许可核验 | Tier B 目录+BYOD | Unspecified] 用于大规模全幻灯片图像处理的工具包，支持 22+ 补丁编码器（UNI、CONCH、Virchow、H-Optimus-0 等）、幻灯片编码器（TITAN、GigaPath、PRISM、CHIEF、Madeleine、Feather）、组织分割"
   }
 }

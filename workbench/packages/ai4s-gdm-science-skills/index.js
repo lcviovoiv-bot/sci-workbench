@@ -62,7 +62,7 @@ export function apply(ctx) {
 
   ctx.tools.register({
     name: RUN_TOOL_NAME,
-    description: "[Commercial-Safe | Apache-2.0] GDM Science Skills (General Science & Workbench - 研究工作台和插件). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
+    description: "[Commercial-Safe | Tier B Catalog+BYOD | Apache-2.0] GDM Science Skills (General Science & Workbench - 研究工作台和插件). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
     deferLoading: true,
     timeoutMs: 600000,
     parameters: RUN_TOOL_SCHEMA,

@@ -13,7 +13,7 @@ import { basename, dirname, extname, join, resolve } from 'node:path'
 import { promisify } from 'node:util'
 import { CHART_TYPES, JOURNAL_PRESETS, getJournalPreset } from './src/presets.js'
 import { loadDataset, sha256Hex } from './src/parser.js'
-import { renderPublicationSvg } from './src/svg-renderer.js'
+import { evaluatePlotDiagnostics, renderPublicationSvg } from './src/svg-renderer.js'
 import { generatePythonScript } from './src/python-codegen.js'
 
 const execFileAsync = promisify(execFile)
@@ -89,6 +89,15 @@ export async function generatePlotArtifact(args, options = {}) {
 
   const pThreshold = typeof args.p_threshold === 'number' ? args.p_threshold : 0.05
   const fcThreshold = typeof args.fc_threshold === 'number' ? args.fc_threshold : 1.0
+  const diagnostics = evaluatePlotDiagnostics({
+    rows: dataset.rows,
+    chartType,
+    xCol,
+    yCol,
+    groupCol,
+    pThreshold,
+    fcThreshold,
+  })
 
   const pythonScript = generatePythonScript({
     preset,
@@ -167,6 +176,11 @@ export async function generatePlotArtifact(args, options = {}) {
       yLabel: args.y_label ?? null,
       pThreshold,
       fcThreshold,
+    },
+    diagnostics,
+    reproducibility: {
+      pythonRequires: '>=3.10',
+      dependencies: ['numpy>=1.24', 'pandas>=2.0', 'matplotlib>=3.7'],
     },
   }
 

@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-birdnet-analyzer",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] BirdNET-Analyzer (Bioinformatics & Life Sciences - 生态建模).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] BirdNET-Analyzer (Bioinformatics & Life Sciences - 生态建模).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

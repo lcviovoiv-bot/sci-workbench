@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-bioagents",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Unspecified] BioAgents (Autonomous Scientific Agents - 领域科研智能体).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | Unspecified] BioAgents (Autonomous Scientific Agents - 领域科研智能体).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

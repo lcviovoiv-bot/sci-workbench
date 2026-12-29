@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-snntorch",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] snntorch (Bioinformatics & Life Sciences - 神经科学与行为分析).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] snntorch (Bioinformatics & Life Sciences - 神经科学与行为分析).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

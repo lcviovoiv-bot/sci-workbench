@@ -62,7 +62,7 @@ export function apply(ctx) {
 
   ctx.tools.register({
     name: RUN_TOOL_NAME,
-    description: "[Commercial-Safe | MIT] Mozilla document-to-markdown (Literature & Knowledge Graphs - 生产管道和数据准备). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
+    description: "[Commercial-Safe | Tier B Catalog+BYOD | MIT] Mozilla document-to-markdown (Literature & Knowledge Graphs - 生产管道和数据准备). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
     deferLoading: true,
     timeoutMs: 600000,
     parameters: RUN_TOOL_SCHEMA,

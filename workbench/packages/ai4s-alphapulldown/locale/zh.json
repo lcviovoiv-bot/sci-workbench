@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "AlphaPulldown",
-    "description": "[商用安全集成 | MIT] 使用 AlphaFold-Multimer 和 AlphaFold 3 进行蛋白质组规模蛋白质-蛋白质相互作用筛选的自动化流程，支持灵活的输入（UniProt ID、FASTA、残基区域、多聚体）"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | MIT] 使用 AlphaFold-Multimer 和 AlphaFold 3 进行蛋白质组规模蛋白质-蛋白质相互作用筛选的自动化流程，支持灵活的输入（UniProt ID、FASTA、残基区域、多聚体）"
   }
 }

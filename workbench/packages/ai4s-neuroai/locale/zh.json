@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "NeuroAI",
-    "description": "[商用安全集成 | MIT] 用于跨所有模式的神经人工智能研究的模块化 Python 套件，提供高效的数据加载器 (NeuralSet)、精选数据集 (NeuralFetch)、可扩展训练 (NeuralTrain)"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | MIT] 用于跨所有模式的神经人工智能研究的模块化 Python 套件，提供高效的数据加载器 (NeuralSet)、精选数据集 (NeuralFetch)、可扩展训练 (NeuralTrain)"
   }
 }

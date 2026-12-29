@@ -62,7 +62,7 @@ export function apply(ctx) {
 
   ctx.tools.register({
     name: RUN_TOOL_NAME,
-    description: "[Commercial-Safe | MIT] Uni-Mol (Bioinformatics & Life Sciences - 蛋白质与药物发现). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
+    description: "[Commercial-Safe | Tier A Executable | MIT] Uni-Mol (Bioinformatics & Life Sciences - 蛋白质与药物发现). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
     deferLoading: true,
     timeoutMs: 600000,
     parameters: RUN_TOOL_SCHEMA,

@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-paper2all",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Unspecified] Paper2All (Literature & Knowledge Graphs - 网站和互动内容生成).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | Unspecified] Paper2All (Literature & Knowledge Graphs - 网站和互动内容生成).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

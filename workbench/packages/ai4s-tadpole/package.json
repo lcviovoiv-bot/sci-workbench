@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-tadpole",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | Apache-2.0] Tadpole (SciML & Scientific Computing - 神经算子和模型发现).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | Apache-2.0] Tadpole (SciML & Scientific Computing - 神经算子和模型发现).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

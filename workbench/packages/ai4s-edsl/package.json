@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-edsl",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] EDSL (General Science & Workbench - 社会科学研究与模拟).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] EDSL (General Science & Workbench - 社会科学研究与模拟).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

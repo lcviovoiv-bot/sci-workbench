@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-claude-prism",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] Claude Prism (General Science & Workbench - 科学写作与协作).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] Claude Prism (General Science & Workbench - 科学写作与协作).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

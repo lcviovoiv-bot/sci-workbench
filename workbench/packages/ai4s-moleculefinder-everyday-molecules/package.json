@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-moleculefinder-everyday-molecules",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | CC-BY-4.0] MoleculeFinder Everyday Molecules (Benchmarks & Open Datasets - 化学与材料).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | CC-BY-4.0] MoleculeFinder Everyday Molecules (Benchmarks & Open Datasets - 化学与材料).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

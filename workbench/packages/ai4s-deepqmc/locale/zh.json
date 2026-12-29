@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "DeepQMC",
-    "description": "[商用安全集成 | MIT] 基于 JAX 的开源软件套件，用于深度学习分子波函数的变分优化，通过具有可配置 FermiNet 的神经网络试验波函数求解电子基态和激发态"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | MIT] 基于 JAX 的开源软件套件，用于深度学习分子波函数的变分优化，通过具有可配置 FermiNet 的神经网络试验波函数求解电子基态和激发态"
   }
 }

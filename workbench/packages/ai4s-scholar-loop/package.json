@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-scholar-loop",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] Scholar Loop (Autonomous Scientific Agents - 自主研究系统).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] Scholar Loop (Autonomous Scientific Agents - 自主研究系统).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-gabriel",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | Apache-2.0] GABRIEL (General Science & Workbench - 社会科学研究与模拟).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | Apache-2.0] GABRIEL (General Science & Workbench - 社会科学研究与模拟).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

@@ -218,6 +218,7 @@ export async function executeAdapter(rawArgs = {}, options = {}) {
     try {
       const response = await fetch(validated.endpointUrl, {
         method: 'POST',
+        redirect: 'error',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
           projectId: PROJECT_METADATA.id,
@@ -228,7 +229,20 @@ export async function executeAdapter(rawArgs = {}, options = {}) {
         }),
         signal: controller.signal,
       })
-      const rawText = await response.text()
+      const MAX_REMOTE_RESPONSE_BYTES = 4 * 1024 * 1024
+      const chunks = []
+      let totalBytes = 0
+      if (response.body) {
+        for await (const chunk of response.body) {
+          totalBytes += chunk.byteLength
+          if (totalBytes > MAX_REMOTE_RESPONSE_BYTES) {
+            controller.abort(new Error('Remote response exceeded 4 MiB limit'))
+            throw new Error('Remote endpoint response exceeded 4 MiB safety limit')
+          }
+          chunks.push(chunk)
+        }
+      }
+      const rawText = Buffer.concat(chunks).toString('utf8')
       const remoteResult = toSafeJsonResult(rawText)
       if (!response.ok) {
         throw new Error(`Remote endpoint returned HTTP ${response.status}: ${rawText.slice(0, 300)}`)
@@ -281,6 +295,7 @@ export async function executeAdapter(rawArgs = {}, options = {}) {
       throw err
     }
   }
+
 
   return {
     ...base,

@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-pylabrobot",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] PyLabRobot (Chemistry & Cheminformatics - 实验室自动化与机器人).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] PyLabRobot (Chemistry & Cheminformatics - 实验室自动化与机器人).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

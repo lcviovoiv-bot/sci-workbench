@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "ai-models",
-    "description": "[商用安全集成 | Apache-2.0] ECMWF 的统一框架和命令行工具，用于通过可运行的 ECMWF 数据基础设施运行基于人工智能的天气预报模型（GraphCast、Aurora、Pangu、NeuralGCM、FourCastNet）"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | Apache-2.0] ECMWF 的统一框架和命令行工具，用于通过可运行的 ECMWF 数据基础设施运行基于人工智能的天气预报模型（GraphCast、Aurora、Pangu、NeuralGCM、FourCastNet）"
   }
 }

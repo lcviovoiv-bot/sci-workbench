@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-stack",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Unspecified] Stack (Bioinformatics & Life Sciences - 基因组学与生物信息学).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | Unspecified] Stack (Bioinformatics & Life Sciences - 基因组学与生物信息学).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

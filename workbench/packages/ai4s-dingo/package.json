@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-dingo",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] DINGO (Physics & Astronomy - 天文学与天体物理学).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] DINGO (Physics & Astronomy - 天文学与天体物理学).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

@@ -62,7 +62,7 @@ export function apply(ctx) {
 
   ctx.tools.register({
     name: RUN_TOOL_NAME,
-    description: "[Commercial-Safe | MIT] PyLabRobot (Chemistry & Cheminformatics - 实验室自动化与机器人). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
+    description: "[Commercial-Safe | Tier B Catalog+BYOD | MIT] PyLabRobot (Chemistry & Cheminformatics - 实验室自动化与机器人). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
     deferLoading: true,
     timeoutMs: 600000,
     parameters: RUN_TOOL_SCHEMA,

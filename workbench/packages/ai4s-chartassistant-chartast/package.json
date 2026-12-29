@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-chartassistant-chartast",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Unspecified] ChartAssistant / ChartAst (General Science & Workbench - 图表到代码和再现性).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | Unspecified] ChartAssistant / ChartAst (General Science & Workbench - 图表到代码和再现性).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

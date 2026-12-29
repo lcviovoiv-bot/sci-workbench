@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-openaireview",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] Open-source multi-agent academic draft review tool providing structured severity-tiered feedback.",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] Open-source multi-agent academic draft review tool providing structured severity-tiered feedback.",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

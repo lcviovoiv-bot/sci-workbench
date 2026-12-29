@@ -62,7 +62,7 @@ export function apply(ctx) {
 
   ctx.tools.register({
     name: RUN_TOOL_NAME,
-    description: "[Commercial-Safe | CC-BY-4.0] Materials Project (Benchmarks & Open Datasets - 化学与材料). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
+    description: "[Commercial-Safe | Tier A Executable | CC-BY-4.0] Materials Project (Benchmarks & Open Datasets - 化学与材料). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
     deferLoading: true,
     timeoutMs: 600000,
     parameters: RUN_TOOL_SCHEMA,

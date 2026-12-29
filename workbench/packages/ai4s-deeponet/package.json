@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-deeponet",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Unspecified] DeepONet (SciML & Scientific Computing - 神经算子和模型发现).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | Unspecified] DeepONet (SciML & Scientific Computing - 神经算子和模型发现).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "DNABERT-2",
-    "description": "[商用安全集成 | Apache-2.0] 具有上下文感知核苷酸表示的多物种基因组理解的高效基础模型和基准，改进了用于不同基因组任务转移学习的 DNABERT"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | Apache-2.0] 具有上下文感知核苷酸表示的多物种基因组理解的高效基础模型和基准，改进了用于不同基因组任务转移学习的 DNABERT"
   }
 }

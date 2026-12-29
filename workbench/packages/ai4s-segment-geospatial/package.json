@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-segment-geospatial",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] segment-geospatial (Earth & Climate Science - 气候建模).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] segment-geospatial (Earth & Climate Science - 气候建模).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

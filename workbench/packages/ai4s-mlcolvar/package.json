@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-mlcolvar",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] mlcolvar (SciML & Scientific Computing - 专业框架).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] mlcolvar (SciML & Scientific Computing - 专业框架).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

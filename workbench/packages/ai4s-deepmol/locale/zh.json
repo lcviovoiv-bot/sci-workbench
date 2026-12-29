@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "DeepMol",
-    "description": "[商用安全集成 | BSD-2-Clause] 用于药物发现工作流程的统一 ML/DL 框架，将 RDKit、DeepChem 和 scikit-learn 与 SHAP 可解释性集成"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | BSD-2-Clause] 用于药物发现工作流程的统一 ML/DL 框架，将 RDKit、DeepChem 和 scikit-learn 与 SHAP 可解释性集成"
   }
 }

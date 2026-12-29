@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-virdis",
   "version": "0.1.0",
-  "description": "[Academic BYOD | AGPL-3.0] Virdis (Bioinformatics & Life Sciences - 农业人工智能).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | AGPL-3.0] Virdis (Bioinformatics & Life Sciences - 农业人工智能).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

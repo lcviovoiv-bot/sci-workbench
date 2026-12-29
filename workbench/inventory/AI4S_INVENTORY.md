@@ -4,7 +4,7 @@ Generated: `2026-12-28T01:39:15.211Z` | Total Unique Projects: **704**
 
 ## 1. Local Disk Discovery & Authoritative Sources Audit
 
-- **Local Disk Search (`/Users/flunent`, `*.xlsx`, `*.xls`, `*.csv`)**: Confirmed **no standalone local AI4S Excel/CSV catalog file** exists on disk (only unrelated lab files such as `实验记录表.xlsx` and the test fixture `workbench/fixtures/sample-expression.csv`).
+- **Local Disk Search (`$HOME`, `*.xlsx`, `*.xls`, `*.csv`)**: Confirmed **no standalone local AI4S Excel/CSV catalog file** exists on disk (only unrelated local spreadsheets and the test fixture `workbench/fixtures/sample-expression.csv`).
 - **Authoritative Prior Catalog (Notion, snapshotted in `workbench/inventory/seed-notion.json`)**:
   - `AI for Science 项目总表` (`425bfeee-e491-8130-a3a3-000b1e9ee9ab`): **673** raw rows
   - `AI for Science 科研智能体` (`425bfeee-e491-8178-aa19-000b6db83fa0`): **54** raw rows

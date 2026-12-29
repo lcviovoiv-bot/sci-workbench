@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "MedRAX",
-    "description": "[商用安全集成 | Apache-2.0] 第一个用于胸部 X 射线解读的多功能医学推理代理，将最先进的 CXR 分析工具和多模态 LLM 动态集成到统一框架中"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | Apache-2.0] 第一个用于胸部 X 射线解读的多功能医学推理代理，将最先进的 CXR 分析工具和多模态 LLM 动态集成到统一框架中"
   }
 }

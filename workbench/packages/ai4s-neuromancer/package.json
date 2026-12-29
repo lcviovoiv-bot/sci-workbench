@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-neuromancer",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Unspecified] NeuroMANCER (SciML & Scientific Computing - 物理信息神经网络).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | Unspecified] NeuroMANCER (SciML & Scientific Computing - 物理信息神经网络).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

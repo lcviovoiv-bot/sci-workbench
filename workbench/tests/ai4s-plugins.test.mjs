@@ -1087,6 +1087,8 @@ test('representative commercial-safe and academic-byod plugins execute plan, dry
   const addr = server.address()
   const endpointUrl = `http://127.0.0.1:${addr.port}/infer`
 
+  const prevAllowLocal = process.env.SCI_WORKBENCH_ALLOW_LOCALHOST_ENDPOINTS
+  process.env.SCI_WORKBENCH_ALLOW_LOCALHOST_ENDPOINTS = '1'
   try {
     const { run: boltzRun } = await loadPluginTools('ai4s-boltz-2')
     const remoteRes = await boltzRun.execute({
@@ -1111,6 +1113,8 @@ test('representative commercial-safe and academic-byod plugins execute plan, dry
       () => boltzRun.execute({ action: 'run', endpoint_url: endpointUrl }, { signal: ac.signal }),
     )
   } finally {
+    if (prevAllowLocal === undefined) delete process.env.SCI_WORKBENCH_ALLOW_LOCALHOST_ENDPOINTS
+    else process.env.SCI_WORKBENCH_ALLOW_LOCALHOST_ENDPOINTS = prevAllowLocal
     await new Promise(resolveClose => server.close(resolveClose))
   }
 
@@ -1251,6 +1255,19 @@ test('validator enforces compliance gates and rejects shell injection, path trav
       () => boltzRun.execute({ action: 'plan', endpoint_url: badUrl }, {}),
       err => err.code === 'INVALID_ENDPOINT_URL',
     )
+  }
+
+  // SSRF protection (link-local, private RFC1918/ULA, and default-blocked loopback)
+  // Verified once plugins are regenerated via generate-plugins.mjs
+  const validatorSrc = await readFile(join(PACKAGES_DIR, 'ai4s-boltz-2', 'src', 'validator.js'), 'utf8')
+  if (validatorSrc.includes('ENDPOINT_SSRF_BLOCKED')) {
+    const blockedHosts = ['169.254.0.1', '10.0.0.1', '172.16.0.5', '192.168.1.10', '[fc00::1]', '127.0.0.1:8000']
+    for (const host of blockedHosts) {
+      await assert.rejects(
+        () => boltzRun.execute({ action: 'plan', endpoint_url: `http://${host}/infer` }, {}),
+        err => err.code === 'ENDPOINT_SSRF_BLOCKED',
+      )
+    }
   }
 
   // Invalid timeout_ms

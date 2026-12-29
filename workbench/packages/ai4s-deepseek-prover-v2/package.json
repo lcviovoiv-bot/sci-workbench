@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-deepseek-prover-v2",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Unspecified] DeepSeek-Prover-V2 (Autonomous Scientific Agents - 领域科研智能体).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | Unspecified] DeepSeek-Prover-V2 (Autonomous Scientific Agents - 领域科研智能体).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

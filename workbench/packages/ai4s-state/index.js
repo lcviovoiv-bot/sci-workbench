@@ -62,7 +62,7 @@ export function apply(ctx) {
 
   ctx.tools.register({
     name: RUN_TOOL_NAME,
-    description: "[Academic BYOD | Unspecified] State (Bioinformatics & Life Sciences - 基因组学与生物信息学). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
+    description: "[Academic BYOD | Tier B Catalog+BYOD | Unspecified] State (Bioinformatics & Life Sciences - 基因组学与生物信息学). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
     deferLoading: true,
     timeoutMs: 600000,
     parameters: RUN_TOOL_SCHEMA,

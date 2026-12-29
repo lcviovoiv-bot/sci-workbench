@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "snntorch",
-    "description": "[商用安全集成 | MIT] 使用 Python 中的尖峰神经网络进行深度学习，通过 PyTorch 自微分提供基于梯度的 SNN 训练，以实现类脑计算和神经形态研究"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | MIT] 使用 Python 中的尖峰神经网络进行深度学习，通过 PyTorch 自微分提供基于梯度的 SNN 训练，以实现类脑计算和神经形态研究"
   }
 }

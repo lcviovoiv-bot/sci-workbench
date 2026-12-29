@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Geneformer",
-    "description": "[学术自备与许可核验 | Unspecified] 通过掩蔽基因预测对 104M 人类转录组进行预训练的单细胞 Transformer 基础模型"
+    "description": "[学术自备与许可核验 | Tier B 目录+BYOD | Unspecified] 通过掩蔽基因预测对 104M 人类转录组进行预训练的单细胞 Transformer 基础模型"
   }
 }

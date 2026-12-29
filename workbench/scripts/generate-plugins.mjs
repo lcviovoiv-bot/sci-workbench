@@ -218,16 +218,18 @@ function buildCordisPatch(project) {
   return `- insert:\n    - id: ${project.packageSlug}\n      name: '${project.packageName}'\n`
 }
 
-function buildLocales(project) {
+function buildLocales(project, { hasTierA = false } = {}) {
   const isByod = project.complianceTier === 'academic-byod'
   const rawEn = cleanText(project.summaryEn, `${project.name} (${project.discipline})`)
   const rawZh = cleanText(project.summaryZh, `${project.name}（${project.discipline}）`)
+  const tierEn = hasTierA ? 'Tier A Executable' : 'Tier B Catalog+BYOD'
+  const tierZh = hasTierA ? 'Tier A 真实可执行' : 'Tier B 目录+BYOD'
   const descEn = isByod
-    ? `[Academic BYOD | ${project.license}] ${rawEn}`
-    : `[Commercial-Safe | ${project.license}] ${rawEn}`
+    ? `[Academic BYOD | ${tierEn} | ${project.license}] ${rawEn}`
+    : `[Commercial-Safe | ${tierEn} | ${project.license}] ${rawEn}`
   const descZh = isByod
-    ? `[学术自备与许可核验 | ${project.license}] ${rawZh}`
-    : `[商用安全集成 | ${project.license}] ${rawZh}`
+    ? `[学术自备与许可核验 | ${tierZh} | ${project.license}] ${rawZh}`
+    : `[商用安全集成 | ${tierZh} | ${project.license}] ${rawZh}`
   return {
     descEn,
     descZh,
@@ -556,6 +558,59 @@ export function validateSafePath(rawPath, fieldName) {
   return resolved
 }
 
+const CLOUD_METADATA_HOSTS = new Set([
+  'metadata.google.internal',
+  'metadata.goog',
+  'metadata.azure.internal',
+  '169.254.169.254',
+  '100.100.100.200',
+])
+
+function parseIpv4(host) {
+  const m = /^(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})$/.exec(host)
+  if (!m) return null
+  const octets = m.slice(1).map(Number)
+  if (octets.some(n => n > 255)) return null
+  return octets
+}
+
+function classifyEndpointHost(rawHostname) {
+  const host = rawHostname.toLowerCase().replace(/^\\[|\\]$/g, '')
+  if (CLOUD_METADATA_HOSTS.has(host)) return 'metadata'
+
+  if (host === 'localhost' || host.endsWith('.localhost') || host === '::1' || host === '0:0:0:0:0:0:0:1') {
+    return 'loopback'
+  }
+
+  const v4 = parseIpv4(host)
+  if (v4) {
+    const [a, b] = v4
+    if (a === 169 && b === 254) return 'metadata'
+    if (a === 127) return 'loopback'
+    if (a === 0 || a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127)) {
+      return 'private'
+    }
+    return 'public'
+  }
+
+  if (host.includes(':')) {
+    if (host === '::' || host === '0:0:0:0:0:0:0:0') return 'private'
+    if (/^fe[89ab][0-9a-f]:/i.test(host)) return 'metadata'
+    if (/^f[cd][0-9a-f]{2}:/i.test(host)) return 'private'
+    const mapped = /^::ffff:(\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3})$/i.exec(host)
+    if (mapped) return classifyEndpointHost(mapped[1])
+  }
+
+  return 'public'
+}
+
+function isEndpointHostAllowlisted(host) {
+  const raw = process.env.SCI_WORKBENCH_ENDPOINT_ALLOWLIST ?? ''
+  if (!raw.trim()) return false
+  const allowset = new Set(raw.split(',').map(s => s.trim().toLowerCase()).filter(Boolean))
+  return allowset.has(host.toLowerCase().replace(/^\\[|\\]$/g, ''))
+}
+
 export function validateEndpointUrl(rawUrl) {
   if (typeof rawUrl !== 'string') {
     throw new ValidationError('INVALID_ENDPOINT_URL', 'endpoint_url must be a string')
@@ -579,6 +634,33 @@ export function validateEndpointUrl(rawUrl) {
   if (parsed.username !== '' || parsed.password !== '') {
     throw new ValidationError('INVALID_ENDPOINT_URL', 'endpoint_url must not contain embedded credentials')
   }
+
+  const hostClass = classifyEndpointHost(parsed.hostname)
+  if (hostClass === 'metadata') {
+    throw new ValidationError('ENDPOINT_SSRF_BLOCKED', \`endpoint_url target "\${parsed.hostname}" is a blocked link-local/metadata address\`)
+  }
+  if (hostClass === 'loopback') {
+    const allowLocal = process.env.SCI_WORKBENCH_ALLOW_LOCALHOST_ENDPOINTS === '1'
+      || process.env.SCI_WORKBENCH_ALLOW_PRIVATE_ENDPOINTS === '1'
+      || isEndpointHostAllowlisted(parsed.hostname)
+    if (!allowLocal) {
+      throw new ValidationError(
+        'ENDPOINT_SSRF_BLOCKED',
+        \`endpoint_url loopback target "\${parsed.hostname}" is blocked by default; set SCI_WORKBENCH_ALLOW_LOCALHOST_ENDPOINTS=1 or SCI_WORKBENCH_ENDPOINT_ALLOWLIST to opt in\`,
+      )
+    }
+  }
+  if (hostClass === 'private') {
+    const allowPrivate = process.env.SCI_WORKBENCH_ALLOW_PRIVATE_ENDPOINTS === '1'
+      || isEndpointHostAllowlisted(parsed.hostname)
+    if (!allowPrivate) {
+      throw new ValidationError(
+        'ENDPOINT_SSRF_BLOCKED',
+        \`endpoint_url private-network target "\${parsed.hostname}" is blocked by default; set SCI_WORKBENCH_ALLOW_PRIVATE_ENDPOINTS=1 or SCI_WORKBENCH_ENDPOINT_ALLOWLIST to opt in\`,
+      )
+    }
+  }
+
   return parsed.href
 }
 
@@ -661,15 +743,12 @@ export function enforceComplianceGate(action, args, metadata) {
     }
     return true
   }
-  if (gate === 'copyleft-review' || gate === 'license-verification') {
-    if (args.acknowledge_license !== true && args.confirm_non_commercial !== true) {
-      throw new ComplianceGateError(
-        'COMPLIANCE_LICENSE_ACK_REQUIRED',
-        \`\${metadata.name} (\${metadata.license}, gate=\${gate}) requires acknowledge_license: true (or confirm_non_commercial: true) before \${action}.\`,
-        { projectId: metadata.id, byodGateType: gate, license: metadata.license, requiredFlag: 'acknowledge_license' },
-      )
-    }
-    return true
+  if (args.acknowledge_license !== true && args.confirm_non_commercial !== true) {
+    throw new ComplianceGateError(
+      'COMPLIANCE_LICENSE_ACK_REQUIRED',
+      \`\${metadata.name} (\${metadata.license}, gate=\${gate || 'unspecified'}) requires acknowledge_license: true (or confirm_non_commercial: true) before \${action}.\`,
+      { projectId: metadata.id, byodGateType: gate, license: metadata.license, requiredFlag: 'acknowledge_license' },
+    )
   }
   return true
 }
@@ -757,7 +836,7 @@ export function validateRunArgs(rawArgs, metadata) {
 `
 }
 
-function buildAdapterJs(project) {
+function buildAdapterJs(project, { hasTierA = false } = {}) {
   const allowedCommands = buildAllowedCommands(project)
   const metadata = {
     id: project.id,
@@ -780,6 +859,29 @@ function buildAdapterJs(project) {
     allowedCommands,
   }
 
+  const tierAImport = hasTierA ? "import { executeTierA, TIER_A_TASKS } from './tier-a.js'\n" : ''
+  const tierAPlanHint = hasTierA
+    ? "`3. Run built-in Tier A task via action: 'run' with params.task in [${TIER_A_TASKS.join(', ')}], or provide endpoint_url / command_override.`"
+    : "'3. Provide endpoint_url or allowlisted command_override (e.g. python3/docker/uv) to execute.'"
+  const tierADispatch = hasTierA
+    ? `
+  if (typeof validated.params?.task === 'string' && validated.params.task.trim() !== '') {
+    const tierResult = await executeTierA({
+      inputPath: validated.inputPath,
+      inputSha256,
+      outputDir: validated.outputDir,
+      params: validated.params,
+      timeoutMs: validated.timeoutMs,
+      signal,
+    })
+    return {
+      ...base,
+      ...tierResult,
+    }
+  }
+`
+    : ''
+
   return `/**
  * Self-contained SciWorkbench adapter for ${project.name} (${project.packageName}).
  * Zero local heavy model weights or bundled binaries required.
@@ -790,7 +892,7 @@ import { createHash } from 'node:crypto'
 import { mkdir, readFile, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
-import { deriveGitCloneUrl, validateRunArgs } from './validator.js'
+${tierAImport}import { deriveGitCloneUrl, validateRunArgs } from './validator.js'
 
 const execFileAsync = promisify(execFile)
 
@@ -908,7 +1010,7 @@ export async function executeAdapter(rawArgs = {}, options = {}) {
         ? \`3. Invoke remote inference endpoint: POST \${validated.endpointUrl}\`
         : validated.commandOverride
           ? \`3. Execute allowlisted local command: \${validated.commandOverride} \${validated.commandArgs.join(' ')}\`.trim()
-          : '3. Provide endpoint_url or allowlisted command_override (e.g. python3/docker/uv) to execute.',
+          : ${tierAPlanHint},
     ]
     return {
       ...base,
@@ -967,6 +1069,7 @@ export async function executeAdapter(rawArgs = {}, options = {}) {
     try {
       const response = await fetch(validated.endpointUrl, {
         method: 'POST',
+        redirect: 'error',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
           projectId: PROJECT_METADATA.id,
@@ -977,7 +1080,20 @@ export async function executeAdapter(rawArgs = {}, options = {}) {
         }),
         signal: controller.signal,
       })
-      const rawText = await response.text()
+      const MAX_REMOTE_RESPONSE_BYTES = 4 * 1024 * 1024
+      const chunks = []
+      let totalBytes = 0
+      if (response.body) {
+        for await (const chunk of response.body) {
+          totalBytes += chunk.byteLength
+          if (totalBytes > MAX_REMOTE_RESPONSE_BYTES) {
+            controller.abort(new Error('Remote response exceeded 4 MiB limit'))
+            throw new Error('Remote endpoint response exceeded 4 MiB safety limit')
+          }
+          chunks.push(chunk)
+        }
+      }
+      const rawText = Buffer.concat(chunks).toString('utf8')
       const remoteResult = toSafeJsonResult(rawText)
       if (!response.ok) {
         throw new Error(\`Remote endpoint returned HTTP \${response.status}: \${rawText.slice(0, 300)}\`)
@@ -1031,6 +1147,7 @@ export async function executeAdapter(rawArgs = {}, options = {}) {
     }
   }
 
+${tierADispatch}
   return {
     ...base,
     status: 'byod_setup_required',
@@ -1142,7 +1259,8 @@ async function generateOnePackage(project) {
   await mkdir(srcDir, { recursive: true })
   await mkdir(localeDir, { recursive: true })
 
-  const { descEn, enJson, zhJson } = buildLocales(project)
+  const hasTierA = existsSync(join(srcDir, 'tier-a.js'))
+  const { descEn, enJson, zhJson } = buildLocales(project, { hasTierA })
   const svg = buildSvgIcon(project)
 
   await Promise.all([
@@ -1154,7 +1272,7 @@ async function generateOnePackage(project) {
     writeFile(join(localeDir, 'zh.json'), zhJson, 'utf8'),
     writeFile(join(srcDir, 'schema.js'), buildSchemaJs(project), 'utf8'),
     writeFile(join(srcDir, 'validator.js'), buildValidatorJs(), 'utf8'),
-    writeFile(join(srcDir, 'adapter.js'), buildAdapterJs(project), 'utf8'),
+    writeFile(join(srcDir, 'adapter.js'), buildAdapterJs(project, { hasTierA }), 'utf8'),
     writeFile(join(pkgDir, 'index.js'), buildIndexJs(project, descEn), 'utf8'),
   ])
 
@@ -1164,6 +1282,7 @@ async function generateOnePackage(project) {
     cleanText(project.subDiscipline, ''),
     cleanText(project.codeLicense, ''),
     project.complianceTier,
+    hasTierA ? 'tier-a' : 'tier-b',
   ].filter(Boolean)
 
   return {
@@ -1189,7 +1308,7 @@ async function generateOnePackage(project) {
       metadata: {
         category: project.discipline,
         keywords: [...new Set(keywords)],
-        labels: [project.complianceTier, 'reproducible'],
+        labels: [project.complianceTier, 'reproducible', hasTierA ? 'tier-a' : 'tier-b'],
       },
       versions: [
         {
@@ -1259,16 +1378,21 @@ async function main() {
     }
   }
 
+  const baseLabels = existingIndex.metadata?.labels ?? {
+    'commercial-safe': { title: { en: 'Commercial Safe (MIT/Apache)', zh: '商用安全协议' } },
+    'academic-byod': { title: { en: 'Academic BYOD', zh: '学术自备数据' } },
+    reproducible: { title: { en: 'SHA-256 Reproducible', zh: 'SHA-256 可复现' } },
+  }
   const updatedIndex = {
     format: 1,
     title: existingIndex.title,
     description: existingIndex.description,
     metadata: {
       categories: DISCIPLINE_CATEGORIES,
-      labels: existingIndex.metadata?.labels ?? {
-        'commercial-safe': { title: { en: 'Commercial Safe (MIT/Apache)', zh: '商用安全协议' } },
-        'academic-byod': { title: { en: 'Academic BYOD', zh: '学术自备数据' } },
-        reproducible: { title: { en: 'SHA-256 Reproducible', zh: 'SHA-256 可复现' } },
+      labels: {
+        ...baseLabels,
+        'tier-a': { title: { en: 'Tier A Executable', zh: 'Tier A 真实可执行' } },
+        'tier-b': { title: { en: 'Tier B Catalog + BYOD', zh: 'Tier B 目录与 BYOD 适配' } },
       },
     },
     plugins: [...mvpPlugins, ...generatedEntries],

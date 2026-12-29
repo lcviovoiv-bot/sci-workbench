@@ -148,7 +148,7 @@ export function createBudgetTracker(rawConfig = {}) {
     return { allowed: true }
   }
 
-  function snapshotOf(agent, estimatedTokens = 0) {
+  function snapshotOf(agent, estimatedTokens = 0, tokenMeterAvailable = true) {
     const state = agent ? stateOf(agent) : {
       turnSteps: 0,
       turnToolCalls: 0,
@@ -177,6 +177,7 @@ export function createBudgetTracker(rawConfig = {}) {
       maxCredits,
       remainingCredits: Math.max(0, Math.round((maxCredits - estimatedCredits) * 1000) / 1000),
       softWarningThresholdTokens: Math.floor(config.maxEstimatedTokensPerSession * config.softWarningRatio),
+      tokenMeterAvailable: Boolean(tokenMeterAvailable),
     }
   }
 
@@ -190,27 +191,30 @@ export function createBudgetTracker(rawConfig = {}) {
 }
 
 function measureEstimatedTokens(ctx, agent) {
-  if (!agent?.session) return 0
+  if (!agent?.session) return { tokens: 0, meterAvailable: false }
   try {
     const meter = typeof ctx.get === 'function' ? ctx.get('tokenMeter') : ctx.tokenMeter
     if (meter && typeof meter.measure === 'function') {
       const result = meter.measure(agent.session)
       if (result && typeof result.totalTokens === 'number' && Number.isFinite(result.totalTokens)) {
-        return result.totalTokens
+        return { tokens: result.totalTokens, meterAvailable: true }
       }
     }
   } catch {
-    // tokenMeter is optional; fall back to 0 when unavailable or session is uninitialized.
+    // Fall through to explicit unavailable status below.
   }
-  return 0
+  return { tokens: 0, meterAvailable: false }
 }
 
-function formatBudgetText(snapshot) {
+function formatBudgetText(snapshot, meterAvailable = true) {
+  const tokenLine = meterAvailable
+    ? `- 会话估算用量：${snapshot.estimatedTokens} / ${snapshot.maxEstimatedTokensPerSession} tokens（剩余 ${snapshot.remainingEstimatedTokens}）`
+    : `- 会话估算用量：${snapshot.estimatedTokens} / ${snapshot.maxEstimatedTokensPerSession} tokens（提示：tokenMeter 未接入，当前仅步数与工具次数熔断生效）`
   return [
     'SciWorkbench 算力预算状态：',
     `- 本轮步数：${snapshot.turnSteps} / ${snapshot.maxStepsPerTurn}（剩余 ${snapshot.remainingStepsThisTurn}）`,
     `- 本轮工具调用：${snapshot.turnToolCalls} / ${snapshot.maxToolCallsPerTurn}（剩余 ${snapshot.remainingToolCallsThisTurn}）`,
-    `- 会话估算用量：${snapshot.estimatedTokens} / ${snapshot.maxEstimatedTokensPerSession} tokens（剩余 ${snapshot.remainingEstimatedTokens}）`,
+    tokenLine,
     `- 估算算力点数：${snapshot.estimatedCredits} / ${snapshot.maxCredits} 点（剩余 ${snapshot.remainingCredits} 点）`,
     `- 累计步数 / 工具调用：${snapshot.totalSteps} / ${snapshot.totalToolCalls}`,
   ].join('\n')
@@ -218,9 +222,16 @@ function formatBudgetText(snapshot) {
 
 export function apply(ctx, rawConfig = {}) {
   const tracker = createBudgetTracker(rawConfig)
+  const warnedMissingMeter = new WeakSet()
+
+  function warnIfMeterUnavailable(agent, meterAvailable) {
+    if (meterAvailable || !agent || warnedMissingMeter.has(agent)) return
+    warnedMissingMeter.add(agent)
+    console.warn('[sci-cost-guard] tokenMeter 不可用：会话 token 熔断暂未生效，当前仅执行单轮步数与工具调用上限保护。')
+  }
 
   ctx.on('session/event', (session, event) => {
-    if (!event || event.type !== 'turn/start') return
+    if (!event || (event.type !== 'turn/start' && event.type !== 'session/resumed')) return
     const agents = typeof ctx.get === 'function' ? ctx.get('agents') : ctx.agents
     const agent = agents && typeof agents.get === 'function' && session?.id
       ? agents.get(session.id)
@@ -233,7 +244,8 @@ export function apply(ctx, rawConfig = {}) {
   ctx.on('agent/pre-step', async (payload, next) => {
     const agent = payload?.agent
     if (agent) {
-      const estimatedTokens = measureEstimatedTokens(ctx, agent)
+      const { tokens: estimatedTokens, meterAvailable } = measureEstimatedTokens(ctx, agent)
+      warnIfMeterUnavailable(agent, meterAvailable)
       const check = tracker.checkPreStep(agent, estimatedTokens)
       if (!check.allowed) {
         console.warn(`[sci-cost-guard] ${check.code}: ${check.reason}`)
@@ -285,6 +297,7 @@ export function apply(ctx, rawConfig = {}) {
           maxCredits: { type: 'number' },
           remainingCredits: { type: 'number' },
           softWarningThresholdTokens: { type: 'integer' },
+          tokenMeterAvailable: { type: 'boolean' },
         },
         required: [
           'turnSteps',
@@ -302,10 +315,11 @@ export function apply(ctx, rawConfig = {}) {
           'maxCredits',
           'remainingCredits',
           'softWarningThresholdTokens',
+          'tokenMeterAvailable',
         ],
         additionalProperties: false,
       },
-      render: (_args, value) => [{ type: 'text', text: formatBudgetText(value) }],
+      render: (_args, value) => [{ type: 'text', text: formatBudgetText(value, value.tokenMeterAvailable) }],
     },
     presentCall: () => ({
       card: 'generic',
@@ -318,8 +332,8 @@ export function apply(ctx, rawConfig = {}) {
       content,
     }),
     async execute(_args, exec) {
-      const estimatedTokens = measureEstimatedTokens(ctx, exec?.agent)
-      return tracker.snapshotOf(exec?.agent, estimatedTokens)
+      const { tokens: estimatedTokens, meterAvailable } = measureEstimatedTokens(ctx, exec?.agent)
+      return tracker.snapshotOf(exec?.agent, estimatedTokens, meterAvailable)
     },
   })
 }

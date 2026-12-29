@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "All-atom Diffusion Transformers",
-    "description": "[学术自备与许可核验 | Unspecified] 统一的潜扩散Transformer，联合生成周期性晶体和非周期性分子，在 QM9、MP20 和 GEOM-DRUGS 上使用 SOTA 结果缩放至 500M 参数"
+    "description": "[学术自备与许可核验 | Tier B 目录+BYOD | Unspecified] 统一的潜扩散Transformer，联合生成周期性晶体和非周期性分子，在 QM9、MP20 和 GEOM-DRUGS 上使用 SOTA 结果缩放至 500M 参数"
   }
 }

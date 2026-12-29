@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "BioNeMo Framework",
-    "description": "[学术自备与许可核验 | Unspecified] NVIDIA 的开源平台，用于大规模构建和调整生物 AI 模型，将 ESM-2、Geneformer、MolMIM 和 DNA 嵌入模型与单 GPU 到多节点训练的配方捆绑在一起"
+    "description": "[学术自备与许可核验 | Tier B 目录+BYOD | Unspecified] NVIDIA 的开源平台，用于大规模构建和调整生物 AI 模型，将 ESM-2、Geneformer、MolMIM 和 DNA 嵌入模型与单 GPU 到多节点训练的配方捆绑在一起"
   }
 }

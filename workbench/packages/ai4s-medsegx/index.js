@@ -62,7 +62,7 @@ export function apply(ctx) {
 
   ctx.tools.register({
     name: RUN_TOOL_NAME,
-    description: "[Commercial-Safe | Apache-2.0] MedSegX (Bioinformatics & Life Sciences - 医疗人工智能与临床应用). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
+    description: "[Commercial-Safe | Tier B Catalog+BYOD | Apache-2.0] MedSegX (Bioinformatics & Life Sciences - 医疗人工智能与临床应用). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
     deferLoading: true,
     timeoutMs: 600000,
     parameters: RUN_TOOL_SCHEMA,

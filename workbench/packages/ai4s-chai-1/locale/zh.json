@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Chai-1",
-    "description": "[商用安全集成 | Apache-2.0] 用于生物分子结构预测（蛋白质、小分子、DNA、RNA、聚糖）的多模态基础模型在基准上实现 SOTA，并具有可选的 MSA/模板支持"
+    "description": "[商用安全集成 | Tier A 真实可执行 | Apache-2.0] 用于生物分子结构预测（蛋白质、小分子、DNA、RNA、聚糖）的多模态基础模型在基准上实现 SOTA，并具有可选的 MSA/模板支持"
   }
 }

@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "DeepConsensus",
-    "description": "[商用安全集成 | BSD-3-Clause] 用于 PacBio HiFi 测序的深度学习纠错工具，使用转换器将原始循环共识子读数组合成最准确的 HiFi 读数"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | BSD-3-Clause] 用于 PacBio HiFi 测序的深度学习纠错工具，使用转换器将原始循环共识子读数组合成最准确的 HiFi 读数"
   }
 }

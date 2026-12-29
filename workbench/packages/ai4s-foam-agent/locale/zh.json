@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Foam-Agent",
-    "description": "[商用安全集成 | MIT] 端到端可组合多智能体框架，用于根据自然语言提示自动执行基于 OpenFOAM 的 CFD 模拟、管理网格划分、案例设置、执行、纠错和后处理"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | MIT] 端到端可组合多智能体框架，用于根据自然语言提示自动执行基于 OpenFOAM 的 CFD 模拟、管理网格划分、案例设置、执行、纠错和后处理"
   }
 }

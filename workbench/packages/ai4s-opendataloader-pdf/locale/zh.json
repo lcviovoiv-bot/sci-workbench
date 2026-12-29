@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "OpenDataLoader PDF",
-    "description": "[商用安全集成 | Apache-2.0] 用于 AI 就绪数据的开源 PDF 解析器，通过布局分析和阅读顺序检测将 PDF 转换为 Markdown/JSON/HTML/Tagged PDF"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | Apache-2.0] 用于 AI 就绪数据的开源 PDF 解析器，通过布局分析和阅读顺序检测将 PDF 转换为 Markdown/JSON/HTML/Tagged PDF"
   }
 }

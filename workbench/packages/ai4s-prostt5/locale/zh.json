@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "ProstT5",
-    "description": "[商用安全集成 | MIT] 在蛋白质序列和结构之间进行翻译的双语蛋白质语言模型，使用 Foldseek 的 3Di 结构字母表在 17M AlphaFoldDB 结构上从 ProtT5-XL 进行微调"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | MIT] 在蛋白质序列和结构之间进行翻译的双语蛋白质语言模型，使用 Foldseek 的 3Di 结构字母表在 17M AlphaFoldDB 结构上从 ProtT5-XL 进行微调"
   }
 }

@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "DreaMS",
-    "description": "[商用安全集成 | MIT] 用于串联质谱 (MS/MS) 的 Transformer 基础模型通过掩蔽峰预测和色谱保留顺序目标对 GeMS 数据集中数百万个未注释的光谱进行自我监督"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | MIT] 用于串联质谱 (MS/MS) 的 Transformer 基础模型通过掩蔽峰预测和色谱保留顺序目标对 GeMS 数据集中数百万个未注释的光谱进行自我监督"
   }
 }

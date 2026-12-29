@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-open-coscientist-agents-langgraph",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] Open Coscientist Agents (LangGraph) (Autonomous Scientific Agents - Co-Scientist 开源复现 / LangGraph 状态图编排).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] Open Coscientist Agents (LangGraph) (Autonomous Scientific Agents - Co-Scientist 开源复现 / LangGraph 状态图编排).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

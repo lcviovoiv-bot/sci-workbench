@@ -202,6 +202,32 @@ test('sci-cost-guard hooks register cleanly and deny over-budget calls', async (
   const status = await tools.get('sci_budget_status').execute({}, { agent })
   assert.equal(status.estimatedTokens, 200)
   assert.equal(status.turnToolCalls, 1)
+  assert.equal(status.tokenMeterAvailable, true)
+
+  sessionEvent({ id: 'sess-1' }, { type: 'session/resumed' })
+  const dAfterResume = await preTool({ agent, name: 'bash' }, async () => ({ kind: 'allow' }))
+  assert.equal(dAfterResume.kind, 'allow')
+})
+
+test('sci-cost-guard reports tokenMeterAvailable=false when tokenMeter is absent', async () => {
+  const tools = new Map()
+  const agent = { id: 'sess-no-meter', session: { id: 'sess-no-meter' } }
+  const ctx = {
+    on() {},
+    get() { return undefined },
+    tools: {
+      register(def) {
+        tools.set(def.name, def)
+        return () => tools.delete(def.name)
+      },
+    },
+  }
+  applyCostGuard(ctx)
+  const status = await tools.get('sci_budget_status').execute({}, { agent })
+  assert.equal(status.estimatedTokens, 0)
+  assert.equal(status.tokenMeterAvailable, false)
+  const rendered = tools.get('sci_budget_status').output.render({}, status)
+  assert.ok(rendered[0].text.includes('tokenMeter 未接入'))
 })
 
 test('market index JSON conforms to DSH format 1 specification when present', async () => {

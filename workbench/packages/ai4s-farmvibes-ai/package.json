@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-farmvibes-ai",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] FarmVibes.AI (Bioinformatics & Life Sciences - 农业人工智能).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] FarmVibes.AI (Bioinformatics & Life Sciences - 农业人工智能).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

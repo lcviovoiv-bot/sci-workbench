@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-openalex",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | CC0-1.0] OpenAlex (General Science & Workbench - 文献与知识管理).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | CC0-1.0] OpenAlex (General Science & Workbench - 文献与知识管理).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

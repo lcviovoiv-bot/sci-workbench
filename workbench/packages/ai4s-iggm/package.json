@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-iggm",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] IgGM (Bioinformatics & Life Sciences - 蛋白质与药物发现).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] IgGM (Bioinformatics & Life Sciences - 蛋白质与药物发现).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

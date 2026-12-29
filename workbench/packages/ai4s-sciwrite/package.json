@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-sciwrite",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Unspecified] SciWrite (General Science & Workbench - 科学写作与协作).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | Unspecified] SciWrite (General Science & Workbench - 科学写作与协作).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

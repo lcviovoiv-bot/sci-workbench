@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Casanovo",
-    "description": "[商用安全集成 | Apache-2.0] Transformer 编码器-解码器，用于串联质谱从头进行肽测序，无需参考数据库即可将 MS/MS 谱图直接转换为肽序列"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | Apache-2.0] Transformer 编码器-解码器，用于串联质谱从头进行肽测序，无需参考数据库即可将 MS/MS 谱图直接转换为肽序列"
   }
 }

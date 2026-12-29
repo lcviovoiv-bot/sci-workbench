@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-ibm-data-prep-kit-pdf-parquet",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | Apache-2.0] IBM Data Prep Kit: PDF→Parquet (Literature & Knowledge Graphs - 生产管道和数据准备).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | Apache-2.0] IBM Data Prep Kit: PDF→Parquet (Literature & Knowledge Graphs - 生产管道和数据准备).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

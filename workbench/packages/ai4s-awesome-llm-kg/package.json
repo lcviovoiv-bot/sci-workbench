@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-awesome-llm-kg",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Unspecified] Awesome-LLM-KG (Literature & Knowledge Graphs - 知识图谱资源).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | Unspecified] Awesome-LLM-KG (Literature & Knowledge Graphs - 知识图谱资源).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

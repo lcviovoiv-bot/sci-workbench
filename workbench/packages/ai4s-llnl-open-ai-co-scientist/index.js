@@ -62,7 +62,7 @@ export function apply(ctx) {
 
   ctx.tools.register({
     name: RUN_TOOL_NAME,
-    description: "[Commercial-Safe | MIT] LLNL Open AI Co-Scientist (Autonomous Scientific Agents - Co-Scientist 开源复现 / 轻量原型与 Gradio UI). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
+    description: "[Commercial-Safe | Tier B Catalog+BYOD | MIT] LLNL Open AI Co-Scientist (Autonomous Scientific Agents - Co-Scientist 开源复现 / 轻量原型与 Gradio UI). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
     deferLoading: true,
     timeoutMs: 600000,
     parameters: RUN_TOOL_SCHEMA,

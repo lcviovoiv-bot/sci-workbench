@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "MinerU-Diffusion",
-    "description": "[商用安全集成 | MIT] 基于扩散的文档 OCR 框架用块级并行扩散解码替换自回归解码"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | MIT] 基于扩散的文档 OCR 框架用块级并行扩散解码替换自回归解码"
   }
 }

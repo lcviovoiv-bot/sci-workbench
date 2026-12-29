@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-deepreviewer-v2",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] Open-source multi-perspective automated peer-review model and pipeline (distinct from Google Deep Review).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] Open-source multi-perspective automated peer-review model and pipeline (distinct from Google Deep Review).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

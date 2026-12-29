@@ -12,7 +12,7 @@
       disabled: !!js "!ctx.get('profileContext')"
       config:
         indexes:
-          - 'http://127.0.0.1:3089/sci-market/index.json'
+          - !!js process.env.SCI_WORKBENCH_MARKET_INDEX_URL || ('http://127.0.0.1:' + (process.env.SCI_WORKBENCH_PORT || process.env.PORT || '3089') + '/sci-market/index.json')
 
     - id: ui-plugin-market
       name: '@deepseek-ai/dsh-client-ui-plugin-market'

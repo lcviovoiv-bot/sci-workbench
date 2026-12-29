@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-structureclaw",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] StructureClaw (SciML & Scientific Computing - 结构与土木工程).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] StructureClaw (SciML & Scientific Computing - 结构与土木工程).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

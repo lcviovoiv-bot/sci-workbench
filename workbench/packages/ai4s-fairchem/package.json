@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-fairchem",
   "version": "0.1.0",
-  "description": "[Academic BYOD | MIT (code) + CC-BY-NC-4.0 (weights)] FAIRChem (Materials & Crystals - 材料发现).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | MIT (code) + CC-BY-NC-4.0 (weights)] FAIRChem (Materials & Crystals - 材料发现).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

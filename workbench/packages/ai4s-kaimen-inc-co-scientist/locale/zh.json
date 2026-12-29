@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Kaimen-Inc / Co-Scientist",
-    "description": "[商用安全集成 | Apache-2.0] Google DeepMind AI Co-Scientist（Nature 2026）的最完整 Python 开源复现（Apache-2.0，300★）。含 Supervisor 持久化 SQLite 任务队列（支持 BUDGET/WALL_CLOCK/ELO_STABLE 预算熔断）、论文附录原版 6 智能体 Jinja 提示词、OpenRouter 分角色混用模型、FAISS 聚类去重与 MCP 引文溯源。"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | Apache-2.0] Google DeepMind AI Co-Scientist（Nature 2026）的最完整 Python 开源复现（Apache-2.0，300★）。含 Supervisor 持久化 SQLite 任务队列（支持 BUDGET/WALL_CLOCK/ELO_STABLE 预算熔断）、论文附录原版 6 智能体 Jinja 提示词、OpenRouter 分角色混用模型、FAISS 聚类去重与 MCP 引文溯源。"
   }
 }

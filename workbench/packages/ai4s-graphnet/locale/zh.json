@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "GraphNeT",
-    "description": "[商用安全集成 | Apache-2.0] 用于中微子望远镜深度学习事件重建的开源 Python 框架，将稀疏的切伦科夫探测器读数转换为图神经网络的图结构输入"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | Apache-2.0] 用于中微子望远镜深度学习事件重建的开源 Python 框架，将稀疏的切伦科夫探测器读数转换为图神经网络的图结构输入"
   }
 }

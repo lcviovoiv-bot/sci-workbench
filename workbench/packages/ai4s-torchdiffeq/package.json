@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-torchdiffeq",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] torchdiffeq (SciML & Scientific Computing - 神经微分方程).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] torchdiffeq (SciML & Scientific Computing - 神经微分方程).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

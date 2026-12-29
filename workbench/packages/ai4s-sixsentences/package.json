@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-sixsentences",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | Apache-2.0] SixSentences (General Science & Workbench - 文献与知识管理).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | Apache-2.0] SixSentences (General Science & Workbench - 文献与知识管理).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

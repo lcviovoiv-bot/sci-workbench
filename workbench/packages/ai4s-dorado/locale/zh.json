@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Dorado",
-    "description": "[学术自备与许可核验 | Unspecified] Oxford Nanopore 用于纳米孔测序的官方深度学习碱基识别器，通过集成修饰碱基（甲基化）检测和高效 CPU/GPU 推理，将原始电信号转换为 DNA/RNA 序列"
+    "description": "[学术自备与许可核验 | Tier B 目录+BYOD | Unspecified] Oxford Nanopore 用于纳米孔测序的官方深度学习碱基识别器，通过集成修饰碱基（甲基化）检测和高效 CPU/GPU 推理，将原始电信号转换为 DNA/RNA 序列"
   }
 }

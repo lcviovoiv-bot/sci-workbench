@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "ParT / Particle Transformer",
-    "description": "[商用安全集成 | MIT] 用于高能物理的 Transformer 架构，将粒子射流视为无序的组成粒子集，使用成对的粒子-粒子注意力来捕获粒子间的相互作用"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | MIT] 用于高能物理的 Transformer 架构，将粒子射流视为无序的组成粒子集，使用成对的粒子-粒子注意力来捕获粒子间的相互作用"
   }
 }

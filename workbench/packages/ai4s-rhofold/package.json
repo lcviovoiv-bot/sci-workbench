@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-rhofold",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | Apache-2.0] RhoFold+ (Bioinformatics & Life Sciences - 基因组学与生物信息学).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | Apache-2.0] RhoFold+ (Bioinformatics & Life Sciences - 基因组学与生物信息学).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

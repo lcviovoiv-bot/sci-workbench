@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-uniscientist",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Unspecified] UniScientist (Autonomous Scientific Agents - 自主研究系统).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | Unspecified] UniScientist (Autonomous Scientific Agents - 自主研究系统).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

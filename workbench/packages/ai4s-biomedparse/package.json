@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-biomedparse",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | Apache-2.0] BiomedParse (Bioinformatics & Life Sciences - 医疗人工智能与临床应用).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | Apache-2.0] BiomedParse (Bioinformatics & Life Sciences - 医疗人工智能与临床应用).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

@@ -62,7 +62,7 @@ export function apply(ctx) {
 
   ctx.tools.register({
     name: RUN_TOOL_NAME,
-    description: "[Academic BYOD | GPL-2.0] Open-source quantum chemistry and solid-state physics software package for atomistic simulations. Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
+    description: "[Academic BYOD | Tier B Catalog+BYOD | GPL-2.0] Open-source quantum chemistry and solid-state physics software package for atomistic simulations. Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
     deferLoading: true,
     timeoutMs: 600000,
     parameters: RUN_TOOL_SCHEMA,

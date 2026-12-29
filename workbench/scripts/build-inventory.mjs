@@ -1416,11 +1416,10 @@ async function main() {
     schemaVersion: 1,
     generatedAt: new Date().toISOString(),
     localDiskSearch: {
-      searchedRoot: '/Users/flunent',
+      searchedRoot: '$HOME',
       standaloneAi4sSpreadsheetFound: false,
       unrelatedLocalSpreadsheets: [
-        '/Users/flunent/WorkBuddy AI/2026-12-23-16-06-54/FR-FCM-Z4KT_31色全光谱流式/实验记录表.xlsx',
-        '/Users/flunent/sci-workbench/workbench/fixtures/sample-expression.csv',
+        'workbench/fixtures/sample-expression.csv',
       ],
       authoritativeCatalogSources: [
         `Notion: AI for Science 项目总表 (425bfeee-e491-8130-a3a3-000b1e9ee9ab, ${seed.sources.master.rowCount} rows)`,
@@ -1491,7 +1490,7 @@ async function main() {
     '',
     '## 1. Local Disk Discovery & Authoritative Sources Audit',
     '',
-    '- **Local Disk Search (`/Users/flunent`, `*.xlsx`, `*.xls`, `*.csv`)**: Confirmed **no standalone local AI4S Excel/CSV catalog file** exists on disk (only unrelated lab files such as `实验记录表.xlsx` and the test fixture `workbench/fixtures/sample-expression.csv`).',
+    '- **Local Disk Search (`$HOME`, `*.xlsx`, `*.xls`, `*.csv`)**: Confirmed **no standalone local AI4S Excel/CSV catalog file** exists on disk (only unrelated local spreadsheets and the test fixture `workbench/fixtures/sample-expression.csv`).',
     `- **Authoritative Prior Catalog (Notion, snapshotted in \`workbench/inventory/seed-notion.json\`)**:`,
     `  - \`AI for Science 项目总表\` (\`425bfeee-e491-8130-a3a3-000b1e9ee9ab\`): **${seed.sources.master.rowCount}** raw rows`,
     `  - \`AI for Science 科研智能体\` (\`425bfeee-e491-8178-aa19-000b6db83fa0\`): **${seed.sources.agents.rowCount}** raw rows`,

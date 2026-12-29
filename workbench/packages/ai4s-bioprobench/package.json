@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-bioprobench",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | Apache-2.0] BioProBench (General Science & Workbench - 实验自动化).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | Apache-2.0] BioProBench (General Science & Workbench - 实验自动化).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

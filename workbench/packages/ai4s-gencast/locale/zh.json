@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "GenCast",
-    "description": "[学术自备与许可核验 | Apache-2.0 (code) + CC-BY-NC-SA-4.0 (weights)] 从同一初始天气状态生成多条可能的演变路径，用于估计未来天气的不确定性。"
+    "description": "[学术自备与许可核验 | Tier B 目录+BYOD | Apache-2.0 (code) + CC-BY-NC-SA-4.0 (weights)] 从同一初始天气状态生成多条可能的演变路径，用于估计未来天气的不确定性。"
   }
 }

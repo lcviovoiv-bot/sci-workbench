@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "AiCE",
-    "description": "[商用安全集成 | MIT] AI 辅助突变提名方法通过将结构和进化约束集成到蛋白质反向折叠模型中来优化蛋白质功能，与 ProteinMPNN、LigandMPNN、ESM-IF1 和 SaProt 兼容"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | MIT] AI 辅助突变提名方法通过将结构和进化约束集成到蛋白质反向折叠模型中来优化蛋白质功能，与 ProteinMPNN、LigandMPNN、ESM-IF1 和 SaProt 兼容"
   }
 }

@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-noether",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Unspecified] Noether (SciML & Scientific Computing - 机械、航空航天和工业工程).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | Unspecified] Noether (SciML & Scientific Computing - 机械、航空航天和工业工程).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

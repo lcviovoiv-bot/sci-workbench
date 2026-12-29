@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-deepinnovator",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] DeepInnovator (SciML & Scientific Computing - 一般科学模型).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] DeepInnovator (SciML & Scientific Computing - 一般科学模型).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-cryodrgn",
   "version": "0.1.0",
-  "description": "[Academic BYOD | GPL-3.0] CryoDRGN (Bioinformatics & Life Sciences - 蛋白质与药物发现).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | GPL-3.0] CryoDRGN (Bioinformatics & Life Sciences - 蛋白质与药物发现).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

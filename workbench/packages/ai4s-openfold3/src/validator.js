@@ -110,6 +110,59 @@ export function validateSafePath(rawPath, fieldName) {
   return resolved
 }
 
+const CLOUD_METADATA_HOSTS = new Set([
+  'metadata.google.internal',
+  'metadata.goog',
+  'metadata.azure.internal',
+  '169.254.169.254',
+  '100.100.100.200',
+])
+
+function parseIpv4(host) {
+  const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(host)
+  if (!m) return null
+  const octets = m.slice(1).map(Number)
+  if (octets.some(n => n > 255)) return null
+  return octets
+}
+
+function classifyEndpointHost(rawHostname) {
+  const host = rawHostname.toLowerCase().replace(/^\[|\]$/g, '')
+  if (CLOUD_METADATA_HOSTS.has(host)) return 'metadata'
+
+  if (host === 'localhost' || host.endsWith('.localhost') || host === '::1' || host === '0:0:0:0:0:0:0:1') {
+    return 'loopback'
+  }
+
+  const v4 = parseIpv4(host)
+  if (v4) {
+    const [a, b] = v4
+    if (a === 169 && b === 254) return 'metadata'
+    if (a === 127) return 'loopback'
+    if (a === 0 || a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127)) {
+      return 'private'
+    }
+    return 'public'
+  }
+
+  if (host.includes(':')) {
+    if (host === '::' || host === '0:0:0:0:0:0:0:0') return 'private'
+    if (/^fe[89ab][0-9a-f]:/i.test(host)) return 'metadata'
+    if (/^f[cd][0-9a-f]{2}:/i.test(host)) return 'private'
+    const mapped = /^::ffff:(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})$/i.exec(host)
+    if (mapped) return classifyEndpointHost(mapped[1])
+  }
+
+  return 'public'
+}
+
+function isEndpointHostAllowlisted(host) {
+  const raw = process.env.SCI_WORKBENCH_ENDPOINT_ALLOWLIST ?? ''
+  if (!raw.trim()) return false
+  const allowset = new Set(raw.split(',').map(s => s.trim().toLowerCase()).filter(Boolean))
+  return allowset.has(host.toLowerCase().replace(/^\[|\]$/g, ''))
+}
+
 export function validateEndpointUrl(rawUrl) {
   if (typeof rawUrl !== 'string') {
     throw new ValidationError('INVALID_ENDPOINT_URL', 'endpoint_url must be a string')
@@ -133,6 +186,33 @@ export function validateEndpointUrl(rawUrl) {
   if (parsed.username !== '' || parsed.password !== '') {
     throw new ValidationError('INVALID_ENDPOINT_URL', 'endpoint_url must not contain embedded credentials')
   }
+
+  const hostClass = classifyEndpointHost(parsed.hostname)
+  if (hostClass === 'metadata') {
+    throw new ValidationError('ENDPOINT_SSRF_BLOCKED', `endpoint_url target "${parsed.hostname}" is a blocked link-local/metadata address`)
+  }
+  if (hostClass === 'loopback') {
+    const allowLocal = process.env.SCI_WORKBENCH_ALLOW_LOCALHOST_ENDPOINTS === '1'
+      || process.env.SCI_WORKBENCH_ALLOW_PRIVATE_ENDPOINTS === '1'
+      || isEndpointHostAllowlisted(parsed.hostname)
+    if (!allowLocal) {
+      throw new ValidationError(
+        'ENDPOINT_SSRF_BLOCKED',
+        `endpoint_url loopback target "${parsed.hostname}" is blocked by default; set SCI_WORKBENCH_ALLOW_LOCALHOST_ENDPOINTS=1 or SCI_WORKBENCH_ENDPOINT_ALLOWLIST to opt in`,
+      )
+    }
+  }
+  if (hostClass === 'private') {
+    const allowPrivate = process.env.SCI_WORKBENCH_ALLOW_PRIVATE_ENDPOINTS === '1'
+      || isEndpointHostAllowlisted(parsed.hostname)
+    if (!allowPrivate) {
+      throw new ValidationError(
+        'ENDPOINT_SSRF_BLOCKED',
+        `endpoint_url private-network target "${parsed.hostname}" is blocked by default; set SCI_WORKBENCH_ALLOW_PRIVATE_ENDPOINTS=1 or SCI_WORKBENCH_ENDPOINT_ALLOWLIST to opt in`,
+      )
+    }
+  }
+
   return parsed.href
 }
 
@@ -215,15 +295,12 @@ export function enforceComplianceGate(action, args, metadata) {
     }
     return true
   }
-  if (gate === 'copyleft-review' || gate === 'license-verification') {
-    if (args.acknowledge_license !== true && args.confirm_non_commercial !== true) {
-      throw new ComplianceGateError(
-        'COMPLIANCE_LICENSE_ACK_REQUIRED',
-        `${metadata.name} (${metadata.license}, gate=${gate}) requires acknowledge_license: true (or confirm_non_commercial: true) before ${action}.`,
-        { projectId: metadata.id, byodGateType: gate, license: metadata.license, requiredFlag: 'acknowledge_license' },
-      )
-    }
-    return true
+  if (args.acknowledge_license !== true && args.confirm_non_commercial !== true) {
+    throw new ComplianceGateError(
+      'COMPLIANCE_LICENSE_ACK_REQUIRED',
+      `${metadata.name} (${metadata.license}, gate=${gate || 'unspecified'}) requires acknowledge_license: true (or confirm_non_commercial: true) before ${action}.`,
+      { projectId: metadata.id, byodGateType: gate, license: metadata.license, requiredFlag: 'acknowledge_license' },
+    )
   }
   return true
 }

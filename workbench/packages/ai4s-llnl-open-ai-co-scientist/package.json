@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-llnl-open-ai-co-scientist",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] LLNL Open AI Co-Scientist (Autonomous Scientific Agents - Co-Scientist 开源复现 / 轻量原型与 Gradio UI).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] LLNL Open AI Co-Scientist (Autonomous Scientific Agents - Co-Scientist 开源复现 / 轻量原型与 Gradio UI).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

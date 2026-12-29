@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-jacobian",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] Jacobian (SciML & Scientific Computing - 科学计算).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] Jacobian (SciML & Scientific Computing - 科学计算).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

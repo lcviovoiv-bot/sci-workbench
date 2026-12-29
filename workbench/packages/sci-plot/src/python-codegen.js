@@ -20,7 +20,11 @@ export function generatePythonScript({
   const widthIn = (preset.singleColumnMm * 1.45 / 25.4).toFixed(2)
   const heightIn = (preset.defaultHeightMm * 1.45 / 25.4).toFixed(2)
   const dataLoader = dataPath
-    ? `df = pd.read_csv(${JSON.stringify(dataPath)})`
+    ? (dataPath.toLowerCase().endsWith('.tsv')
+        ? `df = pd.read_csv(${JSON.stringify(dataPath)}, sep="\\t")`
+        : dataPath.toLowerCase().endsWith('.json')
+          ? `df = pd.read_json(${JSON.stringify(dataPath)})`
+          : `df = pd.read_csv(${JSON.stringify(dataPath)})`)
     : `df = pd.DataFrame(${JSON.stringify(inlineData ?? [], null, 2)})`
 
   const plotBody = (() => {
@@ -41,8 +45,9 @@ for i, g in enumerate(groups):
 ax.set_xticks(x)
 ax.set_xticklabels(categories)
 ax.legend(frameon=False)`
-          : `summary = df.groupby(${JSON.stringify(xCol)})[${JSON.stringify(yCol)}].agg(["mean", "std"]).reset_index()
-ax.bar(summary[${JSON.stringify(xCol)}].astype(str), summary["mean"], yerr=summary["std"].fillna(0), capsize=3,
+          : `categories = list(dict.fromkeys(df[${JSON.stringify(xCol)}].astype(str)))
+summary = df.groupby(${JSON.stringify(xCol)})[${JSON.stringify(yCol)}].agg(["mean", "std"]).reindex(categories).reset_index()
+ax.bar(summary[${JSON.stringify(xCol)}].astype(str), summary["mean"].fillna(0), yerr=summary["std"].fillna(0), capsize=3,
        color=[PALETTE[i % len(PALETTE)] for i in range(len(summary))], edgecolor="#111827", linewidth=0.5)`
 
       case 'box':
@@ -72,7 +77,10 @@ ${call}`
 
       case 'volcano':
         return `fc = pd.to_numeric(df[${JSON.stringify(xCol)}], errors="coerce")
-pv = pd.to_numeric(df[${JSON.stringify(yCol)}], errors="coerce").clip(lower=1e-12)
+pv_raw = pd.to_numeric(df[${JSON.stringify(yCol)}], errors="coerce")
+valid_mask = fc.notna() & pv_raw.notna() & (pv_raw >= 0) & (pv_raw <= 1)
+fc = fc[valid_mask]
+pv = pv_raw[valid_mask].clip(lower=1e-12)
 neg_log_p = -np.log10(pv)
 up = (neg_log_p >= -np.log10(${pThreshold})) & (fc >= ${fcThreshold})
 down = (neg_log_p >= -np.log10(${pThreshold})) & (fc <= -${fcThreshold})
@@ -104,6 +112,8 @@ fig.colorbar(im, ax=ax, shrink=0.85)`
 Auto-generated reproducible figure script by SciWorkbench (sci-plot).
 Journal preset: ${preset.label} (${preset.dpi} DPI specification)
 Chart type: ${chartType}
+Reproducibility environment: Python >= 3.10, numpy >= 1.24, pandas >= 2.0, matplotlib >= 3.7
+Install: pip install "numpy>=1.24" "pandas>=2.0" "matplotlib>=3.7"
 """
 import numpy as np
 import pandas as pd

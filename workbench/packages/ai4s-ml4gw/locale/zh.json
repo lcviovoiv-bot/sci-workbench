@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "ML4GW",
-    "description": "[学术自备与许可核验 | GPL-3.0] PyTorch 库，用于训练引力波物理神经网络，提供可微分 PSD 估计、白化、SNR 计算、干涉仪响应投影、波形模拟和流数据加载器"
+    "description": "[学术自备与许可核验 | Tier B 目录+BYOD | GPL-3.0] PyTorch 库，用于训练引力波物理神经网络，提供可微分 PSD 估计、白化、SNR 计算、干涉仪响应投影、波形模拟和流数据加载器"
   }
 }

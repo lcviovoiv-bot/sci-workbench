@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "WeatherNext",
-    "description": "[学术自备与许可核验 | Apache-2.0 (code) + CC-BY-NC-SA-4.0 (weights)] 来自 DeepMind 和 Google Research 的操作质量开放天气模型系列，包括 WeatherNext Graph（确定性 GNN 中期预测，以 GraphCast 形式发布）、WeatherNext Gen（扩散系综）"
+    "description": "[学术自备与许可核验 | Tier B 目录+BYOD | Apache-2.0 (code) + CC-BY-NC-SA-4.0 (weights)] 来自 DeepMind 和 Google Research 的操作质量开放天气模型系列，包括 WeatherNext Graph（确定性 GNN 中期预测，以 GraphCast 形式发布）、WeatherNext Gen（扩散系综）"
   }
 }

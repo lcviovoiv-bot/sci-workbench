@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-qupath",
   "version": "0.1.0",
-  "description": "[Academic BYOD | GPL-3.0] QuPath (Bioinformatics & Life Sciences - 医疗人工智能与临床应用).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | GPL-3.0] QuPath (Bioinformatics & Life Sciences - 医疗人工智能与临床应用).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

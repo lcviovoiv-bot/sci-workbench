@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-huatuogpt-o1",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Unspecified] HuatuoGPT-o1 (SciML & Scientific Computing - 特定领域模型).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | Unspecified] HuatuoGPT-o1 (SciML & Scientific Computing - 特定领域模型).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

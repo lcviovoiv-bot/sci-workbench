@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "FoldBack",
-    "description": "[商用安全集成 | Apache-2.0] 目标感知肽设计框架，通过蛋白质语言模型的多模式适配器调整将受体序列和结构视为上下文（ESMC + ProteinMPNN 功能）"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | Apache-2.0] 目标感知肽设计框架，通过蛋白质语言模型的多模式适配器调整将受体序列和结构视为上下文（ESMC + ProteinMPNN 功能）"
   }
 }

@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-netket",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | Apache-2.0] NetKet (Physics & Astronomy - 物理机器学习).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | Apache-2.0] NetKet (Physics & Astronomy - 物理机器学习).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "OmicVerse",
-    "description": "[学术自备与许可核验 | GPL-3.0] 用于批量、单细胞和空间 RNA-seq 多组学分析的统一 Python 框架，具有深度学习反卷积 (VAE) 和图神经网络，桥接 Bindea、Bindea、scanpy 和 squidpy 生态系统"
+    "description": "[学术自备与许可核验 | Tier B 目录+BYOD | GPL-3.0] 用于批量、单细胞和空间 RNA-seq 多组学分析的统一 Python 框架，具有深度学习反卷积 (VAE) 和图神经网络，桥接 Bindea、Bindea、scanpy 和 squidpy 生态系统"
   }
 }

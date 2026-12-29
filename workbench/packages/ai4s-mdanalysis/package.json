@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-mdanalysis",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | LGPL-2.1] MDAnalysis (SciML & Scientific Computing - 专业框架).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | LGPL-2.1] MDAnalysis (SciML & Scientific Computing - 专业框架).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

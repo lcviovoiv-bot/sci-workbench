@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-bioclip-2",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] BioCLIP 2 (Bioinformatics & Life Sciences - 生态建模).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] BioCLIP 2 (Bioinformatics & Life Sciences - 生态建模).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

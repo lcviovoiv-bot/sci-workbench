@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "TorchANI",
-    "description": "[商用安全集成 | MIT] ANI 系列神经网络原子间势的官方免费开源 PyTorch 实现，提供预训练的 ANI-1ccx/ANI-1x/ANI-2x 集成，具有能量和力训练、内置单位转换"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | MIT] ANI 系列神经网络原子间势的官方免费开源 PyTorch 实现，提供预训练的 ANI-1ccx/ANI-1x/ANI-2x 集成，具有能量和力训练、内置单位转换"
   }
 }

@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-csswitch-linux",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] CSSwitch Linux (Autonomous Scientific Agents - Claude Science 兼容与模型路由).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] CSSwitch Linux (Autonomous Scientific Agents - Claude Science 兼容与模型路由).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

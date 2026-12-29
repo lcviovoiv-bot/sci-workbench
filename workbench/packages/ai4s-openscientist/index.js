@@ -62,7 +62,7 @@ export function apply(ctx) {
 
   ctx.tools.register({
     name: RUN_TOOL_NAME,
-    description: "[Commercial-Safe | Apache-2.0] OpenScientist (General Science & Workbench - 自主科研工作台 / 隔离执行沙箱与数据分析闭环). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
+    description: "[Commercial-Safe | Tier B Catalog+BYOD | Apache-2.0] OpenScientist (General Science & Workbench - 自主科研工作台 / 隔离执行沙箱与数据分析闭环). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
     deferLoading: true,
     timeoutMs: 600000,
     parameters: RUN_TOOL_SCHEMA,

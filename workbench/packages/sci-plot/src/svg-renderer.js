@@ -69,7 +69,7 @@ function meanAndSd(nums) {
   return { mean, sd: Math.sqrt(variance) }
 }
 
-function quantile(sorted, q) {
+export function quantile(sorted, q) {
   if (sorted.length === 0) return 0
   const pos = (sorted.length - 1) * q
   const base = Math.floor(pos)
@@ -78,6 +78,137 @@ function quantile(sorted, q) {
     return sorted[base] + rest * (sorted[base + 1] - sorted[base])
   }
   return sorted[base]
+}
+
+export function computeBoxStats(values) {
+  const sorted = values.filter(Number.isFinite).sort((a, b) => a - b)
+  if (sorted.length === 0) {
+    return { n: 0, min: 0, max: 0, q1: 0, median: 0, q3: 0, iqr: 0, whiskerLow: 0, whiskerHigh: 0, outliers: [] }
+  }
+  const q1 = quantile(sorted, 0.25)
+  const median = quantile(sorted, 0.5)
+  const q3 = quantile(sorted, 0.75)
+  const iqr = q3 - q1
+  const lowFence = q1 - 1.5 * iqr
+  const highFence = q3 + 1.5 * iqr
+  const inliers = sorted.filter(v => v >= lowFence && v <= highFence)
+  const outliers = sorted.filter(v => v < lowFence || v > highFence)
+  return {
+    n: sorted.length,
+    min: sorted[0],
+    max: sorted[sorted.length - 1],
+    q1,
+    median,
+    q3,
+    iqr,
+    whiskerLow: inliers.length ? inliers[0] : sorted[0],
+    whiskerHigh: inliers.length ? inliers[inliers.length - 1] : sorted[sorted.length - 1],
+    outliers,
+  }
+}
+
+export function evaluatePlotDiagnostics({
+  rows,
+  chartType,
+  xCol,
+  yCol,
+  groupCol,
+  pThreshold = 0.05,
+  fcThreshold = 1.0,
+}) {
+  const warnings = []
+  const totalRows = Array.isArray(rows) ? rows.length : 0
+
+  if (chartType === 'volcano') {
+    let validRows = 0
+    let droppedRows = 0
+    let up = 0
+    let down = 0
+    let notSignificant = 0
+    const pLine = -Math.log10(pThreshold)
+    for (const r of rows) {
+      const fc = toNum(r[xCol])
+      const pRaw = toNum(r[yCol])
+      if (!Number.isFinite(fc) || !Number.isFinite(pRaw) || pRaw < 0 || pRaw > 1) {
+        droppedRows += 1
+        continue
+      }
+      validRows += 1
+      const negLogP = -Math.log10(pRaw > 0 ? pRaw : 1e-300)
+      if (negLogP >= pLine && fc >= fcThreshold) up += 1
+      else if (negLogP >= pLine && fc <= -fcThreshold) down += 1
+      else notSignificant += 1
+    }
+    if (droppedRows > 0) {
+      warnings.push(`Dropped ${droppedRows} row(s) with non-numeric or out-of-range p-values (<0 or >1).`)
+    }
+    if (validRows < 3) {
+      warnings.push(`Low observation count (${validRows}) for volcano plot.`)
+    }
+    return {
+      chartType,
+      warnings,
+      summary: {
+        totalRows,
+        validRows,
+        droppedRows,
+        volcanoCounts: { up, down, notSignificant },
+      },
+    }
+  }
+
+  if (chartType === 'bar' || chartType === 'box') {
+    const groups = new Map()
+    let validRows = 0
+    let droppedRows = 0
+    for (const r of rows) {
+      const y = toNum(r[yCol])
+      if (!Number.isFinite(y)) {
+        droppedRows += 1
+        continue
+      }
+      validRows += 1
+      const key = groupCol && chartType === 'bar'
+        ? `${String(r[xCol] ?? '')}::${String(r[groupCol] ?? '')}`
+        : String(r[xCol] ?? '')
+      groups.set(key, (groups.get(key) || 0) + 1)
+    }
+    const smallGroups = [...groups.entries()].filter(([, n]) => n < 3).map(([k, n]) => `${k} (n=${n})`)
+    if (smallGroups.length > 0) {
+      warnings.push(`Small sample size (<3) in group(s): ${smallGroups.join(', ')}; error bars or quartiles may be unstable.`)
+    }
+    if (droppedRows > 0) {
+      warnings.push(`Dropped ${droppedRows} row(s) with non-numeric ${yCol} values.`)
+    }
+    return {
+      chartType,
+      warnings,
+      summary: {
+        totalRows,
+        validRows,
+        droppedRows,
+        groupCounts: Object.fromEntries(groups),
+      },
+    }
+  }
+
+  let validRows = 0
+  let droppedRows = 0
+  for (const r of rows) {
+    const ok = chartType === 'heatmap'
+      ? Number.isFinite(toNum(r[yCol]))
+      : Number.isFinite(toNum(r[xCol])) && Number.isFinite(toNum(r[yCol]))
+    if (ok) validRows += 1
+    else droppedRows += 1
+  }
+  if (droppedRows > 0) {
+    warnings.push(`Dropped ${droppedRows} row(s) with non-numeric coordinates.`)
+  }
+  return {
+    chartType,
+    warnings,
+    summary: { totalRows, validRows, droppedRows },
+  }
 }
 
 function lerpColor(hexA, hexB, t) {
@@ -259,20 +390,19 @@ export function renderPublicationSvg({
     const yToPx = v => plotY + plotH - ((v - yScale.min) / (yScale.max - yScale.min)) * plotH
 
     categories.forEach((cat, idx) => {
-      const vals = rows.filter(r => String(r[xCol] ?? '') === cat).map(r => toNum(r[yCol])).filter(Number.isFinite).sort((a, b) => a - b)
+      const vals = rows.filter(r => String(r[xCol] ?? '') === cat).map(r => toNum(r[yCol])).filter(Number.isFinite)
       if (vals.length === 0) return
-      const minV = vals[0]
-      const maxV = vals[vals.length - 1]
-      const q1 = quantile(vals, 0.25)
-      const med = quantile(vals, 0.5)
-      const q3 = quantile(vals, 0.75)
+      const stats = computeBoxStats(vals)
       const cx = plotX + idx * slotW + slotW / 2
       const color = palette[idx % palette.length]
-      body.push(`<line x1="${cx.toFixed(1)}" y1="${yToPx(minV).toFixed(1)}" x2="${cx.toFixed(1)}" y2="${yToPx(maxV).toFixed(1)}" stroke="#111827" stroke-width="1"/>`)
-      body.push(`<line x1="${(cx - boxW * 0.3).toFixed(1)}" y1="${yToPx(minV).toFixed(1)}" x2="${(cx + boxW * 0.3).toFixed(1)}" y2="${yToPx(minV).toFixed(1)}" stroke="#111827" stroke-width="1"/>`)
-      body.push(`<line x1="${(cx - boxW * 0.3).toFixed(1)}" y1="${yToPx(maxV).toFixed(1)}" x2="${(cx + boxW * 0.3).toFixed(1)}" y2="${yToPx(maxV).toFixed(1)}" stroke="#111827" stroke-width="1"/>`)
-      body.push(`<rect x="${(cx - boxW / 2).toFixed(1)}" y="${yToPx(q3).toFixed(1)}" width="${boxW.toFixed(1)}" height="${Math.max(1.5, yToPx(q1) - yToPx(q3)).toFixed(1)}" fill="${color}" fill-opacity="0.72" stroke="#111827" stroke-width="1"/>`)
-      body.push(`<line x1="${(cx - boxW / 2).toFixed(1)}" y1="${yToPx(med).toFixed(1)}" x2="${(cx + boxW / 2).toFixed(1)}" y2="${yToPx(med).toFixed(1)}" stroke="#111827" stroke-width="1.8"/>`)
+      body.push(`<line x1="${cx.toFixed(1)}" y1="${yToPx(stats.whiskerLow).toFixed(1)}" x2="${cx.toFixed(1)}" y2="${yToPx(stats.whiskerHigh).toFixed(1)}" stroke="#111827" stroke-width="1"/>`)
+      body.push(`<line x1="${(cx - boxW * 0.3).toFixed(1)}" y1="${yToPx(stats.whiskerLow).toFixed(1)}" x2="${(cx + boxW * 0.3).toFixed(1)}" y2="${yToPx(stats.whiskerLow).toFixed(1)}" stroke="#111827" stroke-width="1"/>`)
+      body.push(`<line x1="${(cx - boxW * 0.3).toFixed(1)}" y1="${yToPx(stats.whiskerHigh).toFixed(1)}" x2="${(cx + boxW * 0.3).toFixed(1)}" y2="${yToPx(stats.whiskerHigh).toFixed(1)}" stroke="#111827" stroke-width="1"/>`)
+      body.push(`<rect x="${(cx - boxW / 2).toFixed(1)}" y="${yToPx(stats.q3).toFixed(1)}" width="${boxW.toFixed(1)}" height="${Math.max(1.5, yToPx(stats.q1) - yToPx(stats.q3)).toFixed(1)}" fill="${color}" fill-opacity="0.72" stroke="#111827" stroke-width="1"/>`)
+      body.push(`<line x1="${(cx - boxW / 2).toFixed(1)}" y1="${yToPx(stats.median).toFixed(1)}" x2="${(cx + boxW / 2).toFixed(1)}" y2="${yToPx(stats.median).toFixed(1)}" stroke="#111827" stroke-width="1.8"/>`)
+      stats.outliers.forEach((ov) => {
+        body.push(`<circle cx="${cx.toFixed(1)}" cy="${yToPx(ov).toFixed(1)}" r="3" fill="none" stroke="#111827" stroke-width="1"/>`)
+      })
       body.push(`<text x="${cx.toFixed(1)}" y="${(plotY + plotH + 19).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#374151">${escapeXml(cat)}</text>`)
     })
   } else if (chartType === 'scatter' || chartType === 'line') {
@@ -314,9 +444,10 @@ export function renderPublicationSvg({
     const pts = rows.map(r => {
       const fc = toNum(r[xCol])
       const pRaw = toNum(r[yCol])
-      const p = pRaw > 0 ? pRaw : 1e-12
+      if (!Number.isFinite(fc) || !Number.isFinite(pRaw) || pRaw < 0 || pRaw > 1) return null
+      const p = pRaw > 0 ? pRaw : 1e-300
       return { fc, negLogP: -Math.log10(p) }
-    }).filter(pt => Number.isFinite(pt.fc) && Number.isFinite(pt.negLogP))
+    }).filter(Boolean)
     if (pts.length === 0) {
       throw new Error(`sci-plot: no valid numeric (log2FC="${xCol}", pvalue="${yCol}") points found for volcano chart`)
     }

@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-cebra",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Non-Commercial] CEBRA (Bioinformatics & Life Sciences - 神经科学与行为分析).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | Non-Commercial] CEBRA (Bioinformatics & Life Sciences - 神经科学与行为分析).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

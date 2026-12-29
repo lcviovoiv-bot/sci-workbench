@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-synthemol",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] SyntheMol (Chemistry & Cheminformatics - 化学合成).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] SyntheMol (Chemistry & Cheminformatics - 化学合成).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

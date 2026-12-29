@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Academic Paper Search",
-    "description": "[商用安全集成 | MIT] 用于 Codex、Claude Code 和 DeepSeek 代理的多源文献检索 Skill 和 MCP 服务器，查询 CrossRef、PubMed、arXiv、OpenAlex 和 Europe PMC，具有重复数据删除、MeSH 支持"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | MIT] 用于 Codex、Claude Code 和 DeepSeek 代理的多源文献检索 Skill 和 MCP 服务器，查询 CrossRef、PubMed、arXiv、OpenAlex 和 Europe PMC，具有重复数据删除、MeSH 支持"
   }
 }

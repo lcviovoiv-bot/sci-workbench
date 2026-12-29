@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-arc-virtual-cell-atlas",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Unspecified] Arc Virtual Cell Atlas (Benchmarks & Open Datasets - 生物学与医学).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | Unspecified] Arc Virtual Cell Atlas (Benchmarks & Open Datasets - 生物学与医学).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

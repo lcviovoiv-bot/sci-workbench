@@ -62,7 +62,7 @@ export function apply(ctx) {
 
   ctx.tools.register({
     name: RUN_TOOL_NAME,
-    description: "[Academic BYOD | Apache-2.0 (code) + Health AI Developer Foundations (Non-Commercial) (weights)] TxGemma (Bioinformatics & Life Sciences - 蛋白质与药物发现). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
+    description: "[Academic BYOD | Tier B Catalog+BYOD | Apache-2.0 (code) + Health AI Developer Foundations (Non-Commercial) (weights)] TxGemma (Bioinformatics & Life Sciences - 蛋白质与药物发现). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
     deferLoading: true,
     timeoutMs: 600000,
     parameters: RUN_TOOL_SCHEMA,

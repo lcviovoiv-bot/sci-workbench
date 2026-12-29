@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "TorchDrug",
-    "description": "[商用安全集成 | Apache-2.0] 强大而灵活的药物发现机器学习平台，通过 PyTorch 后端提供分子属性预测、生成模型、知识图推理和反应预测的综合工具"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | Apache-2.0] 强大而灵活的药物发现机器学习平台，通过 PyTorch 后端提供分子属性预测、生成模型、知识图推理和反应预测的综合工具"
   }
 }

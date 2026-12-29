@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-uma",
   "version": "0.1.0",
-  "description": "[Academic BYOD | MIT (code) + FAIR Research License (Non-Commercial) (weights)] UMA (Materials & Crystals - 材料发现).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | MIT (code) + FAIR Research License (Non-Commercial) (weights)] UMA (Materials & Crystals - 材料发现).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

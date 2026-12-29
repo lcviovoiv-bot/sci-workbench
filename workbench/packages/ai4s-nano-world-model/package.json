@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-nano-world-model",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] Nano World Model (SciML & Scientific Computing - 专业框架).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] Nano World Model (SciML & Scientific Computing - 专业框架).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

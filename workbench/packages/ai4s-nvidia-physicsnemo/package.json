@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-nvidia-physicsnemo",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | Apache-2.0] NVIDIA PhysicsNeMo (SciML & Scientific Computing - 物理信息神经网络).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | Apache-2.0] NVIDIA PhysicsNeMo (SciML & Scientific Computing - 物理信息神经网络).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

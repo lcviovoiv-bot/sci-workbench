@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "olmOCR",
-    "description": "[商用安全集成 | Apache-2.0] 用于将学术 PDF 线性化为 LLM 就绪文本的工具包，具有高精度和结构保留，并针对科学文献提取进行了优化"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | Apache-2.0] 用于将学术 PDF 线性化为 LLM 就绪文本的工具包，具有高精度和结构保留，并针对科学文献提取进行了优化"
   }
 }

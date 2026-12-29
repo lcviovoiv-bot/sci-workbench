@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "TabFM",
-    "description": "[商用安全集成 | Apache-2.0] Scikit-learn 兼容的表格基础模型，通过上下文学习对混合类型表格数据集进行零样本分类和回归"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | Apache-2.0] Scikit-learn 兼容的表格基础模型，通过上下文学习对混合类型表格数据集进行零样本分类和回归"
   }
 }

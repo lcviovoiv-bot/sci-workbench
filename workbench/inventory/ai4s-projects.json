@@ -2,11 +2,10 @@
   "schemaVersion": 1,
   "generatedAt": "2026-12-28T01:39:15.211Z",
   "localDiskSearch": {
-    "searchedRoot": "/Users/flunent",
+    "searchedRoot": "$HOME",
     "standaloneAi4sSpreadsheetFound": false,
     "unrelatedLocalSpreadsheets": [
-      "/Users/flunent/WorkBuddy AI/2026-12-23-16-06-54/FR-FCM-Z4KT_31色全光谱流式/实验记录表.xlsx",
-      "/Users/flunent/sci-workbench/workbench/fixtures/sample-expression.csv"
+      "workbench/fixtures/sample-expression.csv"
     ],
     "authoritativeCatalogSources": [
       "Notion: AI for Science 项目总表 (425bfeee-e491-8130-a3a3-000b1e9ee9ab, 673 rows)",

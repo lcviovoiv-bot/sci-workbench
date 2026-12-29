@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Sage",
-    "description": "[商用安全集成 | MIT] 用 Rust 编写的高性能开源蛋白质组数据库搜索引擎，通过机器学习 PSM 重新评分 (LDA) 的片段索引搜索将原始质谱转换为肽鉴定"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | MIT] 用 Rust 编写的高性能开源蛋白质组数据库搜索引擎，通过机器学习 PSM 重新评分 (LDA) 的片段索引搜索将原始质谱转换为肽鉴定"
   }
 }

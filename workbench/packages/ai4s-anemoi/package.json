@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-anemoi",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | Apache-2.0] Anemoi (Earth & Climate Science - 气候建模).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | Apache-2.0] Anemoi (Earth & Climate Science - 气候建模).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

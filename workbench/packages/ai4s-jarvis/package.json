@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-jarvis",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Unspecified] JARVIS (Materials & Crystals - 材料发现).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | Unspecified] JARVIS (Materials & Crystals - 材料发现).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

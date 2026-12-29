@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-orkas",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] Orkas (General Science & Workbench - 交互式研究环境).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] Orkas (General Science & Workbench - 交互式研究环境).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

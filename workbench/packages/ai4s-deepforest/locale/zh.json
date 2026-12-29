@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "DeepForest",
-    "description": "[商用安全集成 | MIT] 第一个开源深度学习包，用于检测机载 RGB 图像中的生态对象（单个树冠和鸟类），基于 torchvision 对象检测和预先训练的 NEON 树冠和鸟类模型"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | MIT] 第一个开源深度学习包，用于检测机载 RGB 图像中的生态对象（单个树冠和鸟类），基于 torchvision 对象检测和预先训练的 NEON 树冠和鸟类模型"
   }
 }

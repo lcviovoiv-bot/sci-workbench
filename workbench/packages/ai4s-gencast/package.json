@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-gencast",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Apache-2.0 (code) + CC-BY-NC-SA-4.0 (weights)] GenCast (Earth & Climate Science - 气候建模).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | Apache-2.0 (code) + CC-BY-NC-SA-4.0 (weights)] GenCast (Earth & Climate Science - 气候建模).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

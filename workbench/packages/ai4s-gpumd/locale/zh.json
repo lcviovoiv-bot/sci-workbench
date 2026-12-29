@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "GPUMD",
-    "description": "[学术自备与许可核验 | Unspecified] 高性能、GPU 原生分子动力学包，通过内置“nep”训练可执行文件支持经验势和神经进化势 (NEP)"
+    "description": "[学术自备与许可核验 | Tier B 目录+BYOD | Unspecified] 高性能、GPU 原生分子动力学包，通过内置“nep”训练可执行文件支持经验势和神经进化势 (NEP)"
   }
 }

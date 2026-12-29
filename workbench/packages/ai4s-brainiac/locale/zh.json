@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "BrainIAC",
-    "description": "[学术自备与许可核验 | Non-Commercial] 用于广义结构脑 MRI 分析的自监督视觉基础模型，对来自不同数据集的约 49,000 次扫描进行了预训练，并概括了大脑年龄预测、痴呆/MCI 分类"
+    "description": "[学术自备与许可核验 | Tier B 目录+BYOD | Non-Commercial] 用于广义结构脑 MRI 分析的自监督视觉基础模型，对来自不同数据集的约 49,000 次扫描进行了预训练，并概括了大脑年龄预测、痴呆/MCI 分类"
   }
 }

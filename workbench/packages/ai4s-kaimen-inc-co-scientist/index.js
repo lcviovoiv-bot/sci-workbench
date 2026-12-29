@@ -62,7 +62,7 @@ export function apply(ctx) {
 
   ctx.tools.register({
     name: RUN_TOOL_NAME,
-    description: "[Commercial-Safe | Apache-2.0] Kaimen-Inc / Co-Scientist (Autonomous Scientific Agents - Co-Scientist 开源复现 / 假设演化与 Elo 辩论编排). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
+    description: "[Commercial-Safe | Tier B Catalog+BYOD | Apache-2.0] Kaimen-Inc / Co-Scientist (Autonomous Scientific Agents - Co-Scientist 开源复现 / 假设演化与 Elo 辩论编排). Supports plan, run, and byod_fetch modes with parameter validation and license compliance gates.",
     deferLoading: true,
     timeoutMs: 600000,
     parameters: RUN_TOOL_SCHEMA,

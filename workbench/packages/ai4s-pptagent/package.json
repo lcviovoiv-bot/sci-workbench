@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-pptagent",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] PPTAgent (Literature & Knowledge Graphs - 幻灯片和演示文稿生成).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] PPTAgent (Literature & Knowledge Graphs - 幻灯片和演示文稿生成).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto'
 import { mkdir, readFile, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
+import { executeTierA, TIER_A_TASKS } from './tier-a.js'
 import { deriveGitCloneUrl, validateRunArgs } from './validator.js'
 
 const execFileAsync = promisify(execFile)
@@ -159,7 +160,7 @@ export async function executeAdapter(rawArgs = {}, options = {}) {
         ? `3. Invoke remote inference endpoint: POST ${validated.endpointUrl}`
         : validated.commandOverride
           ? `3. Execute allowlisted local command: ${validated.commandOverride} ${validated.commandArgs.join(' ')}`.trim()
-          : '3. Provide endpoint_url or allowlisted command_override (e.g. python3/docker/uv) to execute.',
+          : `3. Run built-in Tier A task via action: 'run' with params.task in [${TIER_A_TASKS.join(', ')}], or provide endpoint_url / command_override.`,
     ]
     return {
       ...base,
@@ -218,6 +219,7 @@ export async function executeAdapter(rawArgs = {}, options = {}) {
     try {
       const response = await fetch(validated.endpointUrl, {
         method: 'POST',
+        redirect: 'error',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
           projectId: PROJECT_METADATA.id,
@@ -228,7 +230,20 @@ export async function executeAdapter(rawArgs = {}, options = {}) {
         }),
         signal: controller.signal,
       })
-      const rawText = await response.text()
+      const MAX_REMOTE_RESPONSE_BYTES = 4 * 1024 * 1024
+      const chunks = []
+      let totalBytes = 0
+      if (response.body) {
+        for await (const chunk of response.body) {
+          totalBytes += chunk.byteLength
+          if (totalBytes > MAX_REMOTE_RESPONSE_BYTES) {
+            controller.abort(new Error('Remote response exceeded 4 MiB limit'))
+            throw new Error('Remote endpoint response exceeded 4 MiB safety limit')
+          }
+          chunks.push(chunk)
+        }
+      }
+      const rawText = Buffer.concat(chunks).toString('utf8')
       const remoteResult = toSafeJsonResult(rawText)
       if (!response.ok) {
         throw new Error(`Remote endpoint returned HTTP ${response.status}: ${rawText.slice(0, 300)}`)
@@ -279,6 +294,22 @@ export async function executeAdapter(rawArgs = {}, options = {}) {
         }
       }
       throw err
+    }
+  }
+
+
+  if (typeof validated.params?.task === 'string' && validated.params.task.trim() !== '') {
+    const tierResult = await executeTierA({
+      inputPath: validated.inputPath,
+      inputSha256,
+      outputDir: validated.outputDir,
+      params: validated.params,
+      timeoutMs: validated.timeoutMs,
+      signal,
+    })
+    return {
+      ...base,
+      ...tierResult,
     }
   }
 

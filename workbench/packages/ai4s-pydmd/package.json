@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-pydmd",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] PyDMD (SciML & Scientific Computing - 神经算子和模型发现).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] PyDMD (SciML & Scientific Computing - 神经算子和模型发现).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

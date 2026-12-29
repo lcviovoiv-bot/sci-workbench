@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-mozilla-document-to-markdown",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] Mozilla document-to-markdown (Literature & Knowledge Graphs - 生产管道和数据准备).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] Mozilla document-to-markdown (Literature & Knowledge Graphs - 生产管道和数据准备).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

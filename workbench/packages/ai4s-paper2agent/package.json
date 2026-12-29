@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-paper2agent",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] Paper2Agent (General Science & Workbench - 自动代码生成).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] Paper2Agent (General Science & Workbench - 自动代码生成).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

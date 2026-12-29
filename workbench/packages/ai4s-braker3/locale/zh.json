@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "BRAKER3",
-    "description": "[学术自备与许可核验 | Unspecified] 全自动真核基因组注释管道将自我训练的 GeneMark-ETP 与机器学习的 AUGUSTUS 参数相结合，从 RNA-seq 和蛋白质同源性证据预测蛋白质编码基因结构"
+    "description": "[学术自备与许可核验 | Tier B 目录+BYOD | Unspecified] 全自动真核基因组注释管道将自我训练的 GeneMark-ETP 与机器学习的 AUGUSTUS 参数相结合，从 RNA-seq 和蛋白质同源性证据预测蛋白质编码基因结构"
   }
 }

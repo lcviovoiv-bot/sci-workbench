@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-google-dataset-search",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | CC-BY-4.0] Google Dataset Search (Benchmarks & Open Datasets - 多学科).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | CC-BY-4.0] Google Dataset Search (Benchmarks & Open Datasets - 多学科).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

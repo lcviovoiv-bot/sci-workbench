@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-bionemo-recipes",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Unspecified] BioNeMo Recipes (SciML & Scientific Computing - 特定领域模型).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | Unspecified] BioNeMo Recipes (SciML & Scientific Computing - 特定领域模型).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

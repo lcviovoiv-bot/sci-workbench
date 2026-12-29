@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-skillopt",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] SkillOpt (General Science & Workbench - 交互式研究环境).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] SkillOpt (General Science & Workbench - 交互式研究环境).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

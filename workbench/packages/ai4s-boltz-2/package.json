@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-boltz-2",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] MIT-licensed biomolecular foundation model jointly predicting 3D complex structures and binding affinities.",
+  "description": "[Commercial-Safe | Tier A Executable | MIT] MIT-licensed biomolecular foundation model jointly predicting 3D complex structures and binding affinities.",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

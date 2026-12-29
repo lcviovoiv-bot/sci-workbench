@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-medical-research-skills",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] Medical Research Skills (General Science & Workbench - 研究工作台和插件).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] Medical Research Skills (General Science & Workbench - 研究工作台和插件).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-alphaprotein-novo",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | Apache-2.0 (code) + CC-BY-4.0 (weights)] Google DeepMind open-source generative diffusion pipeline for de novo enzyme and protein design.",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | Apache-2.0 (code) + CC-BY-4.0 (weights)] Google DeepMind open-source generative diffusion pipeline for de novo enzyme and protein design.",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

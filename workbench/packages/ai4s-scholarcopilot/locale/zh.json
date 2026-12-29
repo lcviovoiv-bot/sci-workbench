@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "ScholarCopilot",
-    "description": "[商用安全集成 | MIT] 开放重量 (Qwen2.5-7B) 学术写作助手，联合训练检索和生成，学习发出“[RET]”标记，通过一键式 BibTeX 从 50 万篇论文的语料库中获取和插入准确的引文"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | MIT] 开放重量 (Qwen2.5-7B) 学术写作助手，联合训练检索和生成，学习发出“[RET]”标记，通过一键式 BibTeX 从 50 万篇论文的语料库中获取和插入准确的引文"
   }
 }

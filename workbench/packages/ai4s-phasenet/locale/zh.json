@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "PhaseNet",
-    "description": "[商用安全集成 | MIT] 用于 P/S 地震到达时间拾取的 U-Net 式深度神经网络，在北加州地震数据中心的数百万个波形上进行训练"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | MIT] 用于 P/S 地震到达时间拾取的 U-Net 式深度神经网络，在北加州地震数据中心的数百万个波形上进行训练"
   }
 }

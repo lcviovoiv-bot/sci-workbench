@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-part-particle-transformer",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] ParT / Particle Transformer (Physics & Astronomy - 物理机器学习).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] ParT / Particle Transformer (Physics & Astronomy - 物理机器学习).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

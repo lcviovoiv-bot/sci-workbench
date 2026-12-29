@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-mineru",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Unspecified] MinerU (Literature & Knowledge Graphs - 高性能文档处理).",
+  "description": "[Academic BYOD | Tier B Catalog+BYOD | Unspecified] MinerU (Literature & Knowledge Graphs - 高性能文档处理).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

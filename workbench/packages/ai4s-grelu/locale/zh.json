@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "gReLU",
-    "description": "[商用安全集成 | MIT] 用于训练、解释深度学习模型并将其应用于 DNA 序列的 Python 库，为调控基因组学提供统一框架，支持 CNN 和 Transformer 架构、变异效应预测"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | MIT] 用于训练、解释深度学习模型并将其应用于 DNA 序列的 Python 库，为调控基因组学提供统一框架，支持 CNN 和 Transformer 架构、变异效应预测"
   }
 }

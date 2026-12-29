@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-deepmol",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | BSD-2-Clause] DeepMol (Bioinformatics & Life Sciences - 蛋白质与药物发现).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | BSD-2-Clause] DeepMol (Bioinformatics & Life Sciences - 蛋白质与药物发现).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

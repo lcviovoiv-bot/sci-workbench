@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "NeuroMANCER",
-    "description": "[学术自备与许可核验 | Unspecified] 基于 PyTorch 的可微分编程框架，用于物理信息系统识别、参数约束优化和模型预测控制，集成神经算子、神经 ODE、KAN、SINDy"
+    "description": "[学术自备与许可核验 | Tier B 目录+BYOD | Unspecified] 基于 PyTorch 的可微分编程框架，用于物理信息系统识别、参数约束优化和模型预测控制，集成神经算子、神经 ODE、KAN、SINDy"
   }
 }

@@ -1,0 +1,46 @@
+name: SciWorkbench CI
+
+on:
+  push:
+    branches:
+      - main
+      - feat/sci-workbench-mvp
+    paths:
+      - 'workbench/**'
+      - '.github/workflows/sci-workbench-ci.yml'
+  pull_request:
+    paths:
+      - 'workbench/**'
+      - '.github/workflows/sci-workbench-ci.yml'
+
+jobs:
+  test:
+    name: Unit tests & launcher checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Validate launcher shell syntax
+        run: bash -n workbench/scripts/start-workbench.sh
+
+      - name: Verify DSH_HOME isolation guard
+        run: |
+          if SCI_WORKBENCH_DSH_HOME="$HOME/.dsh" ./workbench/scripts/start-workbench.sh --check; then
+            echo "Expected start-workbench.sh to refuse desktop ~/.dsh" >&2
+            exit 1
+          fi
+          echo "Desktop DSH_HOME guard OK"
+
+      - name: Verify cordis.patch.yml dynamic market index expression
+        run: |
+          grep -q "SCI_WORKBENCH_MARKET_INDEX_URL" workbench/packages/sci-workbench-profile/cordis.patch.yml
+          ! grep -q "'http://127.0.0.1:3089/sci-market/index.json'" workbench/packages/sci-workbench-profile/cordis.patch.yml
+
+      - name: Run SciWorkbench test suite
+        run: node --test workbench/tests/*.test.mjs

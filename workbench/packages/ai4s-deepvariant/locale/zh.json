@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "DeepVariant",
-    "description": "[商用安全集成 | BSD-3-Clause] Google DeepMind 的深度学习分析管道，用于从下一代 DNA 测序数据中调用遗传变异（SNP 和插入缺失）"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | BSD-3-Clause] Google DeepMind 的深度学习分析管道，用于从下一代 DNA 测序数据中调用遗传变异（SNP 和插入缺失）"
   }
 }

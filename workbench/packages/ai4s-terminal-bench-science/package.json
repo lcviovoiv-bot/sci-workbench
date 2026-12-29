@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-terminal-bench-science",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | Apache-2.0] Terminal-Bench Science (Autonomous Scientific Agents - 评估与基准测试).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | Apache-2.0] Terminal-Bench Science (Autonomous Scientific Agents - 评估与基准测试).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

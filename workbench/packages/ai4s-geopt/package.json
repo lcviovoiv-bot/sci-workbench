@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-geopt",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] GeoPT (Physics & Astronomy - 物理机器学习).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] GeoPT (Physics & Astronomy - 物理机器学习).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

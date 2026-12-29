@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ai4s-mle-bench",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | MIT] MLE-Bench (Autonomous Scientific Agents - 评估与基准测试).",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] MLE-Bench (Autonomous Scientific Agents - 评估与基准测试).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

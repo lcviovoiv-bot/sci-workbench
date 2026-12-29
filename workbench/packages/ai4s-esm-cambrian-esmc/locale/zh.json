@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "ESM Cambrian / ESMC",
-    "description": "[学术自备与许可核验 | MIT (code) + EvolutionaryScale Non-Commercial (weights)] 前沿蛋白质语言模型 (300M/600M/6B) 经过数十亿个蛋白质序列的训练，通过新兴的远程结构理解建立了超越 ESM2 的新的无监督扩展前沿"
+    "description": "[学术自备与许可核验 | Tier B 目录+BYOD | MIT (code) + EvolutionaryScale Non-Commercial (weights)] 前沿蛋白质语言模型 (300M/600M/6B) 经过数十亿个蛋白质序列的训练，通过新兴的远程结构理解建立了超越 ESM2 的新的无监督扩展前沿"
   }
 }

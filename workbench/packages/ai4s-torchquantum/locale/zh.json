@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "TorchQuantum",
-    "description": "[商用安全集成 | MIT] 用于量子机器学习的 PyTorch 原生框架，支持可微分混合量子经典神经网络，在 GPU 上进行批处理模式量子电路模拟，并将经过训练的电路自动部署到 IBM Qiskit 后端和真实 QPU"
+    "description": "[商用安全集成 | Tier B 目录+BYOD | MIT] 用于量子机器学习的 PyTorch 原生框架，支持可微分混合量子经典神经网络，在 GPU 上进行批处理模式量子电路模拟，并将经过训练的电路自动部署到 IBM Qiskit 后端和真实 QPU"
   }
 }
