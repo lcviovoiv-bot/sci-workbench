@@ -1,4 +1,33 @@
-# DeepSeek Harness
+# SciWorkbench — Open-Source AI4S Scientific Research Workbench
+
+English | [中文](README.zh.md)
+
+**SciWorkbench** is an open-source, zero-config scientific research workbench built on top of [DeepSeek Harness (`dsh` v0.4.0-alpha.1, MIT)](https://github.com/deepseek-ai/deepseek-harness), tailored for university research groups and independent scientists. All extensions live cleanly under [`workbench/`](workbench/) with zero edits to upstream `packages/*`.
+
+### Highlights
+- **Zero-CLI Launch**: Double-click [`workbench/Start-SciWorkbench.command`](workbench/Start-SciWorkbench.command) (macOS) or [`workbench/Start-SciWorkbench.bat`](workbench/Start-SciWorkbench.bat) (Windows), or run `./workbench/scripts/start-workbench.sh` (isolated in `~/.dsh-sci-workbench`).
+- **40 Tier A Executable Scientific Plugins + 659 Open-Source AI4S Catalog**: Covers bioinformatics, structural biology, cheminformatics, materials science, physics/astronomy, climate, literature, and statistics — with strict `commercial-safe` vs `academic-byod` compliance gates and SHA-256 provenance.
+- **Built-in Research Core**: Publication-grade plotting (`Nature` / `Science` / `Cell` / `ACS` / `IEEE` SVG + reproducible Python), 1H NMR verification, Kaplan-Meier survival analysis, climate xarray anomaly/trend analysis, lab handoff packaging, 4 hero starter templates, and budget runaway guards.
+- **Lightweight `.tgz` Distribution**: All 663 plugins pack into ~6.6 MB total via `workbench/scripts/pack-plugins.mjs` and `sci-v*` Releases.
+
+### Quick Start
+```bash
+# Verify isolated config & dependencies
+./workbench/scripts/start-workbench.sh --check
+
+# Launch Web UI (default http://127.0.0.1:3089)
+./workbench/scripts/start-workbench.sh
+
+# Run full test suite & 12-task eval harness
+VERIFY_MARKET_COMMITS=1 node --test workbench/tests/*.test.mjs
+node workbench/eval/run-eval.mjs --mock
+```
+
+See [`workbench/README.md`](workbench/README.md), [`workbench/docs/tier-roadmap.md`](workbench/docs/tier-roadmap.md), and [`workbench/docs/architecture.md`](workbench/docs/architecture.md) for full documentation.
+
+---
+
+# DeepSeek Harness (Upstream Base)
 
 English | [中文](README.zh.md)
 

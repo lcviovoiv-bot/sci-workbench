@@ -15,7 +15,12 @@ const WORKBENCH_DIR = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const REPO_ROOT = resolve(WORKBENCH_DIR, '..')
 const INVENTORY_PATH = join(WORKBENCH_DIR, 'inventory', 'ai4s-projects.json')
 const CORE_MVP_PACKAGES = new Set(['sci-brand', 'sci-cost-guard', 'sci-plot', 'sci-workbench-profile'])
-const CORE_MVP_PACKAGE_NAMES = new Set([...CORE_MVP_PACKAGES].map(s => `@sci-workbench/dsh-${s}`))
+const CORE_MVP_PACKAGE_NAMES = new Set([
+  '@sci-workbench/dsh-brand',
+  '@sci-workbench/dsh-cost-guard',
+  '@sci-workbench/dsh-sci-plot',
+  '@sci-workbench/dsh-sci-profile',
+])
 const PACKAGES_DIR = join(WORKBENCH_DIR, 'packages')
 const MARKET_DIR = join(WORKBENCH_DIR, 'market')
 const MARKET_ICONS_DIR = join(MARKET_DIR, 'icons')

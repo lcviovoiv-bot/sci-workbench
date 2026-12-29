@@ -1,4 +1,33 @@
-# DeepSeek Harness
+# SciWorkbench — 面向高校与科研人员的开源 AI4S 智能工作台
+
+[English](README.md) | 中文
+
+**SciWorkbench** 是基于 [DeepSeek Harness（`dsh` v0.4.0-alpha.1，MIT 协议）](https://github.com/deepseek-ai/deepseek-harness) 二次开发的纯开源科研工作台，所有扩展均隔离在 [`workbench/`](workbench/) 目录下，不改动上游 `packages/*` 源码。
+
+### 核心特性
+- **零命令行开箱启动**：macOS 双击 [`workbench/Start-SciWorkbench.command`](workbench/Start-SciWorkbench.command)，Windows 双击 [`workbench/Start-SciWorkbench.bat`](workbench/Start-SciWorkbench.bat)，或运行 `./workbench/scripts/start-workbench.sh`（默认隔离在 `~/.dsh-sci-workbench`，不污染桌面版 `~/.dsh`）。
+- **40 个 Tier A 真实可执行科研插件 + 659 个 AI4S 开源生态**：覆盖生信、结构生物、化学信息、材料计算、物理天文、气象、文献综述与统计分析，严格区分 `commercial-safe` 与 `academic-byod` 合规门禁，全链路输出 SHA-256 校验值。
+- **开箱科研工具集**：顶刊绘图（Nature / Science / Cell / ACS / IEEE 矢量 SVG + 可复现 Python）、1H NMR 核验、Kaplan-Meier 生存分析、气候 xarray 趋势分析、课题组毕业交接归档、首屏 4 大示例模板与算力防失控熔断。
+- **轻量 `.tgz` 秒装分发**：通过 `workbench/scripts/pack-plugins.mjs` 与 `sci-v*` Release，663 个插件全量仅 ~6.6 MB。
+
+### 快速开始
+```bash
+# 校验隔离配置与依赖
+./workbench/scripts/start-workbench.sh --check
+
+# 启动 Web 工作台（默认 http://127.0.0.1:3089）
+./workbench/scripts/start-workbench.sh
+
+# 运行全量单元测试与 12 项跨学科评测
+VERIFY_MARKET_COMMITS=1 node --test workbench/tests/*.test.mjs
+node workbench/eval/run-eval.mjs --mock
+```
+
+更多说明见 [`workbench/README.md`](workbench/README.md)、[`workbench/docs/tier-roadmap.md`](workbench/docs/tier-roadmap.md) 与 [`workbench/docs/architecture.md`](workbench/docs/architecture.md)。
+
+---
+
+# DeepSeek Harness（上游底座）
 
 [English](README.md) | 中文
 
