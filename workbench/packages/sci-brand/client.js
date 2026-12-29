@@ -48,6 +48,10 @@ window.__ModuleLoader__.load({
       )
     }
 
+    function EmptyMark() {
+      return null
+    }
+
     function SciBrandName() {
       return h(
         'span',
@@ -120,14 +124,16 @@ window.__ModuleLoader__.load({
           }
         })
 
+        // Logo removed: occupy the mark slots with an empty component so neither
+        // the SciWorkbench emblem nor the upstream default logo is rendered.
         ctx.slots.inject('sidebar.brand.mark', () =>
           ctx.slots.inject('sidebar.brand.name', function* () {
-            yield ctx.slots.register({ name: 'sidebar.brand.mark' }, SciBrandMark)
+            yield ctx.slots.register({ name: 'sidebar.brand.mark' }, EmptyMark)
             yield ctx.slots.register({ name: 'sidebar.brand.name' }, SciBrandName)
           }))
 
         ctx.slots.inject('conversation.hero.brand.mark', () =>
-          ctx.slots.register({ name: 'conversation.hero.brand.mark' }, SciBrandMark))
+          ctx.slots.register({ name: 'conversation.hero.brand.mark' }, EmptyMark))
 
         ctx.slots.inject('conversation.hero.headline', () =>
           ctx.slots.register({
