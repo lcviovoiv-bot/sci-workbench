@@ -46,6 +46,14 @@
 | 30 | `chembl` | 生物活性数据库 | `academic-byod` | **已实现** | 强制 `acknowledge_license` 后对接 EBI ChEMBL API 与离线 IC50/Ki→pChEMBL 效价分级 SAR 汇总 | BYOD 门禁 + HTTPS API / 内置引擎 |
 | 31 | `pymatgen` | 材料晶体分析 | `commercial-safe` | **已实现** | Spacegroup/XRD 可复现 Python 脚本生成与确定性 CIF 晶胞体积/化学式/密度解析 | 内置晶体学引擎 + Python 代码生成 |
 | 32 | `mace` | 机器学习势函数 | `commercial-safe` | **已实现** | MACE-MP/MACE-OFF 弛豫脚本生成与 MLIP-DFT 能量/力 MAE、RMSE、$R^2$ 精度基准评估 | 内置评估引擎 + Python 代码生成 |
+| 33 | `gnina` | 分子对接 | `commercial-safe` | **已实现** | GNINA CNN 分子对接 CLI 编排与 Vina/CNNscore/CNNaffinity 构象排序及估算 $K_d$ | 内置打分排序引擎 + CLI |
+| 34 | `quantum-espresso` | 第一性原理 DFT | `academic-byod` | **已实现** | 可复现 `pw.x` SCF/relax/vc-relax 输入脚本生成与输出能量（Ry/eV）/受力/收敛性解析 | BYOD 门禁 + 内置解析引擎 |
+| 35 | `esm3` | 蛋白质多模态设计 | `academic-byod` | **已实现** | ESM3 序列/结构/功能生成脚本编排与设计序列 GRAVY、净电荷、半胱氨酸及一致性 QC | BYOD 门禁 + 内置序列引擎 |
+| 36 | `scipy` | 科学计算与统计 | `commercial-safe` | **已实现** | 确定性 Welch t 检验/OLS 线性回归与可复现 4PL 曲线拟合/ODE/统计检验 Python 脚本生成 | 内置统计引擎 + Python 代码生成 |
+| 37 | `deepmd-kit` | 机器学习势训练 | `commercial-safe` | **已实现** | DeePMD-kit `input.json` 训练配置生成与 `lcurve.out` 收敛改善/过拟合比诊断 | 内置诊断引擎 + 配置生成 |
+| 38 | `scgpt` | 单细胞基础模型 | `commercial-safe` | **已实现** | scGPT 细胞嵌入抽取脚本生成与多分类准确率、Macro/Weighted F1 评估 | 内置评估引擎 + Python 代码生成 |
+| 39 | `chgnet` | 磁性材料势函数 | `commercial-safe` | **已实现** | CHGNet 结构弛豫与磁矩预测脚本生成及铁磁/反铁磁/亚铁磁序自动判别 | 内置磁性分析引擎 + Python 代码生成 |
+| 40 | `astropy` | 天体物理计算 | `commercial-safe` | **已实现** | FlatLambdaCDM 宇宙学光度/角直径距离数值积分与 ICRS→银道坐标精确转换 | 内置数值与天球坐标引擎 |
 
 ## 单个 Tier A 插件验收门禁
 
