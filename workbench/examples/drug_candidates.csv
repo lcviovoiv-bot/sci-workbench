@@ -1,0 +1,9 @@
+name,smiles,series
+Aspirin,CC(=O)OC1=CC=CC=C1C(=O)O,Analgesic
+Caffeine,CN1C=NC2=C1C(=O)N(C(=O)N2C)C,Stimulant
+Ibuprofen,CC(C)CC1=CC=C(C=C1)C(C)C(=O)O,Analgesic
+Acetaminophen,CC(=O)NC1=CC=C(C=C1)O,Analgesic
+Naproxen,COC1=CC2=C(C=C1)C=C(C=C2)C(C)C(=O)O,Analgesic
+Metformin,CN(C)C(=N)NC(=N)N,Metabolic
+SalicylicAcid,O=C(O)C1=CC=CC=C1O,Phenolic
+BenzoicAcid,O=C(O)C1=CC=CC=C1,Phenolic

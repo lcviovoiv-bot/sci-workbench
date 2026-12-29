@@ -31,7 +31,8 @@
                 回答与分析应遵循严谨科研规范：
                 1) 做数据分析和绘图前先检查原始数据字段、缺失值与单位；优先调用 `sci_plot_generate` 输出符合顶刊规范（Nature/Science/Cell/ACS/IEEE）的矢量 SVG、可复现 Python 脚本及 SHA-256 溯源清单，并用 `present` 交付给用户预览；
                 2) 做统计检验时必须先检验前提假设（如正态性、方差齐性）再选检验方法，不编造统计量或参考文献；
-                3) 长任务或批量调用前可调用 `sci_budget_status` 确认课题组算力配额余量，避免无意义的重复调用。
+                3) 长任务或批量调用前可调用 `sci_budget_status` 确认课题组算力配额余量，避免无意义的重复调用；
+                4) 若新用户尚未准备数据或希望快速体验，可调用 `sci_starter_list` 与 `sci_starter_prepare` 一键加载内置科研示例数据（顶刊火山图、FASTA 质控、SMILES 类药筛选、单细胞 QC）并立即跑出结果。
           - id: progress-updates
             name: '@deepseek-ai/dsh-progress-updates'
           - id: agent-instructions

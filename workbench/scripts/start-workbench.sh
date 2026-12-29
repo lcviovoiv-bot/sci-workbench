@@ -124,6 +124,22 @@ echo "[SciWorkbench] MARKET_INDEX=$SCI_WORKBENCH_MARKET_INDEX_URL"
 echo "[SciWorkbench] Installing local bundles into web profile..."
 
 mkdir -p "$DSH_HOME/profiles/web"
+
+# Pre-approve DSH native runtime addons so first-time users never hang on pnpm interactive prompts.
+"$NODE_BIN" -e '
+const fs = require("node:fs");
+const path = require("node:path");
+const pkgPath = path.join(process.env.DSH_HOME, "profiles", "web", "package.json");
+const pkg = fs.existsSync(pkgPath) ? JSON.parse(fs.readFileSync(pkgPath, "utf8")) : { name: "sci-workbench-web-profile", private: true };
+pkg.pnpm = pkg.pnpm || {};
+const current = Array.isArray(pkg.pnpm.onlyBuiltDependencies) ? pkg.pnpm.onlyBuiltDependencies : [];
+for (const dep of ["@deepseek-ai/dsh-subprocess-local", "koffi", "node-pty"]) {
+  if (!current.includes(dep)) current.push(dep);
+}
+pkg.pnpm.onlyBuiltDependencies = current;
+fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + "\n", "utf8");
+'
+
 run_dsh plugin --profile web add \
   "link:$PKG_BRAND" \
   "link:$PKG_COST" \

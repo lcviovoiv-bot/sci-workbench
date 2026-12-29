@@ -5,6 +5,12 @@
  * read-only `sci_budget_status` tool for transparency.
  */
 
+import {
+  configureGateway,
+  getGatewayStatus,
+  redeemGatewayCode,
+} from './src/gateway-auth.js'
+
 export const name = 'sci-cost-guard'
 export const inject = ['tools']
 
@@ -334,6 +340,97 @@ export function apply(ctx, rawConfig = {}) {
     async execute(_args, exec) {
       const { tokens: estimatedTokens, meterAvailable } = measureEstimatedTokens(ctx, exec?.agent)
       return tracker.snapshotOf(exec?.agent, estimatedTokens, meterAvailable)
+    },
+  })
+
+  ctx.tools.register({
+    name: 'sci_gateway_status',
+    description: 'Check SciWorkbench LLM gateway login status, masked API key, BYOK/gateway mode, and optional live CNY balance.',
+    parameters: {
+      type: 'object',
+      properties: {
+        fetch_balance: {
+          type: 'boolean',
+          description: 'When true, query the configured gateway for live account balance.',
+        },
+      },
+      additionalProperties: false,
+    },
+    async execute(args) {
+      return await getGatewayStatus({
+        fetchBalance: args?.fetch_balance === true,
+      })
+    },
+  })
+
+  ctx.tools.register({
+    name: 'sci_gateway_configure',
+    description: 'Configure SciWorkbench LLM access via one-click gateway login (auto-fills API key) or advanced BYOK credentials.',
+    parameters: {
+      type: 'object',
+      properties: {
+        mode: {
+          type: 'string',
+          enum: ['gateway', 'byok'],
+          description: 'gateway (one-click login auto-provisioning) or byok (bring your own key).',
+        },
+        gateway_url: {
+          type: 'string',
+          description: 'HTTPS URL of the SciWorkbench / new-api gateway (required in gateway mode).',
+        },
+        account: {
+          type: 'string',
+          description: 'Phone number or email for gateway login.',
+        },
+        login_code: {
+          type: 'string',
+          description: 'One-time verification code or invite code.',
+        },
+        base_url: {
+          type: 'string',
+          description: 'OpenAI-compatible base URL (required in byok mode).',
+        },
+        api_key: {
+          type: 'string',
+          description: 'User-provided API key (required in byok mode).',
+        },
+        account_label: {
+          type: 'string',
+          description: 'Optional display label for this account.',
+        },
+      },
+      required: ['mode'],
+      additionalProperties: false,
+    },
+    async execute(args) {
+      return await configureGateway({
+        mode: args.mode,
+        gatewayUrl: args.gateway_url,
+        account: args.account,
+        loginCode: args.login_code,
+        baseUrl: args.base_url,
+        apiKey: args.api_key,
+        accountLabel: args.account_label,
+      })
+    },
+  })
+
+  ctx.tools.register({
+    name: 'sci_gateway_redeem',
+    description: 'Redeem a prepaid SciWorkbench / new-api top-up code to add compute balance.',
+    parameters: {
+      type: 'object',
+      properties: {
+        redemption_key: {
+          type: 'string',
+          description: 'Prepaid redemption code (卡密).',
+        },
+      },
+      required: ['redemption_key'],
+      additionalProperties: false,
+    },
+    async execute(args) {
+      return await redeemGatewayCode(args.redemption_key)
     },
   })
 }
