@@ -34,6 +34,14 @@
 | 18 | `ai4s-cleanlab` | 数据质量质控 | `commercial-safe` | **已实现** | Confident Learning 疑似错误标签检测、数据集健康分与混淆对分析 | 内置确定性引擎 + SHA-256 产物 |
 | 19 | `ai4s-protein-data-bank` | 结构数据库 | `commercial-safe` | **已实现** | 按 PDB ID 查询结构元信息、分辨率与配体摘要（只读 API + SSRF 防护） | HTTPS API |
 | 20 | `ai4s-materials-project` | 材料数据库 | `commercial-safe` | **已实现** | 化学式计量与摩尔质量解析 + Materials Project Summary API（BYOD `MP_API_KEY`） | 内置公式解析 / HTTPS API |
+| 21 | `ai4s-ase` | 材料建模 | `commercial-safe` | **已实现** | 可复现 ASE bulk + EMT + BFGS 结构弛豫脚本生成与 VASP POSCAR 晶格/密度解析 | 内置晶体学引擎 + Python 代码生成 |
+| 22 | `ai4s-pyscf` | 量子化学 | `commercial-safe` | **已实现** | RHF/UHF/RKS/UKS/MP2/CCSD 脚本生成与 SCF 能量（Ha/eV/kcal/mol）/HOMO-LUMO 能隙解析 | 内置解析引擎 + Python 代码生成 |
+| 23 | `ai4s-mdanalysis` | 分子轨迹分析 | `commercial-safe` | **已实现** | RMSD / $R_g$ 轨迹分析脚本生成与平衡平台均值/标准差/线性漂移收敛判定 | 内置统计引擎 + Python 代码生成 |
+| 24 | `ai4s-paperqa2` | 科研文献综述 | `commercial-safe` | **已实现** | `pqa` CLI 编排与去重文献证据矩阵导出（Markdown/CSV/JSON + DOI 覆盖率审计） | 内置文献引擎 + CLI |
+| 25 | `ai4s-openmm` | 分子动力学 | `commercial-safe` | **已实现** | 可复现 NVT/NPT OpenMM 脚本生成与 StateDataReporter CSV 能量漂移/温度稳定性诊断 | 内置诊断引擎 + Python 代码生成 |
+| 26 | `ai4s-lammps` | 材料分子动力学 | `academic-byod` | **已实现** | 强制 `acknowledge_license` 后生成 LAMMPS 输入脚本（含 MACE/DeepMD）与 `log.lammps` 热力学解析 | BYOD 门禁 + 内置解析引擎 |
+| 27 | `ai4s-celltypist` | 单细胞注释 | `commercial-safe` | **已实现** | CellTypist 标准化+注释脚本生成与细胞类型占比、置信度、多数投票一致率及 Shannon 指数汇总 | 内置统计引擎 + Python 代码生成 |
+| 28 | `ai4s-semantic-scholar` | 学术文献检索 | `commercial-safe` | **已实现** | Semantic Scholar Graph API 论文检索（主域名白名单）与离线引文 h-index/引文速率/BibTeX 导出 | HTTPS API + 内置文献计量引擎 |
 
 ## 单个 Tier A 插件验收门禁
 

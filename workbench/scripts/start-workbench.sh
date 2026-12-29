@@ -125,19 +125,37 @@ echo "[SciWorkbench] Installing local bundles into web profile..."
 
 mkdir -p "$DSH_HOME/profiles/web"
 
-# Pre-approve DSH native runtime addons so first-time users never hang on pnpm interactive prompts.
+# Pre-approve DSH native runtime addons via pnpm-workspace.yaml (pnpm v11+ standard)
+# and remove any legacy package.json pnpm.onlyBuiltDependencies to eliminate warnings.
 "$NODE_BIN" -e '
 const fs = require("node:fs");
 const path = require("node:path");
-const pkgPath = path.join(process.env.DSH_HOME, "profiles", "web", "package.json");
-const pkg = fs.existsSync(pkgPath) ? JSON.parse(fs.readFileSync(pkgPath, "utf8")) : { name: "sci-workbench-web-profile", private: true };
-pkg.pnpm = pkg.pnpm || {};
-const current = Array.isArray(pkg.pnpm.onlyBuiltDependencies) ? pkg.pnpm.onlyBuiltDependencies : [];
-for (const dep of ["@deepseek-ai/dsh-subprocess-local", "koffi", "node-pty"]) {
-  if (!current.includes(dep)) current.push(dep);
+const webDir = path.join(process.env.DSH_HOME, "profiles", "web");
+const pkgPath = path.join(webDir, "package.json");
+const wsPath = path.join(webDir, "pnpm-workspace.yaml");
+const requiredDeps = ["@deepseek-ai/dsh-subprocess-local", "koffi", "node-pty"];
+
+if (fs.existsSync(pkgPath)) {
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+  if (pkg.pnpm && Object.prototype.hasOwnProperty.call(pkg.pnpm, "onlyBuiltDependencies")) {
+    delete pkg.pnpm.onlyBuiltDependencies;
+    if (Object.keys(pkg.pnpm).length === 0) delete pkg.pnpm;
+    fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + "\n", "utf8");
+  }
 }
-pkg.pnpm.onlyBuiltDependencies = current;
-fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + "\n", "utf8");
+
+let wsText = fs.existsSync(wsPath) ? fs.readFileSync(wsPath, "utf8") : "";
+if (!wsText.includes("onlyBuiltDependencies:")) {
+  const block = "onlyBuiltDependencies:\n" + requiredDeps.map(d => "  - " + JSON.stringify(d)).join("\n") + "\n";
+  wsText = wsText.trimEnd() ? wsText.trimEnd() + "\n" + block : block;
+} else {
+  for (const dep of requiredDeps) {
+    if (!wsText.includes(dep)) {
+      wsText = wsText.replace(/onlyBuiltDependencies:\r?\n/, (m) => m + "  - " + JSON.stringify(dep) + "\n");
+    }
+  }
+}
+fs.writeFileSync(wsPath, wsText, "utf8");
 '
 
 run_dsh plugin --profile web add \

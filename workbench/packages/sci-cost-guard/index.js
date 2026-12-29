@@ -433,4 +433,127 @@ export function apply(ctx, rawConfig = {}) {
       return await redeemGatewayCode(args.redemption_key)
     },
   })
+
+  // Optional local HTTP API for the Web UI login / top-up / BYOK modal.
+  const attachGatewayHttp = (targetCtx) => {
+    if (!targetCtx || typeof targetCtx.on !== 'function') return
+    targetCtx.on('webserver/request', async (req, res, next) => {
+      const handled = await handleGatewayHttpRequest(req, res, {
+        allowLocalHttp: process.env.SCI_WORKBENCH_ALLOW_LOCAL_GATEWAY === '1',
+      })
+      if (!handled) return next()
+    })
+  }
+  if (typeof ctx.inject === 'function') {
+    ctx.inject(['webServer'], (inner) => attachGatewayHttp(inner))
+  } else if (ctx.webServer) {
+    attachGatewayHttp(ctx)
+  }
+}
+
+const MAX_GATEWAY_BODY_BYTES = 16 * 1024
+
+function isLoopbackAddress(addr) {
+  if (!addr) return true
+  const s = String(addr).trim()
+  return s === '127.0.0.1' || s === '::1' || s === '::ffff:127.0.0.1'
+}
+
+function sendJson(res, statusCode, payload) {
+  res.statusCode = statusCode
+  res.setHeader('Content-Type', 'application/json; charset=utf-8')
+  res.setHeader('X-Content-Type-Options', 'nosniff')
+  res.setHeader('Cache-Control', 'no-store')
+  res.end(JSON.stringify(payload))
+}
+
+async function readJsonBody(req) {
+  const chunks = []
+  let total = 0
+  for await (const chunk of req) {
+    const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)
+    total += buf.length
+    if (total > MAX_GATEWAY_BODY_BYTES) {
+      const err = new Error('Request body exceeds 16 KiB limit.')
+      err.statusCode = 413
+      throw err
+    }
+    chunks.push(buf)
+  }
+  const text = Buffer.concat(chunks).toString('utf8').trim()
+  if (!text) return {}
+  try {
+    return JSON.parse(text)
+  } catch {
+    const err = new Error('Invalid JSON request body.')
+    err.statusCode = 400
+    throw err
+  }
+}
+
+/**
+ * Handles `/sci-gateway/status`, `/sci-gateway/configure`, and `/sci-gateway/redeem`
+ * for the local Web UI. Returns true if handled, false to pass through.
+ */
+export async function handleGatewayHttpRequest(req, res, options = {}) {
+  const rawUrl = req?.url ?? ''
+  let parsed
+  try {
+    parsed = new URL(rawUrl, 'http://127.0.0.1')
+  } catch {
+    return false
+  }
+  const { pathname } = parsed
+  if (!pathname.startsWith('/sci-gateway/')) return false
+
+  const remoteAddr = req?.socket?.remoteAddress
+  if (!isLoopbackAddress(remoteAddr)) {
+    sendJson(res, 403, { ok: false, code: 'FORBIDDEN_REMOTE', message: 'Gateway configuration API is loopback-only.' })
+    return true
+  }
+
+  if (pathname === '/sci-gateway/status' && req.method === 'GET') {
+    const status = await getGatewayStatus({
+      configPath: options.configPath,
+      fetchBalance: parsed.searchParams.get('balance') === '1',
+      allowLocalHttp: options.allowLocalHttp === true,
+      fetchImpl: options.fetchImpl,
+    })
+    sendJson(res, 200, status)
+    return true
+  }
+
+  if (req.method === 'POST' && (pathname === '/sci-gateway/configure' || pathname === '/sci-gateway/redeem')) {
+    const uiHeader = req.headers?.['x-sci-workbench-ui']
+    if (uiHeader !== '1') {
+      sendJson(res, 403, { ok: false, code: 'CSRF_HEADER_REQUIRED', message: 'Missing X-Sci-Workbench-UI header.' })
+      return true
+    }
+    let body
+    try {
+      body = await readJsonBody(req)
+    } catch (err) {
+      sendJson(res, err.statusCode || 400, { ok: false, code: 'BAD_REQUEST', message: err.message })
+      return true
+    }
+    if (pathname === '/sci-gateway/configure') {
+      const result = await configureGateway({
+        mode: body.mode,
+        gatewayUrl: body.gateway_url ?? body.gatewayUrl,
+        account: body.account,
+        loginCode: body.login_code ?? body.loginCode,
+        baseUrl: body.base_url ?? body.baseUrl,
+        apiKey: body.api_key ?? body.apiKey,
+        accountLabel: body.account_label ?? body.accountLabel,
+      }, options)
+      sendJson(res, result.ok ? 200 : 400, result)
+      return true
+    }
+    const result = await redeemGatewayCode(body.redemption_key ?? body.key, options)
+    sendJson(res, result.ok ? 200 : 400, result)
+    return true
+  }
+
+  sendJson(res, 405, { ok: false, code: 'METHOD_NOT_ALLOWED', message: 'Method not allowed.' })
+  return true
 }
