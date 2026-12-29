@@ -1,0 +1,3 @@
+- insert:
+    - id: deepseek-prover-v2
+      name: '@sci-workbench/dsh-deepseek-prover-v2'

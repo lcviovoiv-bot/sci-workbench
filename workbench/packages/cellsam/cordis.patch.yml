@@ -1,0 +1,3 @@
+- insert:
+    - id: cellsam
+      name: '@sci-workbench/dsh-cellsam'

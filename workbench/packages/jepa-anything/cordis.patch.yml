@@ -1,0 +1,3 @@
+- insert:
+    - id: jepa-anything
+      name: '@sci-workbench/dsh-jepa-anything'

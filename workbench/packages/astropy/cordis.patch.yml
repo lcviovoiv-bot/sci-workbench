@@ -1,0 +1,3 @@
+- insert:
+    - id: astropy
+      name: '@sci-workbench/dsh-astropy'

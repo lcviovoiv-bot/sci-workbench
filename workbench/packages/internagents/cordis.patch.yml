@@ -1,0 +1,3 @@
+- insert:
+    - id: internagents
+      name: '@sci-workbench/dsh-internagents'

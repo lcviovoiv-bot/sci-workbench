@@ -1,0 +1,3 @@
+- insert:
+    - id: ten-proofs
+      name: '@sci-workbench/dsh-ten-proofs'

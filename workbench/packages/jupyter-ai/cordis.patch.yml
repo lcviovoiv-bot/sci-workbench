@@ -1,0 +1,3 @@
+- insert:
+    - id: jupyter-ai
+      name: '@sci-workbench/dsh-jupyter-ai'

@@ -1,3 +1,0 @@
-- insert:
-    - id: ai4s-mujoco
-      name: '@sci-workbench/dsh-ai4s-mujoco'

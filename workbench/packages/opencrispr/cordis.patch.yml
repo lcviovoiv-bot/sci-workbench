@@ -1,0 +1,3 @@
+- insert:
+    - id: opencrispr
+      name: '@sci-workbench/dsh-opencrispr'

@@ -1,0 +1,3 @@
+- insert:
+    - id: nvidia-alchemi-toolkit
+      name: '@sci-workbench/dsh-nvidia-alchemi-toolkit'

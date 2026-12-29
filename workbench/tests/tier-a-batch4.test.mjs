@@ -5,12 +5,12 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 
-import { executeAdapter as runProteinMpnn } from '../packages/ai4s-proteinmpnn/src/adapter.js'
-import { executeAdapter as runChemprop } from '../packages/ai4s-chemprop/src/adapter.js'
-import { executeAdapter as runCellpose } from '../packages/ai4s-cellpose/src/adapter.js'
-import { executeAdapter as runChai1 } from '../packages/ai4s-chai-1/src/adapter.js'
+import { executeAdapter as runProteinMpnn } from '../packages/proteinmpnn/src/adapter.js'
+import { executeAdapter as runChemprop } from '../packages/chemprop/src/adapter.js'
+import { executeAdapter as runCellpose } from '../packages/cellpose/src/adapter.js'
+import { executeAdapter as runChai1 } from '../packages/chai-1/src/adapter.js'
 
-test('Tier A ai4s-proteinmpnn: build_design_spec + parse_fasta_designs', async () => {
+test('Tier A proteinmpnn: build_design_spec + parse_fasta_designs', async () => {
   const tmp = await mkdtemp(join(tmpdir(), 'sci-mpnn-'))
   try {
     const spec = await runProteinMpnn({
@@ -53,7 +53,7 @@ test('Tier A ai4s-proteinmpnn: build_design_spec + parse_fasta_designs', async (
   }
 })
 
-test('Tier A ai4s-chemprop: build_predict_spec + evaluate_predictions', async () => {
+test('Tier A chemprop: build_predict_spec + evaluate_predictions', async () => {
   const tmp = await mkdtemp(join(tmpdir(), 'sci-chemprop-'))
   try {
     const spec = await runChemprop({
@@ -87,7 +87,7 @@ test('Tier A ai4s-chemprop: build_predict_spec + evaluate_predictions', async ()
   }
 })
 
-test('Tier A ai4s-cellpose: build_segment_spec + analyze_mask_stats', async () => {
+test('Tier A cellpose: build_segment_spec + analyze_mask_stats', async () => {
   const tmp = await mkdtemp(join(tmpdir(), 'sci-cellpose-'))
   try {
     const spec = await runCellpose({
@@ -120,7 +120,7 @@ test('Tier A ai4s-cellpose: build_segment_spec + analyze_mask_stats', async () =
   }
 })
 
-test('Tier A ai4s-chai-1: build_chai_fasta + parse_scores', async () => {
+test('Tier A chai-1: build_chai_fasta + parse_scores', async () => {
   const tmp = await mkdtemp(join(tmpdir(), 'sci-chai1-'))
   try {
     const built = await runChai1({

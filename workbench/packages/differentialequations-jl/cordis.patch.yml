@@ -1,0 +1,3 @@
+- insert:
+    - id: differentialequations-jl
+      name: '@sci-workbench/dsh-differentialequations-jl'

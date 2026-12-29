@@ -1,0 +1,3 @@
+- insert:
+    - id: alphagenome
+      name: '@sci-workbench/dsh-alphagenome'

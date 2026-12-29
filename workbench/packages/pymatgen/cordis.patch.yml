@@ -1,0 +1,3 @@
+- insert:
+    - id: pymatgen
+      name: '@sci-workbench/dsh-pymatgen'

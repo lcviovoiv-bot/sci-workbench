@@ -1,0 +1,3 @@
+- insert:
+    - id: pptagent
+      name: '@sci-workbench/dsh-pptagent'

@@ -1,0 +1,3 @@
+- insert:
+    - id: enformer
+      name: '@sci-workbench/dsh-enformer'

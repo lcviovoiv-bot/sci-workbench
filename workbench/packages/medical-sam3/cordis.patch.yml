@@ -1,0 +1,3 @@
+- insert:
+    - id: medical-sam3
+      name: '@sci-workbench/dsh-medical-sam3'

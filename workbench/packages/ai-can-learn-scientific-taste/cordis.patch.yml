@@ -1,0 +1,3 @@
+- insert:
+    - id: ai-can-learn-scientific-taste
+      name: '@sci-workbench/dsh-ai-can-learn-scientific-taste'

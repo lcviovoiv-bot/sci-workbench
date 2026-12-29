@@ -1,0 +1,3 @@
+- insert:
+    - id: scgpt
+      name: '@sci-workbench/dsh-scgpt'

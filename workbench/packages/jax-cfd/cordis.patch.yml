@@ -1,0 +1,3 @@
+- insert:
+    - id: jax-cfd
+      name: '@sci-workbench/dsh-jax-cfd'

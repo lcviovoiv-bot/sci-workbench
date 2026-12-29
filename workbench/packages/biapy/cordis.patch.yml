@@ -1,0 +1,3 @@
+- insert:
+    - id: biapy
+      name: '@sci-workbench/dsh-biapy'

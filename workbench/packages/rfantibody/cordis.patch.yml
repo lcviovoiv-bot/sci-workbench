@@ -1,0 +1,3 @@
+- insert:
+    - id: rfantibody
+      name: '@sci-workbench/dsh-rfantibody'

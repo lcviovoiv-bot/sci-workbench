@@ -1,0 +1,3 @@
+- insert:
+    - id: prov-gigapath
+      name: '@sci-workbench/dsh-prov-gigapath'

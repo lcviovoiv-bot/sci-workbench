@@ -1,0 +1,3 @@
+- insert:
+    - id: protein-data-bank
+      name: '@sci-workbench/dsh-protein-data-bank'

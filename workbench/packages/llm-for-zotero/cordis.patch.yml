@@ -1,0 +1,3 @@
+- insert:
+    - id: llm-for-zotero
+      name: '@sci-workbench/dsh-llm-for-zotero'

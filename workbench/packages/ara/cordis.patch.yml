@@ -1,0 +1,3 @@
+- insert:
+    - id: ara
+      name: '@sci-workbench/dsh-ara'

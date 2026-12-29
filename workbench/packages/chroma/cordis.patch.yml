@@ -1,0 +1,3 @@
+- insert:
+    - id: chroma
+      name: '@sci-workbench/dsh-chroma'

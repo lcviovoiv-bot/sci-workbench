@@ -1,0 +1,3 @@
+- insert:
+    - id: fourier-neural-operator
+      name: '@sci-workbench/dsh-fourier-neural-operator'

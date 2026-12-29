@@ -1,0 +1,3 @@
+- insert:
+    - id: paddleocr-3-0
+      name: '@sci-workbench/dsh-paddleocr-3-0'

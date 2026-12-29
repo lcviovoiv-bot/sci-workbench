@@ -1,0 +1,3 @@
+- insert:
+    - id: mineru-diffusion
+      name: '@sci-workbench/dsh-mineru-diffusion'

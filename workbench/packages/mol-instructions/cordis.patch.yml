@@ -1,0 +1,3 @@
+- insert:
+    - id: mol-instructions
+      name: '@sci-workbench/dsh-mol-instructions'

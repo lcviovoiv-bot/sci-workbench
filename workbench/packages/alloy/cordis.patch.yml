@@ -1,0 +1,3 @@
+- insert:
+    - id: alloy
+      name: '@sci-workbench/dsh-alloy'

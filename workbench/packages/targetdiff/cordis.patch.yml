@@ -1,0 +1,3 @@
+- insert:
+    - id: targetdiff
+      name: '@sci-workbench/dsh-targetdiff'

@@ -1,0 +1,22 @@
+{
+  "name": "@sci-workbench/dsh-ibm-fm4m",
+  "version": "0.1.0",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | Apache-2.0] IBM FM4M (SciML & Scientific Computing - 特定领域模型).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.4.0-alpha.1"
+  }
+}

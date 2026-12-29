@@ -1,0 +1,3 @@
+- insert:
+    - id: schnetpack
+      name: '@sci-workbench/dsh-schnetpack'

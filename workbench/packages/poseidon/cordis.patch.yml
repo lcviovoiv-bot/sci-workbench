@@ -1,0 +1,3 @@
+- insert:
+    - id: poseidon
+      name: '@sci-workbench/dsh-poseidon'

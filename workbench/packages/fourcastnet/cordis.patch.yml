@@ -1,0 +1,3 @@
+- insert:
+    - id: fourcastnet
+      name: '@sci-workbench/dsh-fourcastnet'

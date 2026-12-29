@@ -1,0 +1,3 @@
+- insert:
+    - id: open-science-aipoch
+      name: '@sci-workbench/dsh-open-science-aipoch'

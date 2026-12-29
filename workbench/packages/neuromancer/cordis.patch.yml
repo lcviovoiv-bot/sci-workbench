@@ -1,0 +1,3 @@
+- insert:
+    - id: neuromancer
+      name: '@sci-workbench/dsh-neuromancer'

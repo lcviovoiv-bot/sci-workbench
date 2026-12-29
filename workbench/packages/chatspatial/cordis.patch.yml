@@ -1,0 +1,3 @@
+- insert:
+    - id: chatspatial
+      name: '@sci-workbench/dsh-chatspatial'

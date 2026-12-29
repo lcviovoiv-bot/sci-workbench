@@ -1,0 +1,3 @@
+- insert:
+    - id: nequix
+      name: '@sci-workbench/dsh-nequix'

@@ -1,0 +1,3 @@
+- insert:
+    - id: goedel-prover-v2
+      name: '@sci-workbench/dsh-goedel-prover-v2'

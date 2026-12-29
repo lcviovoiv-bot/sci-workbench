@@ -1,0 +1,3 @@
+- insert:
+    - id: biosimulators
+      name: '@sci-workbench/dsh-biosimulators'

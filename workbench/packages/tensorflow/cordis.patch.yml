@@ -1,0 +1,3 @@
+- insert:
+    - id: tensorflow
+      name: '@sci-workbench/dsh-tensorflow'

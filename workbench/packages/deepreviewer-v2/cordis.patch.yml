@@ -1,0 +1,3 @@
+- insert:
+    - id: deepreviewer-v2
+      name: '@sci-workbench/dsh-deepreviewer-v2'

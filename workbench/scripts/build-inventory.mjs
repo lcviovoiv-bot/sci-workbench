@@ -1298,7 +1298,7 @@ async function main() {
     }
     usedSlugs.add(slug)
 
-    const id = `ai4s-${slug}`
+    const id = slug
     let packageSlug = null
     let packageName = null
     let packageDir = null
@@ -1310,7 +1310,7 @@ async function main() {
       packageDir = `workbench/packages/${packageSlug}`
 
       let snake = slug.replace(/-/g, '_').replace(/^(\d)/, 'n$1').slice(0, 50)
-      let toolPrefix = `ai4s_${snake}`
+      let toolPrefix = snake
       if (usedToolPrefixes.has(toolPrefix)) {
         let j = 2
         while (usedToolPrefixes.has(`${toolPrefix.slice(0, 48)}_${j}`)) j++
@@ -1501,7 +1501,7 @@ async function main() {
     '### By Release Status',
     '| Release Status | Count | Plugin Generation Policy |',
     '|---|---:|---|',
-    `| \`open-source\` | ${summary.byReleaseStatus['open-source']} | 1:1 \`dsh\` plugin package in \`workbench/packages/ai4s-<slug>/\` |`,
+    `| \`open-source\` | ${summary.byReleaseStatus['open-source']} | 1:1 \`dsh\` plugin package in \`workbench/packages/<slug>/\` |`,
     `| \`closed-source\` | ${summary.byReleaseStatus['closed-source']} | Inventory only (0 plugins) |`,
     `| \`technical-proposal/paper-only\` | ${summary.byReleaseStatus['technical-proposal/paper-only']} | Inventory only (0 plugins) |`,
     `| **Total** | **${summary.totalUnique}** | |`,

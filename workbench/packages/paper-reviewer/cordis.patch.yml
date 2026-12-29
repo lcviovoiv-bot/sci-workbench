@@ -1,0 +1,3 @@
+- insert:
+    - id: paper-reviewer
+      name: '@sci-workbench/dsh-paper-reviewer'

@@ -1,0 +1,3 @@
+- insert:
+    - id: pasa
+      name: '@sci-workbench/dsh-pasa'

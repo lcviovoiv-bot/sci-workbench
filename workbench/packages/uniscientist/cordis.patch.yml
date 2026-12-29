@@ -1,0 +1,3 @@
+- insert:
+    - id: uniscientist
+      name: '@sci-workbench/dsh-uniscientist'

@@ -1,0 +1,3 @@
+- insert:
+    - id: ml4gw
+      name: '@sci-workbench/dsh-ml4gw'

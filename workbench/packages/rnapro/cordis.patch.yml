@@ -1,0 +1,3 @@
+- insert:
+    - id: rnapro
+      name: '@sci-workbench/dsh-rnapro'

@@ -1,0 +1,3 @@
+- insert:
+    - id: chinese-medical-dataset
+      name: '@sci-workbench/dsh-chinese-medical-dataset'

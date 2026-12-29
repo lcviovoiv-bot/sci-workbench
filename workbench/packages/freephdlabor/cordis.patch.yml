@@ -1,0 +1,3 @@
+- insert:
+    - id: freephdlabor
+      name: '@sci-workbench/dsh-freephdlabor'

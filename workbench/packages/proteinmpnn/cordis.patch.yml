@@ -1,0 +1,3 @@
+- insert:
+    - id: proteinmpnn
+      name: '@sci-workbench/dsh-proteinmpnn'

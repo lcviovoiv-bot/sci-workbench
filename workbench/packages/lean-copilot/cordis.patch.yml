@@ -1,0 +1,3 @@
+- insert:
+    - id: lean-copilot
+      name: '@sci-workbench/dsh-lean-copilot'

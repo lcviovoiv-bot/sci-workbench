@@ -1,0 +1,3 @@
+- insert:
+    - id: careamics
+      name: '@sci-workbench/dsh-careamics'

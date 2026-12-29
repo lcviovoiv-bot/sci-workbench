@@ -1,0 +1,3 @@
+- insert:
+    - id: flux-jl
+      name: '@sci-workbench/dsh-flux-jl'

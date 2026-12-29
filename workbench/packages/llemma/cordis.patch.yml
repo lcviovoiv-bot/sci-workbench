@@ -1,0 +1,3 @@
+- insert:
+    - id: llemma
+      name: '@sci-workbench/dsh-llemma'

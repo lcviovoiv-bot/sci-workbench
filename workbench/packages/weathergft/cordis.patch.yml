@@ -1,0 +1,3 @@
+- insert:
+    - id: weathergft
+      name: '@sci-workbench/dsh-weathergft'

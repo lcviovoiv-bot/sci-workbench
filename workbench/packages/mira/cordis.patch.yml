@@ -1,0 +1,3 @@
+- insert:
+    - id: mira
+      name: '@sci-workbench/dsh-mira'

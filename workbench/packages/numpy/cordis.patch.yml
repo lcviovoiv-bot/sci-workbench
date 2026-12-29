@@ -1,0 +1,3 @@
+- insert:
+    - id: numpy
+      name: '@sci-workbench/dsh-numpy'

@@ -1,0 +1,3 @@
+- insert:
+    - id: plantcv
+      name: '@sci-workbench/dsh-plantcv'

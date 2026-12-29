@@ -1,0 +1,3 @@
+- insert:
+    - id: faros
+      name: '@sci-workbench/dsh-faros'

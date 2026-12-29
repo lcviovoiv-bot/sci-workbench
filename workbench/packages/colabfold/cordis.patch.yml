@@ -1,0 +1,3 @@
+- insert:
+    - id: colabfold
+      name: '@sci-workbench/dsh-colabfold'

@@ -1,0 +1,3 @@
+- insert:
+    - id: birdnet-analyzer
+      name: '@sci-workbench/dsh-birdnet-analyzer'

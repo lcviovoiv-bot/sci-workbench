@@ -1,0 +1,3 @@
+- insert:
+    - id: opendde
+      name: '@sci-workbench/dsh-opendde'

@@ -1,0 +1,3 @@
+- insert:
+    - id: psrn
+      name: '@sci-workbench/dsh-psrn'

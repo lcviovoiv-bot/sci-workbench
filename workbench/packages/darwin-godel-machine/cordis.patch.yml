@@ -1,0 +1,3 @@
+- insert:
+    - id: darwin-godel-machine
+      name: '@sci-workbench/dsh-darwin-godel-machine'

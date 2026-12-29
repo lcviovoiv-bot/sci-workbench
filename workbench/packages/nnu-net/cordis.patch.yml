@@ -1,0 +1,3 @@
+- insert:
+    - id: nnu-net
+      name: '@sci-workbench/dsh-nnu-net'

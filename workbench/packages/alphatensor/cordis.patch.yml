@@ -1,0 +1,3 @@
+- insert:
+    - id: alphatensor
+      name: '@sci-workbench/dsh-alphatensor'

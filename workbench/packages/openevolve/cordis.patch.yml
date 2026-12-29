@@ -1,0 +1,3 @@
+- insert:
+    - id: openevolve
+      name: '@sci-workbench/dsh-openevolve'

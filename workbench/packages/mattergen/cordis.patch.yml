@@ -1,0 +1,3 @@
+- insert:
+    - id: mattergen
+      name: '@sci-workbench/dsh-mattergen'

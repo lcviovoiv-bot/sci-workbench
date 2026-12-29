@@ -1,0 +1,3 @@
+- insert:
+    - id: cellxgene
+      name: '@sci-workbench/dsh-cellxgene'

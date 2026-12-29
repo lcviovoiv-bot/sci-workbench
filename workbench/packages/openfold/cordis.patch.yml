@@ -1,0 +1,3 @@
+- insert:
+    - id: openfold
+      name: '@sci-workbench/dsh-openfold'

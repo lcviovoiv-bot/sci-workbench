@@ -1,0 +1,3 @@
+- insert:
+    - id: skydiscover
+      name: '@sci-workbench/dsh-skydiscover'

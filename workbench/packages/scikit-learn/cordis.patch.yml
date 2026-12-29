@@ -1,0 +1,3 @@
+- insert:
+    - id: scikit-learn
+      name: '@sci-workbench/dsh-scikit-learn'

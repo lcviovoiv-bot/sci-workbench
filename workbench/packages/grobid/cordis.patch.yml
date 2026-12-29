@@ -1,0 +1,3 @@
+- insert:
+    - id: grobid
+      name: '@sci-workbench/dsh-grobid'

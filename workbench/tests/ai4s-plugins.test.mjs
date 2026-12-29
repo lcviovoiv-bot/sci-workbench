@@ -682,7 +682,7 @@ test('inventory files exist, match summary counts, have zero duplicates, and cla
     seenUrlNamePairs.add(dedupKey)
 
     if (proj.releaseStatus === 'open-source') {
-      assert.ok(proj.packageSlug && proj.packageSlug.startsWith('ai4s-'), `${proj.id} missing ai4s- packageSlug`)
+      assert.ok(proj.packageSlug && proj.packageSlug === proj.id, `${proj.id} packageSlug must equal original id`)
       assert.equal(proj.packageName, `@sci-workbench/dsh-${proj.packageSlug}`)
       assert.equal(proj.packageDir, `workbench/packages/${proj.packageSlug}`)
       assert.ok(!seenSlugs.has(proj.packageSlug), `duplicate packageSlug: ${proj.packageSlug}`)
@@ -778,8 +778,7 @@ test('100% of open-source projects have valid self-contained packages under src/
   for (const entry of dirEntries) {
     if (!entry.isDirectory()) continue
     if (CORE_MVP_PACKAGES.has(entry.name)) diskCoreDirs.push(entry.name)
-    else if (entry.name.startsWith('ai4s-')) diskAi4sDirs.push(entry.name)
-    else assert.fail(`unexpected package directory under workbench/packages/: ${entry.name}`)
+    else diskAi4sDirs.push(entry.name)
   }
 
   assert.equal(diskCoreDirs.length, CORE_MVP_PACKAGES.size, 'all 4 core sci-* packages must remain intact')
@@ -1038,7 +1037,7 @@ test('representative commercial-safe and academic-byod plugins execute plan, dry
   const expectedSha256 = createHash('sha256').update(sampleBytes).digest('hex')
 
   // 1. Commercial-safe plugins: boltz-2, chai-1, mattergen
-  for (const slug of ['ai4s-boltz-2', 'ai4s-chai-1', 'ai4s-mattergen']) {
+  for (const slug of ['boltz-2', 'chai-1', 'mattergen']) {
     const { info, run } = await loadPluginTools(slug)
 
     const infoRes = await info.execute({}, {})
@@ -1090,7 +1089,7 @@ test('representative commercial-safe and academic-byod plugins execute plan, dry
   const prevAllowLocal = process.env.SCI_WORKBENCH_ALLOW_LOCALHOST_ENDPOINTS
   process.env.SCI_WORKBENCH_ALLOW_LOCALHOST_ENDPOINTS = '1'
   try {
-    const { run: boltzRun } = await loadPluginTools('ai4s-boltz-2')
+    const { run: boltzRun } = await loadPluginTools('boltz-2')
     const remoteRes = await boltzRun.execute({
       action: 'run',
       input_path: SAMPLE_CSV_PATH,
@@ -1101,7 +1100,7 @@ test('representative commercial-safe and academic-byod plugins execute plan, dry
     assert.equal(remoteRes.status, 'remote_executed')
     assert.equal(remoteRes.remoteStatus, 200)
     assert.deepEqual(remoteRes.remoteResult, { ok: true, predictionId: 'pred-123', score: 0.94 })
-    assert.equal(receivedBody.projectId, 'ai4s-boltz-2')
+    assert.equal(receivedBody.projectId, 'boltz-2')
     assert.equal(receivedBody.inputSha256, expectedSha256)
     assert.deepEqual(receivedBody.params, { recycling_steps: 3 })
     assert.deepEqual(validateJsonSchemaValue(boltzRun.output.schema, remoteRes, 'remoteRes'), [])
@@ -1122,7 +1121,7 @@ test('representative commercial-safe and academic-byod plugins execute plan, dry
   //    - ai4s-alphafold3 (non-commercial)
   //    - ai4s-chembl (copyleft-review)
   //    - ai4s-aido-modelgenerator (license-verification)
-  const { info: af3Info, run: af3Run } = await loadPluginTools('ai4s-alphafold3')
+  const { info: af3Info, run: af3Run } = await loadPluginTools('alphafold3')
   const af3Meta = await af3Info.execute({}, {})
   assert.equal(af3Meta.complianceTier, 'academic-byod')
   assert.equal(af3Meta.byodGateType, 'non-commercial')
@@ -1140,8 +1139,8 @@ test('representative commercial-safe and academic-byod plugins execute plan, dry
   assert.equal(af3Dry.complianceVerified, true)
 
   for (const [slug, expectedGate] of [
-    ['ai4s-chembl', 'copyleft-review'],
-    ['ai4s-aido-modelgenerator', 'license-verification'],
+    ['chembl', 'copyleft-review'],
+    ['aido-modelgenerator', 'license-verification'],
   ]) {
     const { info, run } = await loadPluginTools(slug)
     const meta = await info.execute({}, {})
@@ -1155,11 +1154,11 @@ test('representative commercial-safe and academic-byod plugins execute plan, dry
   }
 
   // 4. Temp file input hashing inside cwd-safe path or absolute path
-  const tmpDir = await mkdtemp(join(tmpdir(), 'ai4s-plugin-test-'))
+  const tmpDir = await mkdtemp(join(tmpdir(), 'plugin-test-'))
   try {
     const tmpInput = join(tmpDir, 'input.txt')
     await writeFile(tmpInput, 'hello-ai4s', 'utf8')
-    const { run } = await loadPluginTools('ai4s-chai-1')
+    const { run } = await loadPluginTools('chai-1')
     const res = await run.execute({ action: 'plan', input_path: tmpInput }, {})
     assert.equal(res.inputSha256, createHash('sha256').update('hello-ai4s').digest('hex'))
   } finally {
@@ -1168,10 +1167,10 @@ test('representative commercial-safe and academic-byod plugins execute plan, dry
 })
 
 test('validator enforces compliance gates and rejects shell injection, path traversal, bad endpoints, bad timeouts, and invalid params', async () => {
-  const { run: boltzRun } = await loadPluginTools('ai4s-boltz-2')
-  const { run: af3Run } = await loadPluginTools('ai4s-alphafold3')
-  const { run: chemblRun } = await loadPluginTools('ai4s-chembl')
-  const { run: aidoRun } = await loadPluginTools('ai4s-aido-modelgenerator')
+  const { run: boltzRun } = await loadPluginTools('boltz-2')
+  const { run: af3Run } = await loadPluginTools('alphafold3')
+  const { run: chemblRun } = await loadPluginTools('chembl')
+  const { run: aidoRun } = await loadPluginTools('aido-modelgenerator')
 
   // Compliance rejections
   await assert.rejects(
@@ -1259,7 +1258,7 @@ test('validator enforces compliance gates and rejects shell injection, path trav
 
   // SSRF protection (link-local, private RFC1918/ULA, and default-blocked loopback)
   // Verified once plugins are regenerated via generate-plugins.mjs
-  const validatorSrc = await readFile(join(PACKAGES_DIR, 'ai4s-boltz-2', 'src', 'validator.js'), 'utf8')
+  const validatorSrc = await readFile(join(PACKAGES_DIR, 'boltz-2', 'src', 'validator.js'), 'utf8')
   if (validatorSrc.includes('ENDPOINT_SSRF_BLOCKED')) {
     const blockedHosts = ['169.254.0.1', '10.0.0.1', '172.16.0.5', '192.168.1.10', '[fc00::1]', '127.0.0.1:8000']
     for (const host of blockedHosts) {
@@ -1312,8 +1311,8 @@ test('validator enforces compliance gates and rejects shell injection, path trav
 })
 
 test('byod_fetch with execute_fetch and dry_run returns planned without creating output_dir', async () => {
-  const { run: boltzRun } = await loadPluginTools('ai4s-boltz-2')
-  const scratchRoot = await mkdtemp(join(tmpdir(), 'ai4s-dry-fetch-'))
+  const { run: boltzRun } = await loadPluginTools('boltz-2')
+  const scratchRoot = await mkdtemp(join(tmpdir(), 'dry-fetch-'))
   const nonExistentOut = join(scratchRoot, 'nested', 'never-created-output')
 
   try {
@@ -1341,9 +1340,9 @@ test('byod_fetch with execute_fetch and dry_run returns planned without creating
 })
 
 test('validator rejects relative symlink escapes outside cwd while allowing safe intra-cwd symlinks', async () => {
-  const { run: boltzRun } = await loadPluginTools('ai4s-boltz-2')
-  const tempCwd = await mkdtemp(join(tmpdir(), 'ai4s-symlink-cwd-'))
-  const outsideDir = await mkdtemp(join(tmpdir(), 'ai4s-symlink-out-'))
+  const { run: boltzRun } = await loadPluginTools('boltz-2')
+  const tempCwd = await mkdtemp(join(tmpdir(), 'symlink-cwd-'))
+  const outsideDir = await mkdtemp(join(tmpdir(), 'symlink-out-'))
   const prevCwd = process.cwd()
 
   try {

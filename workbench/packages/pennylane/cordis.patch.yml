@@ -1,0 +1,3 @@
+- insert:
+    - id: pennylane
+      name: '@sci-workbench/dsh-pennylane'

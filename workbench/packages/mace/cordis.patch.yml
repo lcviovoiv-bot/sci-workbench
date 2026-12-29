@@ -1,0 +1,3 @@
+- insert:
+    - id: mace
+      name: '@sci-workbench/dsh-mace'

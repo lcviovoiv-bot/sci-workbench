@@ -1,0 +1,3 @@
+- insert:
+    - id: climatekg
+      name: '@sci-workbench/dsh-climatekg'

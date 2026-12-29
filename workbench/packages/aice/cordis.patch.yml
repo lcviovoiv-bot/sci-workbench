@@ -1,0 +1,3 @@
+- insert:
+    - id: aice
+      name: '@sci-workbench/dsh-aice'

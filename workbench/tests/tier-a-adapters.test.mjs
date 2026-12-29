@@ -25,8 +25,8 @@ async function loadRunTool(slug) {
   return runTool
 }
 
-test('Tier A ai4s-biopython executes fasta_stats, translate, reverse_complement, and pdb_summary with SHA-256 provenance', async () => {
-  const run = await loadRunTool('ai4s-biopython')
+test('Tier A biopython executes fasta_stats, translate, reverse_complement, and pdb_summary with SHA-256 provenance', async () => {
+  const run = await loadRunTool('biopython')
   const tmpDir = await mkdtemp(join(tmpdir(), 'tier-a-biopython-'))
 
   try {
@@ -116,8 +116,8 @@ test('Tier A ai4s-biopython executes fasta_stats, translate, reverse_complement,
   }
 })
 
-test('Tier A ai4s-rdkit executes smiles_descriptors, lipinski_filter, and substructure_screen deterministically', async () => {
-  const run = await loadRunTool('ai4s-rdkit')
+test('Tier A rdkit executes smiles_descriptors, lipinski_filter, and substructure_screen deterministically', async () => {
+  const run = await loadRunTool('rdkit')
   const tmpDir = await mkdtemp(join(tmpdir(), 'tier-a-rdkit-'))
 
   try {
@@ -190,8 +190,8 @@ test('Tier A ai4s-rdkit executes smiles_descriptors, lipinski_filter, and substr
   }
 })
 
-test('Tier A ai4s-scanpy executes expression_qc and hvg_select with mitochondrial filtering and SHA-256 artifacts', async () => {
-  const run = await loadRunTool('ai4s-scanpy')
+test('Tier A scanpy executes expression_qc and hvg_select with mitochondrial filtering and SHA-256 artifacts', async () => {
+  const run = await loadRunTool('scanpy')
   const tmpDir = await mkdtemp(join(tmpdir(), 'tier-a-scanpy-'))
 
   try {

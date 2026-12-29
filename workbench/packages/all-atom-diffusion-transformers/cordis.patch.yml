@@ -1,0 +1,3 @@
+- insert:
+    - id: all-atom-diffusion-transformers
+      name: '@sci-workbench/dsh-all-atom-diffusion-transformers'

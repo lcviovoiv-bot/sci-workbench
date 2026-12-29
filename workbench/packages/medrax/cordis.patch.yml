@@ -1,0 +1,3 @@
+- insert:
+    - id: medrax
+      name: '@sci-workbench/dsh-medrax'

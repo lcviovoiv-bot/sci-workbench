@@ -1,0 +1,3 @@
+- insert:
+    - id: pyscf
+      name: '@sci-workbench/dsh-pyscf'

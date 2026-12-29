@@ -1,0 +1,3 @@
+- insert:
+    - id: spmind
+      name: '@sci-workbench/dsh-spmind'

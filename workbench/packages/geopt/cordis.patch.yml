@@ -1,0 +1,3 @@
+- insert:
+    - id: geopt
+      name: '@sci-workbench/dsh-geopt'

@@ -1,0 +1,3 @@
+- insert:
+    - id: gaia-archive
+      name: '@sci-workbench/dsh-gaia-archive'

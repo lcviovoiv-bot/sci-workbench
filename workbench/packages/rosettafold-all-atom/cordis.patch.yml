@@ -1,0 +1,3 @@
+- insert:
+    - id: rosettafold-all-atom
+      name: '@sci-workbench/dsh-rosettafold-all-atom'

@@ -1,0 +1,3 @@
+- insert:
+    - id: sleap
+      name: '@sci-workbench/dsh-sleap'

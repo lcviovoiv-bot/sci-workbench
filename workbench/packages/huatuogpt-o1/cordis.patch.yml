@@ -1,0 +1,3 @@
+- insert:
+    - id: huatuogpt-o1
+      name: '@sci-workbench/dsh-huatuogpt-o1'

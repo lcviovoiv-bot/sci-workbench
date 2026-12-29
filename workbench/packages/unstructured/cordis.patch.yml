@@ -1,0 +1,3 @@
+- insert:
+    - id: unstructured
+      name: '@sci-workbench/dsh-unstructured'

@@ -1,0 +1,22 @@
+{
+  "name": "@sci-workbench/dsh-optimization-jl",
+  "version": "0.1.0",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] Optimization.jl (SciML & Scientific Computing - 科学机器学习框架).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.4.0-alpha.1"
+  }
+}

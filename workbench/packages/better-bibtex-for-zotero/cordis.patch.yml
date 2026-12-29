@@ -1,0 +1,3 @@
+- insert:
+    - id: better-bibtex-for-zotero
+      name: '@sci-workbench/dsh-better-bibtex-for-zotero'

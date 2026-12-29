@@ -1,0 +1,3 @@
+- insert:
+    - id: plantnet
+      name: '@sci-workbench/dsh-plantnet'

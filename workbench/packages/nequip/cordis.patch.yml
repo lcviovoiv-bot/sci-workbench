@@ -1,0 +1,3 @@
+- insert:
+    - id: nequip
+      name: '@sci-workbench/dsh-nequip'

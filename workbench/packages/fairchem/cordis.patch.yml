@@ -1,0 +1,3 @@
+- insert:
+    - id: fairchem
+      name: '@sci-workbench/dsh-fairchem'

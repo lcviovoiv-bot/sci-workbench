@@ -1,0 +1,3 @@
+- insert:
+    - id: chandra-ocr-2
+      name: '@sci-workbench/dsh-chandra-ocr-2'

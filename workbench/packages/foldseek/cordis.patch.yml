@@ -1,0 +1,3 @@
+- insert:
+    - id: foldseek
+      name: '@sci-workbench/dsh-foldseek'

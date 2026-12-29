@@ -1,0 +1,3 @@
+- insert:
+    - id: terminal-bench-science
+      name: '@sci-workbench/dsh-terminal-bench-science'

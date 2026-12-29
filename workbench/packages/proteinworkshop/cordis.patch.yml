@@ -1,0 +1,3 @@
+- insert:
+    - id: proteinworkshop
+      name: '@sci-workbench/dsh-proteinworkshop'

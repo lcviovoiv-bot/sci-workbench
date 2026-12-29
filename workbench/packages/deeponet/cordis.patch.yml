@@ -1,0 +1,3 @@
+- insert:
+    - id: deeponet
+      name: '@sci-workbench/dsh-deeponet'

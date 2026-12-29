@@ -1,0 +1,3 @@
+- insert:
+    - id: virtual-lab
+      name: '@sci-workbench/dsh-virtual-lab'

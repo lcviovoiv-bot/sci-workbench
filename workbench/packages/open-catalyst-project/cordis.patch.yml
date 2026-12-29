@@ -1,0 +1,3 @@
+- insert:
+    - id: open-catalyst-project
+      name: '@sci-workbench/dsh-open-catalyst-project'

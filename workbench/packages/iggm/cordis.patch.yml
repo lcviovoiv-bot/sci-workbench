@@ -1,0 +1,3 @@
+- insert:
+    - id: iggm
+      name: '@sci-workbench/dsh-iggm'

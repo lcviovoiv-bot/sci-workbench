@@ -1,0 +1,3 @@
+- insert:
+    - id: alphafold
+      name: '@sci-workbench/dsh-alphafold'

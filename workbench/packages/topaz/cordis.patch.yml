@@ -1,0 +1,3 @@
+- insert:
+    - id: topaz
+      name: '@sci-workbench/dsh-topaz'

@@ -1,0 +1,3 @@
+- insert:
+    - id: gnome
+      name: '@sci-workbench/dsh-gnome'

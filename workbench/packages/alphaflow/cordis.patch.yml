@@ -1,0 +1,3 @@
+- insert:
+    - id: alphaflow
+      name: '@sci-workbench/dsh-alphaflow'

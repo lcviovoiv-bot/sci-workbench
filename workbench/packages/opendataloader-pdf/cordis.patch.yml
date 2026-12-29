@@ -1,0 +1,3 @@
+- insert:
+    - id: opendataloader-pdf
+      name: '@sci-workbench/dsh-opendataloader-pdf'

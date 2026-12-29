@@ -1,0 +1,3 @@
+- insert:
+    - id: kopa
+      name: '@sci-workbench/dsh-kopa'

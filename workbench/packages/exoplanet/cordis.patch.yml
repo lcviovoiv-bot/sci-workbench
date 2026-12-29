@@ -1,0 +1,3 @@
+- insert:
+    - id: exoplanet
+      name: '@sci-workbench/dsh-exoplanet'

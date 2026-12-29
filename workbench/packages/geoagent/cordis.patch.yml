@@ -1,0 +1,3 @@
+- insert:
+    - id: geoagent
+      name: '@sci-workbench/dsh-geoagent'

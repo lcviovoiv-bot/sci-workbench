@@ -1,0 +1,3 @@
+- insert:
+    - id: chgnet
+      name: '@sci-workbench/dsh-chgnet'

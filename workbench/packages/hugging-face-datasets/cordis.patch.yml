@@ -1,0 +1,3 @@
+- insert:
+    - id: hugging-face-datasets
+      name: '@sci-workbench/dsh-hugging-face-datasets'

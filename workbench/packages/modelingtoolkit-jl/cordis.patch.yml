@@ -1,0 +1,3 @@
+- insert:
+    - id: modelingtoolkit-jl
+      name: '@sci-workbench/dsh-modelingtoolkit-jl'

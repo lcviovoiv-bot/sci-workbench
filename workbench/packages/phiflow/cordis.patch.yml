@@ -1,0 +1,3 @@
+- insert:
+    - id: phiflow
+      name: '@sci-workbench/dsh-phiflow'

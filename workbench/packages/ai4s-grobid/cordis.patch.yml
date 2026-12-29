@@ -1,3 +1,0 @@
-- insert:
-    - id: ai4s-grobid
-      name: '@sci-workbench/dsh-ai4s-grobid'

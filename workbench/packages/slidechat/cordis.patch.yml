@@ -1,0 +1,3 @@
+- insert:
+    - id: slidechat
+      name: '@sci-workbench/dsh-slidechat'

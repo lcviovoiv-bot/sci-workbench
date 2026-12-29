@@ -1,0 +1,3 @@
+- insert:
+    - id: alphageometry
+      name: '@sci-workbench/dsh-alphageometry'

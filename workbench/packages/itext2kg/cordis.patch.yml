@@ -1,0 +1,3 @@
+- insert:
+    - id: itext2kg
+      name: '@sci-workbench/dsh-itext2kg'

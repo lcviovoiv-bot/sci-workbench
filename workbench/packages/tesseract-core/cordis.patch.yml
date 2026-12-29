@@ -1,0 +1,3 @@
+- insert:
+    - id: tesseract-core
+      name: '@sci-workbench/dsh-tesseract-core'

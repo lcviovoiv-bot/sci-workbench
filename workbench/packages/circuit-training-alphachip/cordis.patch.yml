@@ -1,0 +1,3 @@
+- insert:
+    - id: circuit-training-alphachip
+      name: '@sci-workbench/dsh-circuit-training-alphachip'

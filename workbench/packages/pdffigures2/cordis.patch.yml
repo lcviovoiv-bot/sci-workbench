@@ -1,0 +1,3 @@
+- insert:
+    - id: pdffigures2
+      name: '@sci-workbench/dsh-pdffigures2'

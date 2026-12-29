@@ -1,0 +1,3 @@
+- insert:
+    - id: torax
+      name: '@sci-workbench/dsh-torax'

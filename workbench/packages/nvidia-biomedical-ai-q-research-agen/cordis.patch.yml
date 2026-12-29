@@ -1,0 +1,3 @@
+- insert:
+    - id: nvidia-biomedical-ai-q-research-agen
+      name: '@sci-workbench/dsh-nvidia-biomedical-ai-q-research-agen'

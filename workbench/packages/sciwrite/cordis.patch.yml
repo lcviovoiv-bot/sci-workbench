@@ -1,0 +1,3 @@
+- insert:
+    - id: sciwrite
+      name: '@sci-workbench/dsh-sciwrite'

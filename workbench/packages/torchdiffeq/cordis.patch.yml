@@ -1,0 +1,3 @@
+- insert:
+    - id: torchdiffeq
+      name: '@sci-workbench/dsh-torchdiffeq'

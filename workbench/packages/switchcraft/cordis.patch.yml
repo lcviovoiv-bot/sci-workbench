@@ -1,0 +1,3 @@
+- insert:
+    - id: switchcraft
+      name: '@sci-workbench/dsh-switchcraft'

@@ -1,0 +1,3 @@
+- insert:
+    - id: realpdebench
+      name: '@sci-workbench/dsh-realpdebench'

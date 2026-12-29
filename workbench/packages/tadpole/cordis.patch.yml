@@ -1,0 +1,3 @@
+- insert:
+    - id: tadpole
+      name: '@sci-workbench/dsh-tadpole'

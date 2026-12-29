@@ -1,0 +1,3 @@
+- insert:
+    - id: matlab-agentic-toolkit
+      name: '@sci-workbench/dsh-matlab-agentic-toolkit'

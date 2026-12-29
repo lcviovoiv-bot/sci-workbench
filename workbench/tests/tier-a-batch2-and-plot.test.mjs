@@ -26,8 +26,8 @@ async function loadRunTool(slug) {
   return runTool
 }
 
-test('Tier A ai4s-alphafold3 enforces non-commercial gate, builds AF3 JSON spec, and parses summary_confidences.json', async () => {
-  const run = await loadRunTool('ai4s-alphafold3')
+test('Tier A alphafold3 enforces non-commercial gate, builds AF3 JSON spec, and parses summary_confidences.json', async () => {
+  const run = await loadRunTool('alphafold3')
   const tmpDir = await mkdtemp(join(tmpdir(), 'tier-a-af3-'))
 
   try {
@@ -88,8 +88,8 @@ test('Tier A ai4s-alphafold3 enforces non-commercial gate, builds AF3 JSON spec,
   }
 })
 
-test('Tier A ai4s-protein-data-bank fetches entry and searches via mock HTTP server with SSRF guard', async () => {
-  const run = await loadRunTool('ai4s-protein-data-bank')
+test('Tier A protein-data-bank fetches entry and searches via mock HTTP server with SSRF guard', async () => {
+  const run = await loadRunTool('protein-data-bank')
   const server = createServer((req, res) => {
     if (req.url === '/rest/v1/core/entry/1CRN') {
       res.writeHead(200, { 'content-type': 'application/json' })
@@ -145,8 +145,8 @@ test('Tier A ai4s-protein-data-bank fetches entry and searches via mock HTTP ser
   }
 })
 
-test('Tier A ai4s-materials-project parses chemical formulas offline and queries summary API with BYOD key', async () => {
-  const run = await loadRunTool('ai4s-materials-project')
+test('Tier A materials-project parses chemical formulas offline and queries summary API with BYOD key', async () => {
+  const run = await loadRunTool('materials-project')
 
   // Offline formula_parse
   const parseRes = await run.execute({

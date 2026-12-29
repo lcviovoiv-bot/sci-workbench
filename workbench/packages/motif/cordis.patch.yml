@@ -1,0 +1,3 @@
+- insert:
+    - id: motif
+      name: '@sci-workbench/dsh-motif'

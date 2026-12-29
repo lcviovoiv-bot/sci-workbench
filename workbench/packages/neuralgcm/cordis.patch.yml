@@ -1,0 +1,3 @@
+- insert:
+    - id: neuralgcm
+      name: '@sci-workbench/dsh-neuralgcm'

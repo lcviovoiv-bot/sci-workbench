@@ -1,0 +1,3 @@
+- insert:
+    - id: academic-commercialization-agent
+      name: '@sci-workbench/dsh-academic-commercialization-agent'

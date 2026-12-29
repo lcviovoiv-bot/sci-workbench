@@ -1,0 +1,3 @@
+- insert:
+    - id: oneforecast
+      name: '@sci-workbench/dsh-oneforecast'

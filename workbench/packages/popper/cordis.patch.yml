@@ -1,0 +1,3 @@
+- insert:
+    - id: popper
+      name: '@sci-workbench/dsh-popper'

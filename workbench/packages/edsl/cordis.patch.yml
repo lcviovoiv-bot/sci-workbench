@@ -1,0 +1,3 @@
+- insert:
+    - id: edsl
+      name: '@sci-workbench/dsh-edsl'

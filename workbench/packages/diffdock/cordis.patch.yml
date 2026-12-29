@@ -1,0 +1,3 @@
+- insert:
+    - id: diffdock
+      name: '@sci-workbench/dsh-diffdock'

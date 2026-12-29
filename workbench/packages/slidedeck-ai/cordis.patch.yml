@@ -1,0 +1,3 @@
+- insert:
+    - id: slidedeck-ai
+      name: '@sci-workbench/dsh-slidedeck-ai'

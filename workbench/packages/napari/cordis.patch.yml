@@ -1,0 +1,3 @@
+- insert:
+    - id: napari
+      name: '@sci-workbench/dsh-napari'

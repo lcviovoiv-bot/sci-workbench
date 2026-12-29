@@ -1,0 +1,3 @@
+- insert:
+    - id: stack
+      name: '@sci-workbench/dsh-stack'

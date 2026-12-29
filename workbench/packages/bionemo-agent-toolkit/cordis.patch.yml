@@ -1,0 +1,3 @@
+- insert:
+    - id: bionemo-agent-toolkit
+      name: '@sci-workbench/dsh-bionemo-agent-toolkit'

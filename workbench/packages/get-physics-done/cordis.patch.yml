@@ -1,0 +1,3 @@
+- insert:
+    - id: get-physics-done
+      name: '@sci-workbench/dsh-get-physics-done'

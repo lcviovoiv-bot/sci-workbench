@@ -1,0 +1,3 @@
+- insert:
+    - id: catgo
+      name: '@sci-workbench/dsh-catgo'

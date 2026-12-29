@@ -14,34 +14,38 @@
 
 | # | Package Slug | 领域 | 合规分级 | 状态 | 优先实现的能力 | 运行方式 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `ai4s-biopython` | 生信基础 | `commercial-safe` | **已实现** | FASTA 序列统计（GC%/N50）、翻译、反向互补、PDB 解析 | 内置确定性引擎 + SHA-256 产物 |
-| 2 | `ai4s-scanpy` | 单细胞组学 | `commercial-safe` | **已实现** | 表达矩阵质控（`pct_counts_mt` 过滤）、log1p-CPM HVG 筛选、`.h5ad` 探查 | 内置矩阵引擎 / 本地 Python (`anndata`) |
-| 3 | `ai4s-rdkit` | 化学信息学 | `commercial-safe` | **已实现** | SMILES 校验与分子描述符（MW/分子式/环数/HBD/HBA）、Lipinski 过滤、子结构筛选 | 本地 Python (`rdkit`) + 内置确定性回退 |
-| 4 | `ai4s-boltz-2` | 结构与亲和力 | `commercial-safe` | **已实现** | Boltz-2 v1 YAML 复合物/亲和力规格生成、置信度与亲和力（IC50/ΔG）解析 | 内置确定性引擎 + CLI/远程端点 |
-| 5 | `ai4s-chai-1` | 生物分子结构 | `commercial-safe` | **已实现** | 多模态类型化 FASTA（蛋白/配体/核酸/聚糖）与 `chai-lab` 编排、模型综合分与冲突排序 | 内置确定性引擎 + CLI/远程端点 |
-| 6 | `ai4s-openfold3` | 生物分子结构 | `commercial-safe` | **已实现** | OpenFold3 `query.json` 生成与 PDB/JSON pLDDT/pTM/ipTM 质量提取 | 内置确定性引擎 + CLI/远程端点 |
-| 7 | `ai4s-alphafold` | 蛋白质结构 | `commercial-safe` | **已实现** | AlphaFold2 单/多聚体 FASTA 与 CLI 编排、`ranking_debug.json` 自动排序分级 | 内置确定性引擎 + CLI/远程端点 |
-| 8 | `ai4s-alphafold3` | 复合物结构 | `academic-byod` | **已实现** | 强制 `confirm_non_commercial` 后生成 AF3 JSON 输入并解析 `summary_confidences.json` | BYOD 门禁 + 内置规格/置信度解析 |
-| 9 | `ai4s-colabfold` | 蛋白质结构 | `commercial-safe` | **已实现** | `colabfold_batch` 单/多聚体 FASTA 与 CLI 编排、pLDDT/pTM/ipTM/PAE 评分解析 | 内置确定性引擎 + CLI/远程端点 |
-| 10 | `ai4s-esmfold` | 蛋白质结构 | `commercial-safe` | **已实现** | 单序列 CLI 编排、PDB pLDDT 自动归一解析与 SSRF 防护的 ESM Atlas API 折叠 | 内置引擎 + HTTPS API |
-| 11 | `ai4s-proteinmpnn` | 蛋白质设计 | `commercial-safe` | **已实现** | 链锁定/固定位点 JSONL 与 CLI 规格生成、设计 FASTA 得分与序列恢复率排序 | 内置确定性引擎 + CLI/远程端点 |
-| 12 | `ai4s-diffdock` | 分子对接 | `commercial-safe` | **已实现** | 蛋白-配体输入 CSV 编排与校准 Top-K 构象置信度排序解析 | 内置确定性引擎 + CLI/远程端点 |
-| 13 | `ai4s-chemprop` | 分子性质预测 | `commercial-safe` | **已实现** | SMILES 批量推理 CSV/CLI 编排、预测结果统计与 ADMET 阈值筛选排序 | 内置确定性引擎 + CLI (`chemprop`) |
-| 14 | `ai4s-deepchem` | 化学机器学习 | `commercial-safe` | **已实现** | 确定性哈希子结构指纹特征化与无泄漏骨架分组（Scaffold Split）划分 | 内置确定性引擎 + SHA-256 产物 |
-| 15 | `ai4s-uni-mol` | 3D 分子建模 | `commercial-safe` | **已实现** | Uni-Mol 3D 推理配置编排与 XYZ 3D 构象几何/回转半径/原子碰撞检测 | 内置 3D 几何引擎 + CLI |
-| 16 | `ai4s-cellpose` | 生物显微成像 | `commercial-safe` | **已实现** | Cellpose 分割参数与 CLI 校验、2D 实例掩模形态学定量（面积/周长/圆度/汇合度） | 内置形态学引擎 + CLI (`cellpose`) |
-| 17 | `ai4s-scvi-tools` | 单细胞深度建模 | `commercial-safe` | **已实现** | SCVI/SCANVI/TOTALVI 配置与可复现 Python 脚本生成、ELBO 收敛与过拟合诊断 | 内置诊断引擎 + Python 代码生成 |
-| 18 | `ai4s-cleanlab` | 数据质量质控 | `commercial-safe` | **已实现** | Confident Learning 疑似错误标签检测、数据集健康分与混淆对分析 | 内置确定性引擎 + SHA-256 产物 |
-| 19 | `ai4s-protein-data-bank` | 结构数据库 | `commercial-safe` | **已实现** | 按 PDB ID 查询结构元信息、分辨率与配体摘要（只读 API + SSRF 防护） | HTTPS API |
-| 20 | `ai4s-materials-project` | 材料数据库 | `commercial-safe` | **已实现** | 化学式计量与摩尔质量解析 + Materials Project Summary API（BYOD `MP_API_KEY`） | 内置公式解析 / HTTPS API |
-| 21 | `ai4s-ase` | 材料建模 | `commercial-safe` | **已实现** | 可复现 ASE bulk + EMT + BFGS 结构弛豫脚本生成与 VASP POSCAR 晶格/密度解析 | 内置晶体学引擎 + Python 代码生成 |
-| 22 | `ai4s-pyscf` | 量子化学 | `commercial-safe` | **已实现** | RHF/UHF/RKS/UKS/MP2/CCSD 脚本生成与 SCF 能量（Ha/eV/kcal/mol）/HOMO-LUMO 能隙解析 | 内置解析引擎 + Python 代码生成 |
-| 23 | `ai4s-mdanalysis` | 分子轨迹分析 | `commercial-safe` | **已实现** | RMSD / $R_g$ 轨迹分析脚本生成与平衡平台均值/标准差/线性漂移收敛判定 | 内置统计引擎 + Python 代码生成 |
-| 24 | `ai4s-paperqa2` | 科研文献综述 | `commercial-safe` | **已实现** | `pqa` CLI 编排与去重文献证据矩阵导出（Markdown/CSV/JSON + DOI 覆盖率审计） | 内置文献引擎 + CLI |
-| 25 | `ai4s-openmm` | 分子动力学 | `commercial-safe` | **已实现** | 可复现 NVT/NPT OpenMM 脚本生成与 StateDataReporter CSV 能量漂移/温度稳定性诊断 | 内置诊断引擎 + Python 代码生成 |
-| 26 | `ai4s-lammps` | 材料分子动力学 | `academic-byod` | **已实现** | 强制 `acknowledge_license` 后生成 LAMMPS 输入脚本（含 MACE/DeepMD）与 `log.lammps` 热力学解析 | BYOD 门禁 + 内置解析引擎 |
-| 27 | `ai4s-celltypist` | 单细胞注释 | `commercial-safe` | **已实现** | CellTypist 标准化+注释脚本生成与细胞类型占比、置信度、多数投票一致率及 Shannon 指数汇总 | 内置统计引擎 + Python 代码生成 |
-| 28 | `ai4s-semantic-scholar` | 学术文献检索 | `commercial-safe` | **已实现** | Semantic Scholar Graph API 论文检索（主域名白名单）与离线引文 h-index/引文速率/BibTeX 导出 | HTTPS API + 内置文献计量引擎 |
+| 1 | `biopython` | 生信基础 | `commercial-safe` | **已实现** | FASTA 序列统计（GC%/N50）、翻译、反向互补、PDB 解析 | 内置确定性引擎 + SHA-256 产物 |
+| 2 | `scanpy` | 单细胞组学 | `commercial-safe` | **已实现** | 表达矩阵质控（`pct_counts_mt` 过滤）、log1p-CPM HVG 筛选、`.h5ad` 探查 | 内置矩阵引擎 / 本地 Python (`anndata`) |
+| 3 | `rdkit` | 化学信息学 | `commercial-safe` | **已实现** | SMILES 校验与分子描述符（MW/分子式/环数/HBD/HBA）、Lipinski 过滤、子结构筛选 | 本地 Python (`rdkit`) + 内置确定性回退 |
+| 4 | `boltz-2` | 结构与亲和力 | `commercial-safe` | **已实现** | Boltz-2 v1 YAML 复合物/亲和力规格生成、置信度与亲和力（IC50/ΔG）解析 | 内置确定性引擎 + CLI/远程端点 |
+| 5 | `chai-1` | 生物分子结构 | `commercial-safe` | **已实现** | 多模态类型化 FASTA（蛋白/配体/核酸/聚糖）与 `chai-lab` 编排、模型综合分与冲突排序 | 内置确定性引擎 + CLI/远程端点 |
+| 6 | `openfold3` | 生物分子结构 | `commercial-safe` | **已实现** | OpenFold3 `query.json` 生成与 PDB/JSON pLDDT/pTM/ipTM 质量提取 | 内置确定性引擎 + CLI/远程端点 |
+| 7 | `alphafold` | 蛋白质结构 | `commercial-safe` | **已实现** | AlphaFold2 单/多聚体 FASTA 与 CLI 编排、`ranking_debug.json` 自动排序分级 | 内置确定性引擎 + CLI/远程端点 |
+| 8 | `alphafold3` | 复合物结构 | `academic-byod` | **已实现** | 强制 `confirm_non_commercial` 后生成 AF3 JSON 输入并解析 `summary_confidences.json` | BYOD 门禁 + 内置规格/置信度解析 |
+| 9 | `colabfold` | 蛋白质结构 | `commercial-safe` | **已实现** | `colabfold_batch` 单/多聚体 FASTA 与 CLI 编排、pLDDT/pTM/ipTM/PAE 评分解析 | 内置确定性引擎 + CLI/远程端点 |
+| 10 | `esmfold` | 蛋白质结构 | `commercial-safe` | **已实现** | 单序列 CLI 编排、PDB pLDDT 自动归一解析与 SSRF 防护的 ESM Atlas API 折叠 | 内置引擎 + HTTPS API |
+| 11 | `proteinmpnn` | 蛋白质设计 | `commercial-safe` | **已实现** | 链锁定/固定位点 JSONL 与 CLI 规格生成、设计 FASTA 得分与序列恢复率排序 | 内置确定性引擎 + CLI/远程端点 |
+| 12 | `diffdock` | 分子对接 | `commercial-safe` | **已实现** | 蛋白-配体输入 CSV 编排与校准 Top-K 构象置信度排序解析 | 内置确定性引擎 + CLI/远程端点 |
+| 13 | `chemprop` | 分子性质预测 | `commercial-safe` | **已实现** | SMILES 批量推理 CSV/CLI 编排、预测结果统计与 ADMET 阈值筛选排序 | 内置确定性引擎 + CLI (`chemprop`) |
+| 14 | `deepchem` | 化学机器学习 | `commercial-safe` | **已实现** | 确定性哈希子结构指纹特征化与无泄漏骨架分组（Scaffold Split）划分 | 内置确定性引擎 + SHA-256 产物 |
+| 15 | `uni-mol` | 3D 分子建模 | `commercial-safe` | **已实现** | Uni-Mol 3D 推理配置编排与 XYZ 3D 构象几何/回转半径/原子碰撞检测 | 内置 3D 几何引擎 + CLI |
+| 16 | `cellpose` | 生物显微成像 | `commercial-safe` | **已实现** | Cellpose 分割参数与 CLI 校验、2D 实例掩模形态学定量（面积/周长/圆度/汇合度） | 内置形态学引擎 + CLI (`cellpose`) |
+| 17 | `scvi-tools` | 单细胞深度建模 | `commercial-safe` | **已实现** | SCVI/SCANVI/TOTALVI 配置与可复现 Python 脚本生成、ELBO 收敛与过拟合诊断 | 内置诊断引擎 + Python 代码生成 |
+| 18 | `cleanlab` | 数据质量质控 | `commercial-safe` | **已实现** | Confident Learning 疑似错误标签检测、数据集健康分与混淆对分析 | 内置确定性引擎 + SHA-256 产物 |
+| 19 | `protein-data-bank` | 结构数据库 | `commercial-safe` | **已实现** | 按 PDB ID 查询结构元信息、分辨率与配体摘要（只读 API + SSRF 防护） | HTTPS API |
+| 20 | `materials-project` | 材料数据库 | `commercial-safe` | **已实现** | 化学式计量与摩尔质量解析 + Materials Project Summary API（BYOD `MP_API_KEY`） | 内置公式解析 / HTTPS API |
+| 21 | `ase` | 材料建模 | `commercial-safe` | **已实现** | 可复现 ASE bulk + EMT + BFGS 结构弛豫脚本生成与 VASP POSCAR 晶格/密度解析 | 内置晶体学引擎 + Python 代码生成 |
+| 22 | `pyscf` | 量子化学 | `commercial-safe` | **已实现** | RHF/UHF/RKS/UKS/MP2/CCSD 脚本生成与 SCF 能量（Ha/eV/kcal/mol）/HOMO-LUMO 能隙解析 | 内置解析引擎 + Python 代码生成 |
+| 23 | `mdanalysis` | 分子轨迹分析 | `commercial-safe` | **已实现** | RMSD / $R_g$ 轨迹分析脚本生成与平衡平台均值/标准差/线性漂移收敛判定 | 内置统计引擎 + Python 代码生成 |
+| 24 | `paperqa2` | 科研文献综述 | `commercial-safe` | **已实现** | `pqa` CLI 编排与去重文献证据矩阵导出（Markdown/CSV/JSON + DOI 覆盖率审计） | 内置文献引擎 + CLI |
+| 25 | `openmm` | 分子动力学 | `commercial-safe` | **已实现** | 可复现 NVT/NPT OpenMM 脚本生成与 StateDataReporter CSV 能量漂移/温度稳定性诊断 | 内置诊断引擎 + Python 代码生成 |
+| 26 | `lammps` | 材料分子动力学 | `academic-byod` | **已实现** | 强制 `acknowledge_license` 后生成 LAMMPS 输入脚本（含 MACE/DeepMD）与 `log.lammps` 热力学解析 | BYOD 门禁 + 内置解析引擎 |
+| 27 | `celltypist` | 单细胞注释 | `commercial-safe` | **已实现** | CellTypist 标准化+注释脚本生成与细胞类型占比、置信度、多数投票一致率及 Shannon 指数汇总 | 内置统计引擎 + Python 代码生成 |
+| 28 | `semantic-scholar` | 学术文献检索 | `commercial-safe` | **已实现** | Semantic Scholar Graph API 论文检索（主域名白名单）与离线引文 h-index/引文速率/BibTeX 导出 | HTTPS API + 内置文献计量引擎 |
+| 29 | `arxiv` | 预印本检索 | `commercial-safe` | **已实现** | arXiv Atom API 预印本检索（官方域名）与离线 Atom XML 解析/去重/BibTeX 导出 | HTTPS API + 内置解析引擎 |
+| 30 | `chembl` | 生物活性数据库 | `academic-byod` | **已实现** | 强制 `acknowledge_license` 后对接 EBI ChEMBL API 与离线 IC50/Ki→pChEMBL 效价分级 SAR 汇总 | BYOD 门禁 + HTTPS API / 内置引擎 |
+| 31 | `pymatgen` | 材料晶体分析 | `commercial-safe` | **已实现** | Spacegroup/XRD 可复现 Python 脚本生成与确定性 CIF 晶胞体积/化学式/密度解析 | 内置晶体学引擎 + Python 代码生成 |
+| 32 | `mace` | 机器学习势函数 | `commercial-safe` | **已实现** | MACE-MP/MACE-OFF 弛豫脚本生成与 MLIP-DFT 能量/力 MAE、RMSE、$R^2$ 精度基准评估 | 内置评估引擎 + Python 代码生成 |
 
 ## 单个 Tier A 插件验收门禁
 

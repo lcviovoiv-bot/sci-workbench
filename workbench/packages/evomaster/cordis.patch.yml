@@ -1,0 +1,3 @@
+- insert:
+    - id: evomaster
+      name: '@sci-workbench/dsh-evomaster'

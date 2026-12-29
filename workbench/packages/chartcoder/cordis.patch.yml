@@ -1,0 +1,3 @@
+- insert:
+    - id: chartcoder
+      name: '@sci-workbench/dsh-chartcoder'

@@ -1,0 +1,3 @@
+- insert:
+    - id: dynamicpdb
+      name: '@sci-workbench/dsh-dynamicpdb'

@@ -1,0 +1,3 @@
+- insert:
+    - id: pytorch-geometric
+      name: '@sci-workbench/dsh-pytorch-geometric'

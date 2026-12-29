@@ -1,0 +1,3 @@
+- insert:
+    - id: agribound
+      name: '@sci-workbench/dsh-agribound'

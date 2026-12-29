@@ -1,0 +1,3 @@
+- insert:
+    - id: gnina
+      name: '@sci-workbench/dsh-gnina'

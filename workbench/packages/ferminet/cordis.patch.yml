@@ -1,0 +1,3 @@
+- insert:
+    - id: ferminet
+      name: '@sci-workbench/dsh-ferminet'

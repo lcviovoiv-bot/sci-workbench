@@ -1,0 +1,3 @@
+- insert:
+    - id: sevennet
+      name: '@sci-workbench/dsh-sevennet'

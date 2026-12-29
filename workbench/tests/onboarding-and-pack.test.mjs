@@ -232,7 +232,7 @@ test('pack-plugins.mjs builds valid npm-compatible .tgz tarballs and npm market 
     const { manifest, manifestPath, npmIndexPath } = await packAllPlugins({
       packagesDir: join(WORKBENCH_DIR, 'packages'),
       outDir,
-      only: ['sci-plot', 'ai4s-rdkit', 'ai4s-biopython'],
+      only: ['sci-plot', 'rdkit', 'biopython'],
       registry: 'https://npm.sciworkbench.example',
     })
     assert.equal(manifest.packageCount, 3)
@@ -250,7 +250,7 @@ test('pack-plugins.mjs builds valid npm-compatible .tgz tarballs and npm market 
     }
 
     const npmIndex = JSON.parse(await readFile(npmIndexPath, 'utf8'))
-    const rdkitEntry = npmIndex.plugins.find(p => p.name === '@sci-workbench/dsh-ai4s-rdkit')
+    const rdkitEntry = npmIndex.plugins.find(p => p.name === '@sci-workbench/dsh-rdkit')
     assert.equal(rdkitEntry.versions[0].source.type, 'npm')
     assert.equal(rdkitEntry.versions[0].source.registry, 'https://npm.sciworkbench.example')
   } finally {

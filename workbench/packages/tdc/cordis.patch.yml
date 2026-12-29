@@ -1,0 +1,3 @@
+- insert:
+    - id: tdc
+      name: '@sci-workbench/dsh-tdc'

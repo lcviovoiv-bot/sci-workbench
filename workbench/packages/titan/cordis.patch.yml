@@ -1,0 +1,3 @@
+- insert:
+    - id: titan
+      name: '@sci-workbench/dsh-titan'

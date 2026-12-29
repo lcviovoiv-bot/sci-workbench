@@ -1,0 +1,3 @@
+- insert:
+    - id: biomcp
+      name: '@sci-workbench/dsh-biomcp'

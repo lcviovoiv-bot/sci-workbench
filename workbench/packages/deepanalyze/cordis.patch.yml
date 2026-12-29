@@ -1,0 +1,3 @@
+- insert:
+    - id: deepanalyze
+      name: '@sci-workbench/dsh-deepanalyze'

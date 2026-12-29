@@ -6,10 +6,10 @@ import { join } from 'node:path'
 import test from 'node:test'
 
 import { handleGatewayHttpRequest } from '../packages/sci-cost-guard/index.js'
-import { executeAdapter as runAse } from '../packages/ai4s-ase/src/adapter.js'
-import { executeAdapter as runPyscf } from '../packages/ai4s-pyscf/src/adapter.js'
-import { executeAdapter as runMda } from '../packages/ai4s-mdanalysis/src/adapter.js'
-import { executeAdapter as runPaperqa } from '../packages/ai4s-paperqa2/src/adapter.js'
+import { executeAdapter as runAse } from '../packages/ase/src/adapter.js'
+import { executeAdapter as runPyscf } from '../packages/pyscf/src/adapter.js'
+import { executeAdapter as runMda } from '../packages/mdanalysis/src/adapter.js'
+import { executeAdapter as runPaperqa } from '../packages/paperqa2/src/adapter.js'
 
 test('sci-cost-guard HTTP API: status, CSRF header check, BYOK configure', async () => {
   const tmp = await mkdtemp(join(tmpdir(), 'sci-gw-http-'))

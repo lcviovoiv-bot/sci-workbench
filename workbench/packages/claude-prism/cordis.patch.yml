@@ -1,0 +1,3 @@
+- insert:
+    - id: claude-prism
+      name: '@sci-workbench/dsh-claude-prism'

@@ -1,0 +1,3 @@
+- insert:
+    - id: nilearn
+      name: '@sci-workbench/dsh-nilearn'

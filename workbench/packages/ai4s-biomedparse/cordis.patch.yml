@@ -1,3 +1,0 @@
-- insert:
-    - id: ai4s-biomedparse
-      name: '@sci-workbench/dsh-ai4s-biomedparse'

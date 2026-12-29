@@ -1,0 +1,3 @@
+- insert:
+    - id: pytorch
+      name: '@sci-workbench/dsh-pytorch'

@@ -1,0 +1,3 @@
+- insert:
+    - id: cellwhisperer
+      name: '@sci-workbench/dsh-cellwhisperer'

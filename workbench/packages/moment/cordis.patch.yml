@@ -1,0 +1,3 @@
+- insert:
+    - id: moment
+      name: '@sci-workbench/dsh-moment'

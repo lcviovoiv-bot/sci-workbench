@@ -1,0 +1,3 @@
+- insert:
+    - id: openconstructionerp
+      name: '@sci-workbench/dsh-openconstructionerp'

@@ -1,0 +1,3 @@
+- insert:
+    - id: chart-to-text-datasets
+      name: '@sci-workbench/dsh-chart-to-text-datasets'

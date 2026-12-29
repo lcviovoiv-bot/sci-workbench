@@ -1,0 +1,3 @@
+- insert:
+    - id: fuxi
+      name: '@sci-workbench/dsh-fuxi'

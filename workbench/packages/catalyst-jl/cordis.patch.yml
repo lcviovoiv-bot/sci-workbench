@@ -1,0 +1,3 @@
+- insert:
+    - id: catalyst-jl
+      name: '@sci-workbench/dsh-catalyst-jl'

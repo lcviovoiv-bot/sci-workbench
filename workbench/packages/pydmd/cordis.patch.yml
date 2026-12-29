@@ -1,0 +1,3 @@
+- insert:
+    - id: pydmd
+      name: '@sci-workbench/dsh-pydmd'

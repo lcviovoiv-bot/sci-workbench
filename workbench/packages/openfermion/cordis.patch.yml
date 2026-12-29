@@ -1,0 +1,3 @@
+- insert:
+    - id: openfermion
+      name: '@sci-workbench/dsh-openfermion'

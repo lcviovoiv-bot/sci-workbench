@@ -1,0 +1,3 @@
+- insert:
+    - id: nvidia-warp
+      name: '@sci-workbench/dsh-nvidia-warp'

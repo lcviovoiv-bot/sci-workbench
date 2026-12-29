@@ -1,0 +1,3 @@
+- insert:
+    - id: mle-bench
+      name: '@sci-workbench/dsh-mle-bench'

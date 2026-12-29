@@ -1,0 +1,3 @@
+- insert:
+    - id: scienceboard
+      name: '@sci-workbench/dsh-scienceboard'

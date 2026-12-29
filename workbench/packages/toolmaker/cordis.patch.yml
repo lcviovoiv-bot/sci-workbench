@@ -1,0 +1,3 @@
+- insert:
+    - id: toolmaker
+      name: '@sci-workbench/dsh-toolmaker'

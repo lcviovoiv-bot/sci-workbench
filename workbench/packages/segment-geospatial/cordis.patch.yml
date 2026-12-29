@@ -1,0 +1,3 @@
+- insert:
+    - id: segment-geospatial
+      name: '@sci-workbench/dsh-segment-geospatial'

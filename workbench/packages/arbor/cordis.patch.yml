@@ -1,0 +1,3 @@
+- insert:
+    - id: arbor
+      name: '@sci-workbench/dsh-arbor'

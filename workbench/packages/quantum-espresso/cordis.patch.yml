@@ -1,0 +1,3 @@
+- insert:
+    - id: quantum-espresso
+      name: '@sci-workbench/dsh-quantum-espresso'

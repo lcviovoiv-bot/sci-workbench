@@ -1,0 +1,3 @@
+- insert:
+    - id: reinvent
+      name: '@sci-workbench/dsh-reinvent'

@@ -1,0 +1,3 @@
+- insert:
+    - id: deepsphere
+      name: '@sci-workbench/dsh-deepsphere'

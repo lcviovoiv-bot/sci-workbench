@@ -1,0 +1,3 @@
+- insert:
+    - id: robochem-flex
+      name: '@sci-workbench/dsh-robochem-flex'

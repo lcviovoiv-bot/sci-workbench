@@ -1,0 +1,3 @@
+- insert:
+    - id: scholaraio
+      name: '@sci-workbench/dsh-scholaraio'

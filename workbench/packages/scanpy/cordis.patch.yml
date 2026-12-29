@@ -1,0 +1,3 @@
+- insert:
+    - id: scanpy
+      name: '@sci-workbench/dsh-scanpy'

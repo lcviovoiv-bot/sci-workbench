@@ -1,0 +1,3 @@
+- insert:
+    - id: geoai
+      name: '@sci-workbench/dsh-geoai'

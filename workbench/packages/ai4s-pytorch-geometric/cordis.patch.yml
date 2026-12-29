@@ -1,3 +1,0 @@
-- insert:
-    - id: ai4s-pytorch-geometric
-      name: '@sci-workbench/dsh-ai4s-pytorch-geometric'

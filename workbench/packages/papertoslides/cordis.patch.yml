@@ -1,0 +1,3 @@
+- insert:
+    - id: papertoslides
+      name: '@sci-workbench/dsh-papertoslides'

@@ -1,0 +1,3 @@
+- insert:
+    - id: sefmol
+      name: '@sci-workbench/dsh-sefmol'

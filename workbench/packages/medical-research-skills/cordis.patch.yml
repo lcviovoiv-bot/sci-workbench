@@ -1,0 +1,3 @@
+- insert:
+    - id: medical-research-skills
+      name: '@sci-workbench/dsh-medical-research-skills'

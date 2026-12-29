@@ -1,0 +1,3 @@
+- insert:
+    - id: open-targets
+      name: '@sci-workbench/dsh-open-targets'

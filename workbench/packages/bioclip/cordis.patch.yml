@@ -1,0 +1,3 @@
+- insert:
+    - id: bioclip
+      name: '@sci-workbench/dsh-bioclip'

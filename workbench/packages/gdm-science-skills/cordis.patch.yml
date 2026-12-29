@@ -1,0 +1,3 @@
+- insert:
+    - id: gdm-science-skills
+      name: '@sci-workbench/dsh-gdm-science-skills'

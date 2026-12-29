@@ -1,0 +1,3 @@
+- insert:
+    - id: graphormer
+      name: '@sci-workbench/dsh-graphormer'

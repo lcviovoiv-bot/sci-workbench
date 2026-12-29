@@ -1,0 +1,3 @@
+- insert:
+    - id: sctranslator
+      name: '@sci-workbench/dsh-sctranslator'

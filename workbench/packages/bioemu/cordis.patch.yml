@@ -1,0 +1,3 @@
+- insert:
+    - id: bioemu
+      name: '@sci-workbench/dsh-bioemu'

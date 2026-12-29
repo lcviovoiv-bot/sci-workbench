@@ -1,0 +1,3 @@
+- insert:
+    - id: mozilla-document-to-markdown
+      name: '@sci-workbench/dsh-mozilla-document-to-markdown'

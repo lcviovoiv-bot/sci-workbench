@@ -1,0 +1,3 @@
+- insert:
+    - id: s2orc-doc2json
+      name: '@sci-workbench/dsh-s2orc-doc2json'

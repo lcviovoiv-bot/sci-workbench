@@ -1,0 +1,3 @@
+- insert:
+    - id: gpumd
+      name: '@sci-workbench/dsh-gpumd'

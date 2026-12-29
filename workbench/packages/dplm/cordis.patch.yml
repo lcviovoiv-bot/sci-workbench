@@ -1,0 +1,3 @@
+- insert:
+    - id: dplm
+      name: '@sci-workbench/dsh-dplm'

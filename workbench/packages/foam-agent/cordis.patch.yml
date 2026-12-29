@@ -1,0 +1,3 @@
+- insert:
+    - id: foam-agent
+      name: '@sci-workbench/dsh-foam-agent'

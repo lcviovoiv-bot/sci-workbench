@@ -1,0 +1,3 @@
+- insert:
+    - id: la-proteina
+      name: '@sci-workbench/dsh-la-proteina'

@@ -1,0 +1,3 @@
+- insert:
+    - id: ai-for-earth
+      name: '@sci-workbench/dsh-ai-for-earth'

@@ -1,0 +1,3 @@
+- insert:
+    - id: farmvibes-ai
+      name: '@sci-workbench/dsh-farmvibes-ai'

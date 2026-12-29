@@ -1,0 +1,3 @@
+- insert:
+    - id: moleculefinder-everyday-molecules
+      name: '@sci-workbench/dsh-moleculefinder-everyday-molecules'

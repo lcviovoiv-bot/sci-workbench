@@ -1,0 +1,3 @@
+- insert:
+    - id: k-dense-byok
+      name: '@sci-workbench/dsh-k-dense-byok'

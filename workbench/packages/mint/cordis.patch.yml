@@ -1,0 +1,3 @@
+- insert:
+    - id: mint
+      name: '@sci-workbench/dsh-mint'

@@ -1,0 +1,3 @@
+- insert:
+    - id: asi-arch
+      name: '@sci-workbench/dsh-asi-arch'

@@ -1,0 +1,22 @@
+{
+  "name": "@sci-workbench/dsh-mozilla-document-to-markdown",
+  "version": "0.1.0",
+  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] Mozilla document-to-markdown (Literature & Knowledge Graphs - 生产管道和数据准备).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.4.0-alpha.1"
+  }
+}

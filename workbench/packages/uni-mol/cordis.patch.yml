@@ -1,0 +1,3 @@
+- insert:
+    - id: uni-mol
+      name: '@sci-workbench/dsh-uni-mol'

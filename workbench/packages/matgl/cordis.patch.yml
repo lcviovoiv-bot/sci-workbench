@@ -1,0 +1,3 @@
+- insert:
+    - id: matgl
+      name: '@sci-workbench/dsh-matgl'

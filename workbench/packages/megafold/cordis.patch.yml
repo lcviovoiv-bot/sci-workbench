@@ -1,0 +1,3 @@
+- insert:
+    - id: megafold
+      name: '@sci-workbench/dsh-megafold'

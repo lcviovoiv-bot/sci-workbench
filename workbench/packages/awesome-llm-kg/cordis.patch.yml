@@ -1,0 +1,3 @@
+- insert:
+    - id: awesome-llm-kg
+      name: '@sci-workbench/dsh-awesome-llm-kg'

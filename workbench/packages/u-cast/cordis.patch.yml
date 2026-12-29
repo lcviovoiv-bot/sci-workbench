@@ -1,0 +1,3 @@
+- insert:
+    - id: u-cast
+      name: '@sci-workbench/dsh-u-cast'

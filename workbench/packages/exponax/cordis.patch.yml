@@ -1,0 +1,3 @@
+- insert:
+    - id: exponax
+      name: '@sci-workbench/dsh-exponax'

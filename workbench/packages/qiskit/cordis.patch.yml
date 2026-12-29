@@ -1,0 +1,3 @@
+- insert:
+    - id: qiskit
+      name: '@sci-workbench/dsh-qiskit'

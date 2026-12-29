@@ -1,0 +1,3 @@
+- insert:
+    - id: pysindy
+      name: '@sci-workbench/dsh-pysindy'

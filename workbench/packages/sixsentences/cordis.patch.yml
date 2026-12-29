@@ -1,0 +1,3 @@
+- insert:
+    - id: sixsentences
+      name: '@sci-workbench/dsh-sixsentences'

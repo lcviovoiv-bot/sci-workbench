@@ -1,0 +1,3 @@
+- insert:
+    - id: ai-cfd-scientist
+      name: '@sci-workbench/dsh-ai-cfd-scientist'

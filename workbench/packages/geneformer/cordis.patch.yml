@@ -1,0 +1,3 @@
+- insert:
+    - id: geneformer
+      name: '@sci-workbench/dsh-geneformer'

@@ -1,0 +1,3 @@
+- insert:
+    - id: materials-project
+      name: '@sci-workbench/dsh-materials-project'

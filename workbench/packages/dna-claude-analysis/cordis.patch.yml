@@ -1,0 +1,3 @@
+- insert:
+    - id: dna-claude-analysis
+      name: '@sci-workbench/dsh-dna-claude-analysis'

@@ -1,0 +1,3 @@
+- insert:
+    - id: notebook-intelligence
+      name: '@sci-workbench/dsh-notebook-intelligence'

@@ -1,0 +1,3 @@
+- insert:
+    - id: rarefold
+      name: '@sci-workbench/dsh-rarefold'

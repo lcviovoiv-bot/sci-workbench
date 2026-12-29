@@ -1,0 +1,3 @@
+- insert:
+    - id: principia
+      name: '@sci-workbench/dsh-principia'

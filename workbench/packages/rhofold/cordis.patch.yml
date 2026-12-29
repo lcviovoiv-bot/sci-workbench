@@ -1,0 +1,3 @@
+- insert:
+    - id: rhofold
+      name: '@sci-workbench/dsh-rhofold'

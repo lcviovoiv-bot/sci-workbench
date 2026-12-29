@@ -1,0 +1,3 @@
+- insert:
+    - id: transcriptformer
+      name: '@sci-workbench/dsh-transcriptformer'

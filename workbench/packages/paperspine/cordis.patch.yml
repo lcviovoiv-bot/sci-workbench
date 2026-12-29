@@ -1,0 +1,3 @@
+- insert:
+    - id: paperspine
+      name: '@sci-workbench/dsh-paperspine'

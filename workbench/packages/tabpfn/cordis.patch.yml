@@ -1,0 +1,3 @@
+- insert:
+    - id: tabpfn
+      name: '@sci-workbench/dsh-tabpfn'

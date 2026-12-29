@@ -1,0 +1,3 @@
+- insert:
+    - id: biomedparse
+      name: '@sci-workbench/dsh-biomedparse'

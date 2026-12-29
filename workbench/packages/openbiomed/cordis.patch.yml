@@ -1,0 +1,3 @@
+- insert:
+    - id: openbiomed
+      name: '@sci-workbench/dsh-openbiomed'

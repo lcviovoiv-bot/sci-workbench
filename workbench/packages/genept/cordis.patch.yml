@@ -1,0 +1,3 @@
+- insert:
+    - id: genept
+      name: '@sci-workbench/dsh-genept'

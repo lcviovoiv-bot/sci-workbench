@@ -1,0 +1,3 @@
+- insert:
+    - id: claude-science-for-windows
+      name: '@sci-workbench/dsh-claude-science-for-windows'

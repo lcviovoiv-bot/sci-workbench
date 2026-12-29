@@ -1,0 +1,3 @@
+- insert:
+    - id: equiformerv2
+      name: '@sci-workbench/dsh-equiformerv2'

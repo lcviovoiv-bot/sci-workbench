@@ -1,0 +1,3 @@
+- insert:
+    - id: genmol
+      name: '@sci-workbench/dsh-genmol'

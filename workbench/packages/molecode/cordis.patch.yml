@@ -1,0 +1,3 @@
+- insert:
+    - id: molecode
+      name: '@sci-workbench/dsh-molecode'

@@ -1,0 +1,3 @@
+- insert:
+    - id: ligo-open-science-center
+      name: '@sci-workbench/dsh-ligo-open-science-center'

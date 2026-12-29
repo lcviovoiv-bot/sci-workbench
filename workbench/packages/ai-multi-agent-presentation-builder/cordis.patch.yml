@@ -1,0 +1,3 @@
+- insert:
+    - id: ai-multi-agent-presentation-builder
+      name: '@sci-workbench/dsh-ai-multi-agent-presentation-builder'

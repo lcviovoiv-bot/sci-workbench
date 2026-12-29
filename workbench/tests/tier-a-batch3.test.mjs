@@ -5,12 +5,12 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 
-import { executeAdapter as runBoltz2 } from '../packages/ai4s-boltz-2/src/adapter.js'
-import { executeAdapter as runColabfold } from '../packages/ai4s-colabfold/src/adapter.js'
-import { executeAdapter as runDiffdock } from '../packages/ai4s-diffdock/src/adapter.js'
-import { executeAdapter as runCleanlab } from '../packages/ai4s-cleanlab/src/adapter.js'
+import { executeAdapter as runBoltz2 } from '../packages/boltz-2/src/adapter.js'
+import { executeAdapter as runColabfold } from '../packages/colabfold/src/adapter.js'
+import { executeAdapter as runDiffdock } from '../packages/diffdock/src/adapter.js'
+import { executeAdapter as runCleanlab } from '../packages/cleanlab/src/adapter.js'
 
-test('Tier A ai4s-boltz-2: build_boltz_yaml + parse_confidence with affinity', async () => {
+test('Tier A boltz-2: build_boltz_yaml + parse_confidence with affinity', async () => {
   const tmp = await mkdtemp(join(tmpdir(), 'sci-boltz2-'))
   try {
     const built = await runBoltz2({
@@ -59,7 +59,7 @@ test('Tier A ai4s-boltz-2: build_boltz_yaml + parse_confidence with affinity', a
   }
 })
 
-test('Tier A ai4s-colabfold: build_colabfold_spec (multimer) + parse_scores', async () => {
+test('Tier A colabfold: build_colabfold_spec (multimer) + parse_scores', async () => {
   const tmp = await mkdtemp(join(tmpdir(), 'sci-colabfold-'))
   try {
     const spec = await runColabfold({
@@ -101,7 +101,7 @@ test('Tier A ai4s-colabfold: build_colabfold_spec (multimer) + parse_scores', as
   }
 })
 
-test('Tier A ai4s-diffdock: build_diffdock_csv + parse_poses ranking', async () => {
+test('Tier A diffdock: build_diffdock_csv + parse_poses ranking', async () => {
   const tmp = await mkdtemp(join(tmpdir(), 'sci-diffdock-'))
   try {
     const csvRes = await runDiffdock({
@@ -141,7 +141,7 @@ test('Tier A ai4s-diffdock: build_diffdock_csv + parse_poses ranking', async () 
   }
 })
 
-test('Tier A ai4s-cleanlab: detect_label_issues + dataset_health_summary', async () => {
+test('Tier A cleanlab: detect_label_issues + dataset_health_summary', async () => {
   const tmp = await mkdtemp(join(tmpdir(), 'sci-cleanlab-'))
   try {
     const csvPath = join(tmp, 'predictions.csv')

@@ -1,0 +1,3 @@
+- insert:
+    - id: imbue-catalyst
+      name: '@sci-workbench/dsh-imbue-catalyst'

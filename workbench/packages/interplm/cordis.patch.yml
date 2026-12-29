@@ -1,0 +1,3 @@
+- insert:
+    - id: interplm
+      name: '@sci-workbench/dsh-interplm'

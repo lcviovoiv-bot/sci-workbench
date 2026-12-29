@@ -1,0 +1,3 @@
+- insert:
+    - id: optimization-jl
+      name: '@sci-workbench/dsh-optimization-jl'

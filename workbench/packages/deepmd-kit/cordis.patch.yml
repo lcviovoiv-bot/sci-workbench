@@ -1,0 +1,3 @@
+- insert:
+    - id: deepmd-kit
+      name: '@sci-workbench/dsh-deepmd-kit'

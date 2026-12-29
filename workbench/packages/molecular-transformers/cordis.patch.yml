@@ -1,0 +1,3 @@
+- insert:
+    - id: molecular-transformers
+      name: '@sci-workbench/dsh-molecular-transformers'

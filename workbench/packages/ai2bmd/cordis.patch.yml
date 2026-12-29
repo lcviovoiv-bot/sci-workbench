@@ -1,0 +1,3 @@
+- insert:
+    - id: ai2bmd
+      name: '@sci-workbench/dsh-ai2bmd'

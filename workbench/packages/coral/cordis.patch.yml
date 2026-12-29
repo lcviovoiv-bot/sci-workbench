@@ -1,0 +1,3 @@
+- insert:
+    - id: coral
+      name: '@sci-workbench/dsh-coral'

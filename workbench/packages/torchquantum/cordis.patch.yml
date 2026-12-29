@@ -1,0 +1,3 @@
+- insert:
+    - id: torchquantum
+      name: '@sci-workbench/dsh-torchquantum'

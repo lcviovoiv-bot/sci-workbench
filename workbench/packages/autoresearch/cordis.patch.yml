@@ -1,0 +1,3 @@
+- insert:
+    - id: autoresearch
+      name: '@sci-workbench/dsh-autoresearch'

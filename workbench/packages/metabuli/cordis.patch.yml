@@ -1,0 +1,3 @@
+- insert:
+    - id: metabuli
+      name: '@sci-workbench/dsh-metabuli'

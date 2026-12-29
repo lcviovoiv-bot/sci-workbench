@@ -1,0 +1,3 @@
+- insert:
+    - id: noether
+      name: '@sci-workbench/dsh-noether'

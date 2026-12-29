@@ -1,0 +1,3 @@
+- insert:
+    - id: deeplabcut
+      name: '@sci-workbench/dsh-deeplabcut'

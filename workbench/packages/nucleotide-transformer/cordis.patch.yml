@@ -1,0 +1,3 @@
+- insert:
+    - id: nucleotide-transformer
+      name: '@sci-workbench/dsh-nucleotide-transformer'

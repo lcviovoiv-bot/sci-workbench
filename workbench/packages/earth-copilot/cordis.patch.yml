@@ -1,0 +1,3 @@
+- insert:
+    - id: earth-copilot
+      name: '@sci-workbench/dsh-earth-copilot'

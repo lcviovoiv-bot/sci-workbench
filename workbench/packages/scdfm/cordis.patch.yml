@@ -1,0 +1,3 @@
+- insert:
+    - id: scdfm
+      name: '@sci-workbench/dsh-scdfm'

@@ -1,0 +1,3 @@
+- insert:
+    - id: grnade
+      name: '@sci-workbench/dsh-grnade'

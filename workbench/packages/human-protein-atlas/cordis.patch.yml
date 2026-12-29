@@ -1,0 +1,3 @@
+- insert:
+    - id: human-protein-atlas
+      name: '@sci-workbench/dsh-human-protein-atlas'

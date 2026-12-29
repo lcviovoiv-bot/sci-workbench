@@ -1,0 +1,3 @@
+- insert:
+    - id: placer
+      name: '@sci-workbench/dsh-placer'

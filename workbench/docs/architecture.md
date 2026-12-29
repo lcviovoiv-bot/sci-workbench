@@ -21,7 +21,7 @@ SciWorkbench 以 **零侵入上游 `packages/*`** 为核心边界，所有扩展
    - 支持 Nature / Science / Cell / ACS / IEEE 五套期刊预设与 `bar` / `scatter` / `line` / `box` / `volcano` / `heatmap` 六类图。
    - 每次生成均输出矢量 `.svg`、可复现 Python 脚本 `.py` 与包含输入/输出 SHA-256 的 `.provenance.json`。
 
-5. **AI4S 插件目录层（`packages/ai4s-*`）**
+5. **AI4S 插件目录层（`packages/<plugin>`）**
    - 由 `scripts/generate-plugins.mjs` 从 `inventory/` 批量生成 659 个同构插件包。
    - 当前定位为 **Catalog + BYOD 脚手架**，后续按 Tier A（真实可执行）/ Tier B（BYOD 模板）/ Tier C（仅目录）推进。
 

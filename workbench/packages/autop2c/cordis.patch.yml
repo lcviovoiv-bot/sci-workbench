@@ -1,0 +1,3 @@
+- insert:
+    - id: autop2c
+      name: '@sci-workbench/dsh-autop2c'

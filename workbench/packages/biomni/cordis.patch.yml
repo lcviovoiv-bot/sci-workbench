@@ -1,0 +1,3 @@
+- insert:
+    - id: biomni
+      name: '@sci-workbench/dsh-biomni'

@@ -1,0 +1,3 @@
+- insert:
+    - id: alphaprotein-novo
+      name: '@sci-workbench/dsh-alphaprotein-novo'

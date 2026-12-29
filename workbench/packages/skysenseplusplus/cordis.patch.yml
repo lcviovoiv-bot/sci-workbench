@@ -1,0 +1,3 @@
+- insert:
+    - id: skysenseplusplus
+      name: '@sci-workbench/dsh-skysenseplusplus'

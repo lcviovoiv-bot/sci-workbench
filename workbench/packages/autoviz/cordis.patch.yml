@@ -1,0 +1,3 @@
+- insert:
+    - id: autoviz
+      name: '@sci-workbench/dsh-autoviz'

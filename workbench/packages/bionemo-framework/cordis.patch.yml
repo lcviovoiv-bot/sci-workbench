@@ -1,0 +1,3 @@
+- insert:
+    - id: bionemo-framework
+      name: '@sci-workbench/dsh-bionemo-framework'

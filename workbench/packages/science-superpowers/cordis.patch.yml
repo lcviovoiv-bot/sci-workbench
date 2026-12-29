@@ -1,0 +1,3 @@
+- insert:
+    - id: science-superpowers
+      name: '@sci-workbench/dsh-science-superpowers'

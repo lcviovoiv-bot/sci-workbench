@@ -1,0 +1,3 @@
+- insert:
+    - id: conch
+      name: '@sci-workbench/dsh-conch'

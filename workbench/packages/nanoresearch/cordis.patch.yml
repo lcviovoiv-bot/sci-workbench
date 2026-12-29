@@ -1,0 +1,3 @@
+- insert:
+    - id: nanoresearch
+      name: '@sci-workbench/dsh-nanoresearch'

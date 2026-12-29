@@ -1,0 +1,3 @@
+- insert:
+    - id: simplefold
+      name: '@sci-workbench/dsh-simplefold'

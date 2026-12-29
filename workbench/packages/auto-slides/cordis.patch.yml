@@ -1,0 +1,3 @@
+- insert:
+    - id: auto-slides
+      name: '@sci-workbench/dsh-auto-slides'

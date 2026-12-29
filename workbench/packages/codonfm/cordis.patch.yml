@@ -1,0 +1,3 @@
+- insert:
+    - id: codonfm
+      name: '@sci-workbench/dsh-codonfm'

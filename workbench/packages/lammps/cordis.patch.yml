@@ -1,0 +1,3 @@
+- insert:
+    - id: lammps
+      name: '@sci-workbench/dsh-lammps'

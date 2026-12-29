@@ -1,0 +1,3 @@
+- insert:
+    - id: generanno
+      name: '@sci-workbench/dsh-generanno'

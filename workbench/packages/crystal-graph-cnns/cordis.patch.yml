@@ -1,0 +1,3 @@
+- insert:
+    - id: crystal-graph-cnns
+      name: '@sci-workbench/dsh-crystal-graph-cnns'

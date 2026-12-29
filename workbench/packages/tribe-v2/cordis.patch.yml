@@ -1,0 +1,3 @@
+- insert:
+    - id: tribe-v2
+      name: '@sci-workbench/dsh-tribe-v2'

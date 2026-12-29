@@ -1,0 +1,3 @@
+- insert:
+    - id: psiflow
+      name: '@sci-workbench/dsh-psiflow'

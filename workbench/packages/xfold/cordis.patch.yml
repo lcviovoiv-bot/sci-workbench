@@ -1,0 +1,3 @@
+- insert:
+    - id: xfold
+      name: '@sci-workbench/dsh-xfold'

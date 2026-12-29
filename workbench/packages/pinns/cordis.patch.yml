@@ -1,0 +1,3 @@
+- insert:
+    - id: pinns
+      name: '@sci-workbench/dsh-pinns'

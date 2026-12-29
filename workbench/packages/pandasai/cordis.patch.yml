@@ -1,0 +1,3 @@
+- insert:
+    - id: pandasai
+      name: '@sci-workbench/dsh-pandasai'

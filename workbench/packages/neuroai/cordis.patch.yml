@@ -1,0 +1,3 @@
+- insert:
+    - id: neuroai
+      name: '@sci-workbench/dsh-neuroai'

@@ -1,0 +1,3 @@
+- insert:
+    - id: esmfold
+      name: '@sci-workbench/dsh-esmfold'

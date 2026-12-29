@@ -1,0 +1,3 @@
+- insert:
+    - id: arxiv
+      name: '@sci-workbench/dsh-arxiv'

@@ -1,0 +1,3 @@
+- insert:
+    - id: instanseg
+      name: '@sci-workbench/dsh-instanseg'

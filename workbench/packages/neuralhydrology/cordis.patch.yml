@@ -1,0 +1,3 @@
+- insert:
+    - id: neuralhydrology
+      name: '@sci-workbench/dsh-neuralhydrology'

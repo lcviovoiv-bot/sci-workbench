@@ -1,0 +1,3 @@
+- insert:
+    - id: rna-fm
+      name: '@sci-workbench/dsh-rna-fm'

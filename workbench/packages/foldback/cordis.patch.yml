@@ -1,0 +1,3 @@
+- insert:
+    - id: foldback
+      name: '@sci-workbench/dsh-foldback'

@@ -1,0 +1,3 @@
+- insert:
+    - id: astroclip
+      name: '@sci-workbench/dsh-astroclip'

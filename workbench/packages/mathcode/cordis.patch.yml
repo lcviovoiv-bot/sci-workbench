@@ -1,0 +1,3 @@
+- insert:
+    - id: mathcode
+      name: '@sci-workbench/dsh-mathcode'

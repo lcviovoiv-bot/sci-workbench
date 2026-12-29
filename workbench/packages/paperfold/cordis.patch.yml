@@ -1,0 +1,3 @@
+- insert:
+    - id: paperfold
+      name: '@sci-workbench/dsh-paperfold'

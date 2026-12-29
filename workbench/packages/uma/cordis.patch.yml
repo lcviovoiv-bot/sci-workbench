@@ -1,0 +1,3 @@
+- insert:
+    - id: uma
+      name: '@sci-workbench/dsh-uma'

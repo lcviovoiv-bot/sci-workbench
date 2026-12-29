@@ -1,0 +1,3 @@
+- insert:
+    - id: diffeqflux-jl
+      name: '@sci-workbench/dsh-diffeqflux-jl'

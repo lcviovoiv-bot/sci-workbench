@@ -1,3 +1,0 @@
-- insert:
-    - id: ai4s-cell2sentence
-      name: '@sci-workbench/dsh-ai4s-cell2sentence'

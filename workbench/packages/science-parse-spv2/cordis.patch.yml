@@ -1,0 +1,3 @@
+- insert:
+    - id: science-parse-spv2
+      name: '@sci-workbench/dsh-science-parse-spv2'

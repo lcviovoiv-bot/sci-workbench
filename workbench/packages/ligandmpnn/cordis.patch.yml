@@ -1,0 +1,3 @@
+- insert:
+    - id: ligandmpnn
+      name: '@sci-workbench/dsh-ligandmpnn'

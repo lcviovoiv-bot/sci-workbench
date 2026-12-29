@@ -1,0 +1,3 @@
+- insert:
+    - id: kicad-happy
+      name: '@sci-workbench/dsh-kicad-happy'

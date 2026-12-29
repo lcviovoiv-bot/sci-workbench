@@ -1,0 +1,3 @@
+- insert:
+    - id: snntorch
+      name: '@sci-workbench/dsh-snntorch'

@@ -1,0 +1,3 @@
+- insert:
+    - id: graphnet
+      name: '@sci-workbench/dsh-graphnet'

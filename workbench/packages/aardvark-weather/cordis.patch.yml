@@ -1,0 +1,3 @@
+- insert:
+    - id: aardvark-weather
+      name: '@sci-workbench/dsh-aardvark-weather'

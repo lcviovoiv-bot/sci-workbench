@@ -1,0 +1,3 @@
+- insert:
+    - id: llnl-open-ai-co-scientist
+      name: '@sci-workbench/dsh-llnl-open-ai-co-scientist'

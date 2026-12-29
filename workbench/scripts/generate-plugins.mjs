@@ -14,6 +14,8 @@ import { fileURLToPath } from 'node:url'
 const WORKBENCH_DIR = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const REPO_ROOT = resolve(WORKBENCH_DIR, '..')
 const INVENTORY_PATH = join(WORKBENCH_DIR, 'inventory', 'ai4s-projects.json')
+const CORE_MVP_PACKAGES = new Set(['sci-brand', 'sci-cost-guard', 'sci-plot', 'sci-workbench-profile'])
+const CORE_MVP_PACKAGE_NAMES = new Set([...CORE_MVP_PACKAGES].map(s => `@sci-workbench/dsh-${s}`))
 const PACKAGES_DIR = join(WORKBENCH_DIR, 'packages')
 const MARKET_DIR = join(WORKBENCH_DIR, 'market')
 const MARKET_ICONS_DIR = join(MARKET_DIR, 'icons')
@@ -1330,13 +1332,13 @@ async function generateOnePackage(project) {
 async function cleanStaleAi4sArtifacts(validSlugs) {
   const pkgEntries = await readdir(PACKAGES_DIR, { withFileTypes: true })
   for (const entry of pkgEntries) {
-    if (entry.isDirectory() && entry.name.startsWith('ai4s-') && !validSlugs.has(entry.name)) {
+    if (entry.isDirectory() && !CORE_MVP_PACKAGES.has(entry.name) && !validSlugs.has(entry.name)) {
       await rm(join(PACKAGES_DIR, entry.name), { recursive: true, force: true })
     }
   }
   const iconEntries = await readdir(MARKET_ICONS_DIR, { withFileTypes: true })
   for (const entry of iconEntries) {
-    if (entry.isFile() && entry.name.startsWith('ai4s-') && entry.name.endsWith('.svg')) {
+    if (entry.isFile() && !entry.name.startsWith('sci-') && entry.name.endsWith('.svg')) {
       const slug = entry.name.slice(0, -4)
       if (!validSlugs.has(slug)) {
         await rm(join(MARKET_ICONS_DIR, entry.name), { force: true })
@@ -1354,7 +1356,7 @@ async function main() {
   const existingIndex = JSON.parse(await readFile(MARKET_INDEX_PATH, 'utf8'))
 
   const mvpPlugins = (existingIndex.plugins ?? [])
-    .filter(p => typeof p.name === 'string' && !p.name.startsWith('@sci-workbench/dsh-ai4s-'))
+    .filter(p => typeof p.name === 'string' && CORE_MVP_PACKAGE_NAMES.has(p.name))
     .map(p => ({
       ...p,
       versions: (p.versions ?? []).map(v =>

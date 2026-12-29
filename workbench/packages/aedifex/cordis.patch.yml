@@ -1,0 +1,3 @@
+- insert:
+    - id: aedifex
+      name: '@sci-workbench/dsh-aedifex'

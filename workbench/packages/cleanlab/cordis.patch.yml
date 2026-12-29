@@ -1,0 +1,3 @@
+- insert:
+    - id: cleanlab
+      name: '@sci-workbench/dsh-cleanlab'

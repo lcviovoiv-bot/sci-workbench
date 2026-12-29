@@ -1,0 +1,3 @@
+- insert:
+    - id: nano-world-model
+      name: '@sci-workbench/dsh-nano-world-model'

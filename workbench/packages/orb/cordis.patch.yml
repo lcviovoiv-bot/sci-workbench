@@ -1,0 +1,3 @@
+- insert:
+    - id: orb
+      name: '@sci-workbench/dsh-orb'

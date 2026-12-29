@@ -1,0 +1,3 @@
+- insert:
+    - id: mplug-paperowl
+      name: '@sci-workbench/dsh-mplug-paperowl'

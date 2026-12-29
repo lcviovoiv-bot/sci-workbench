@@ -1,0 +1,3 @@
+- insert:
+    - id: ibm-fm4m
+      name: '@sci-workbench/dsh-ibm-fm4m'

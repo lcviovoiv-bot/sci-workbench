@@ -1,0 +1,3 @@
+- insert:
+    - id: proteingym
+      name: '@sci-workbench/dsh-proteingym'

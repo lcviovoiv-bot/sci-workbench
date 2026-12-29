@@ -1,0 +1,3 @@
+- insert:
+    - id: nougat
+      name: '@sci-workbench/dsh-nougat'

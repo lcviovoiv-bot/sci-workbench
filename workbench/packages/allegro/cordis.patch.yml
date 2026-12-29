@@ -1,0 +1,3 @@
+- insert:
+    - id: allegro
+      name: '@sci-workbench/dsh-allegro'

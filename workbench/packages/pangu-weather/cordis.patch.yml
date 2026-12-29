@@ -1,0 +1,3 @@
+- insert:
+    - id: pangu-weather
+      name: '@sci-workbench/dsh-pangu-weather'

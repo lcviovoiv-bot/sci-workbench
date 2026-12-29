@@ -8,7 +8,7 @@
  * integrity, and optionally emits a DSH `format: 1` npm-registry market index.
  *
  * Usage:
- *   node workbench/scripts/pack-plugins.mjs [--out workbench/dist/tarballs] [--only sci-plot,ai4s-rdkit] [--registry https://npm.example.com]
+ *   node workbench/scripts/pack-plugins.mjs [--out workbench/dist/tarballs] [--only sci-plot,rdkit] [--registry https://npm.example.com]
  */
 
 import { createHash } from 'node:crypto'

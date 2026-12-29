@@ -1,0 +1,3 @@
+- insert:
+    - id: celsus
+      name: '@sci-workbench/dsh-celsus'

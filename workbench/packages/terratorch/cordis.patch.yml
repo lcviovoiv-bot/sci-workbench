@@ -1,0 +1,3 @@
+- insert:
+    - id: terratorch
+      name: '@sci-workbench/dsh-terratorch'

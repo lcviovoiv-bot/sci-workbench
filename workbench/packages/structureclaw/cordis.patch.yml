@@ -1,0 +1,3 @@
+- insert:
+    - id: structureclaw
+      name: '@sci-workbench/dsh-structureclaw'

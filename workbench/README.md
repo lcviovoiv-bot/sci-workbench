@@ -12,7 +12,7 @@
 ## AI4S 插件目录（Catalog + BYOD 适配器）
 
 - [`inventory/`](./inventory/)：全局 AI4S 项目总表（704 项：659 开源 / 24 闭源 / 21 仅论文方案）。
-- [`packages/ai4s-*`](./packages/)：由 [`scripts/generate-plugins.mjs`](./scripts/generate-plugins.mjs) 批量生成的 659 个 DSH 插件包，**当前定位为目录索引 + BYOD 脚手架**（提供规划、`dry_run`、远程端点与受限命令适配，并非全部开箱即用的科学计算工具）。
+- [`packages/<plugin>`](./packages/)：由 [`scripts/generate-plugins.mjs`](./scripts/generate-plugins.mjs) 批量生成的 659 个 DSH 插件包，**当前定位为目录索引 + BYOD 脚手架**（提供规划、`dry_run`、远程端点与受限命令适配，并非全部开箱即用的科学计算工具）。
 - [`market/index.json`](./market/index.json)：符合 DSH `format: 1` 规范的自定义科研插件市场索引（4 个核心包 + 659 个 AI4S 目录插件）。
 
 ## 快速启动

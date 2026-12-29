@@ -1,0 +1,3 @@
+- insert:
+    - id: alphamissense
+      name: '@sci-workbench/dsh-alphamissense'

@@ -1,0 +1,3 @@
+- insert:
+    - id: rfdiffusion3
+      name: '@sci-workbench/dsh-rfdiffusion3'

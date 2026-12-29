@@ -1,0 +1,3 @@
+- insert:
+    - id: intellifold
+      name: '@sci-workbench/dsh-intellifold'

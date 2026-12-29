@@ -1,0 +1,3 @@
+- insert:
+    - id: tablebank
+      name: '@sci-workbench/dsh-tablebank'

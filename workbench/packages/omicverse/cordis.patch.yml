@@ -1,0 +1,3 @@
+- insert:
+    - id: omicverse
+      name: '@sci-workbench/dsh-omicverse'

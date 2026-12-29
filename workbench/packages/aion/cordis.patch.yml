@@ -1,0 +1,3 @@
+- insert:
+    - id: aion
+      name: '@sci-workbench/dsh-aion'

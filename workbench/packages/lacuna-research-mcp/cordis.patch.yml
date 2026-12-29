@@ -1,0 +1,3 @@
+- insert:
+    - id: lacuna-research-mcp
+      name: '@sci-workbench/dsh-lacuna-research-mcp'

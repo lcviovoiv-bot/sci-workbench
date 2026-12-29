@@ -1,0 +1,3 @@
+- insert:
+    - id: chronos
+      name: '@sci-workbench/dsh-chronos'

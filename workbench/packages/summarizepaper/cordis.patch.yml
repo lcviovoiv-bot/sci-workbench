@@ -1,0 +1,3 @@
+- insert:
+    - id: summarizepaper
+      name: '@sci-workbench/dsh-summarizepaper'

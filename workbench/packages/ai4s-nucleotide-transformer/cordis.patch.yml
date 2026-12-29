@@ -1,3 +1,0 @@
-- insert:
-    - id: ai4s-nucleotide-transformer
-      name: '@sci-workbench/dsh-ai4s-nucleotide-transformer'

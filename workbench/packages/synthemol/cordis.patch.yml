@@ -1,0 +1,3 @@
+- insert:
+    - id: synthemol
+      name: '@sci-workbench/dsh-synthemol'

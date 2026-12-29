@@ -1,0 +1,3 @@
+- insert:
+    - id: openalex
+      name: '@sci-workbench/dsh-openalex'

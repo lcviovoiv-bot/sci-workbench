@@ -1,0 +1,3 @@
+- insert:
+    - id: deepinverse
+      name: '@sci-workbench/dsh-deepinverse'

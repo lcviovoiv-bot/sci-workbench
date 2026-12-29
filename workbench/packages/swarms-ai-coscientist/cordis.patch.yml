@@ -1,0 +1,3 @@
+- insert:
+    - id: swarms-ai-coscientist
+      name: '@sci-workbench/dsh-swarms-ai-coscientist'

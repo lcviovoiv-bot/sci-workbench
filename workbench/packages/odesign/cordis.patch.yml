@@ -1,0 +1,3 @@
+- insert:
+    - id: odesign
+      name: '@sci-workbench/dsh-odesign'

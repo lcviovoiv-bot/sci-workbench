@@ -1,0 +1,3 @@
+- insert:
+    - id: cebra
+      name: '@sci-workbench/dsh-cebra'

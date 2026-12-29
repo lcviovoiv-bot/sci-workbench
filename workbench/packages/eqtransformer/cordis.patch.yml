@@ -1,0 +1,3 @@
+- insert:
+    - id: eqtransformer
+      name: '@sci-workbench/dsh-eqtransformer'

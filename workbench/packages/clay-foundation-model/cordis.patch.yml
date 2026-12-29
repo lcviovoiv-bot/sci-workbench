@@ -1,0 +1,3 @@
+- insert:
+    - id: clay-foundation-model
+      name: '@sci-workbench/dsh-clay-foundation-model'

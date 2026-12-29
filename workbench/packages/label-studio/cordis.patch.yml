@@ -1,0 +1,3 @@
+- insert:
+    - id: label-studio
+      name: '@sci-workbench/dsh-label-studio'

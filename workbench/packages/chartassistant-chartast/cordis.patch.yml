@@ -1,0 +1,3 @@
+- insert:
+    - id: chartassistant-chartast
+      name: '@sci-workbench/dsh-chartassistant-chartast'

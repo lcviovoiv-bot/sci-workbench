@@ -1,0 +1,3 @@
+- insert:
+    - id: generator
+      name: '@sci-workbench/dsh-generator'

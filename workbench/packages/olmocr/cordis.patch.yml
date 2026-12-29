@@ -1,0 +1,3 @@
+- insert:
+    - id: olmocr
+      name: '@sci-workbench/dsh-olmocr'

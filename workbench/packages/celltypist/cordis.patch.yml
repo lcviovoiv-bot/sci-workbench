@@ -1,0 +1,3 @@
+- insert:
+    - id: celltypist
+      name: '@sci-workbench/dsh-celltypist'

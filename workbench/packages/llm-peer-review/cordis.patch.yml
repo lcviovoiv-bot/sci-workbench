@@ -1,0 +1,3 @@
+- insert:
+    - id: llm-peer-review
+      name: '@sci-workbench/dsh-llm-peer-review'

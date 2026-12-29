@@ -1,0 +1,3 @@
+- insert:
+    - id: paper-search-mcp
+      name: '@sci-workbench/dsh-paper-search-mcp'

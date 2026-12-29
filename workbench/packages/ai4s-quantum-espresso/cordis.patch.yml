@@ -1,3 +1,0 @@
-- insert:
-    - id: ai4s-quantum-espresso
-      name: '@sci-workbench/dsh-ai4s-quantum-espresso'

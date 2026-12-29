@@ -1,0 +1,3 @@
+- insert:
+    - id: open-engineer
+      name: '@sci-workbench/dsh-open-engineer'

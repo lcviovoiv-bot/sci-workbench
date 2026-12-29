@@ -1,0 +1,3 @@
+- insert:
+    - id: pdf-extract-kit
+      name: '@sci-workbench/dsh-pdf-extract-kit'

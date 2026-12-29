@@ -1,0 +1,3 @@
+- insert:
+    - id: paper2code
+      name: '@sci-workbench/dsh-paper2code'

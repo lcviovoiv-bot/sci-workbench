@@ -1,0 +1,3 @@
+- insert:
+    - id: cellpose
+      name: '@sci-workbench/dsh-cellpose'

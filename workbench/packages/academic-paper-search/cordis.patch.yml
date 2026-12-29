@@ -1,0 +1,3 @@
+- insert:
+    - id: academic-paper-search
+      name: '@sci-workbench/dsh-academic-paper-search'

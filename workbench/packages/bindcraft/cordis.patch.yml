@@ -1,0 +1,3 @@
+- insert:
+    - id: bindcraft
+      name: '@sci-workbench/dsh-bindcraft'

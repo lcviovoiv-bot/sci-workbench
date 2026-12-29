@@ -1,0 +1,3 @@
+- insert:
+    - id: torchlean
+      name: '@sci-workbench/dsh-torchlean'

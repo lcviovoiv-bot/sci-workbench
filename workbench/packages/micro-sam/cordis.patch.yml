@@ -1,0 +1,3 @@
+- insert:
+    - id: micro-sam
+      name: '@sci-workbench/dsh-micro-sam'

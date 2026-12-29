@@ -1,0 +1,3 @@
+- insert:
+    - id: bioimage-io
+      name: '@sci-workbench/dsh-bioimage-io'

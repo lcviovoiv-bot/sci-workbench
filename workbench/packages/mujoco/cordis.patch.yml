@@ -1,0 +1,3 @@
+- insert:
+    - id: mujoco
+      name: '@sci-workbench/dsh-mujoco'

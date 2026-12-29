@@ -1,0 +1,3 @@
+- insert:
+    - id: genesis-world
+      name: '@sci-workbench/dsh-genesis-world'

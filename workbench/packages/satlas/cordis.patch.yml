@@ -1,0 +1,3 @@
+- insert:
+    - id: satlas
+      name: '@sci-workbench/dsh-satlas'

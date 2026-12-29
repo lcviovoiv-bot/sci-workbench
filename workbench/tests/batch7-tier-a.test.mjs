@@ -4,12 +4,12 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 
-import { executeAdapter as execOpenmm } from '../packages/ai4s-openmm/src/adapter.js'
-import { executeAdapter as execLammps } from '../packages/ai4s-lammps/src/adapter.js'
-import { executeAdapter as execCelltypist } from '../packages/ai4s-celltypist/src/adapter.js'
-import { executeAdapter as execS2 } from '../packages/ai4s-semantic-scholar/src/adapter.js'
+import { executeAdapter as execOpenmm } from '../packages/openmm/src/adapter.js'
+import { executeAdapter as execLammps } from '../packages/lammps/src/adapter.js'
+import { executeAdapter as execCelltypist } from '../packages/celltypist/src/adapter.js'
+import { executeAdapter as execS2 } from '../packages/semantic-scholar/src/adapter.js'
 
-test('ai4s-openmm: build_openmm_script and analyze_state_csv', async () => {
+test('openmm: build_openmm_script and analyze_state_csv', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'sci-openmm-'))
   try {
     const built = await execOpenmm({
@@ -57,7 +57,7 @@ test('ai4s-openmm: build_openmm_script and analyze_state_csv', async () => {
   }
 })
 
-test('ai4s-lammps: enforces GPL-2.0 compliance gate, builds input, and parses thermo log', async () => {
+test('lammps: enforces GPL-2.0 compliance gate, builds input, and parses thermo log', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'sci-lammps-'))
   try {
     await assert.rejects(
@@ -113,7 +113,7 @@ test('ai4s-lammps: enforces GPL-2.0 compliance gate, builds input, and parses th
   }
 })
 
-test('ai4s-celltypist: build_celltypist_script and summarize_annotations', async () => {
+test('celltypist: build_celltypist_script and summarize_annotations', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'sci-celltypist-'))
   try {
     const built = await execCelltypist({
@@ -149,7 +149,7 @@ test('ai4s-celltypist: build_celltypist_script and summarize_annotations', async
   }
 })
 
-test('ai4s-semantic-scholar: analyze_citations deduplicates and exports BibTeX', async () => {
+test('semantic-scholar: analyze_citations deduplicates and exports BibTeX', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'sci-s2-'))
   try {
     const res = await execS2({

@@ -1,0 +1,3 @@
+- insert:
+    - id: proteina-complexa
+      name: '@sci-workbench/dsh-proteina-complexa'

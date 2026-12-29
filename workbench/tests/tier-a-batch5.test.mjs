@@ -6,12 +6,12 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 
-import { executeAdapter as runOpenfold3 } from '../packages/ai4s-openfold3/src/adapter.js'
-import { executeAdapter as runAlphafold } from '../packages/ai4s-alphafold/src/adapter.js'
-import { executeAdapter as runEsmfold } from '../packages/ai4s-esmfold/src/adapter.js'
-import { executeAdapter as runDeepchem } from '../packages/ai4s-deepchem/src/adapter.js'
-import { executeAdapter as runUnimol } from '../packages/ai4s-uni-mol/src/adapter.js'
-import { executeAdapter as runScvi } from '../packages/ai4s-scvi-tools/src/adapter.js'
+import { executeAdapter as runOpenfold3 } from '../packages/openfold3/src/adapter.js'
+import { executeAdapter as runAlphafold } from '../packages/alphafold/src/adapter.js'
+import { executeAdapter as runEsmfold } from '../packages/esmfold/src/adapter.js'
+import { executeAdapter as runDeepchem } from '../packages/deepchem/src/adapter.js'
+import { executeAdapter as runUnimol } from '../packages/uni-mol/src/adapter.js'
+import { executeAdapter as runScvi } from '../packages/scvi-tools/src/adapter.js'
 
 const SAMPLE_PDB = [
   'ATOM      1  CA  MET A   1       1.000   2.000   3.000  1.00  0.92           C',
@@ -19,7 +19,7 @@ const SAMPLE_PDB = [
   'ATOM      3  CA  ILE A   3       7.000   2.000   3.000  1.00  0.81           C',
 ].join('\n')
 
-test('Tier A ai4s-openfold3: build_openfold3_query + parse_structure_metrics', async () => {
+test('Tier A openfold3: build_openfold3_query + parse_structure_metrics', async () => {
   const tmp = await mkdtemp(join(tmpdir(), 'sci-of3-'))
   try {
     const q = await runOpenfold3({
@@ -51,7 +51,7 @@ test('Tier A ai4s-openfold3: build_openfold3_query + parse_structure_metrics', a
   }
 })
 
-test('Tier A ai4s-alphafold: build_af2_spec + parse_ranking_debug', async () => {
+test('Tier A alphafold: build_af2_spec + parse_ranking_debug', async () => {
   const tmp = await mkdtemp(join(tmpdir(), 'sci-af2-'))
   try {
     const spec = await runAlphafold({
@@ -81,7 +81,7 @@ test('Tier A ai4s-alphafold: build_af2_spec + parse_ranking_debug', async () => 
   }
 })
 
-test('Tier A ai4s-esmfold: build_esmfold_spec, parse_pdb_plddt, fold_via_api SSRF guard', async () => {
+test('Tier A esmfold: build_esmfold_spec, parse_pdb_plddt, fold_via_api SSRF guard', async () => {
   const tmp = await mkdtemp(join(tmpdir(), 'sci-esm-'))
   try {
     const spec = await runEsmfold({
@@ -124,7 +124,7 @@ test('Tier A ai4s-esmfold: build_esmfold_spec, parse_pdb_plddt, fold_via_api SSR
   }
 })
 
-test('Tier A ai4s-deepchem: featurize_smiles + scaffold_split', async () => {
+test('Tier A deepchem: featurize_smiles + scaffold_split', async () => {
   const tmp = await mkdtemp(join(tmpdir(), 'sci-dc-'))
   try {
     const smiles = ['c1ccccc1O', 'c1ccccc1N', 'c1ccncc1', 'CCO', 'CCCO']
@@ -149,7 +149,7 @@ test('Tier A ai4s-deepchem: featurize_smiles + scaffold_split', async () => {
   }
 })
 
-test('Tier A ai4s-uni-mol: build_unimol_spec + analyze_3d_conformer', async () => {
+test('Tier A uni-mol: build_unimol_spec + analyze_3d_conformer', async () => {
   const tmp = await mkdtemp(join(tmpdir(), 'sci-unimol-'))
   try {
     const xyz = [
@@ -174,7 +174,7 @@ test('Tier A ai4s-uni-mol: build_unimol_spec + analyze_3d_conformer', async () =
   }
 })
 
-test('Tier A ai4s-scvi-tools: build_scvi_config + evaluate_training_history', async () => {
+test('Tier A scvi-tools: build_scvi_config + evaluate_training_history', async () => {
   const tmp = await mkdtemp(join(tmpdir(), 'sci-scvi-'))
   try {
     const cfg = await runScvi({

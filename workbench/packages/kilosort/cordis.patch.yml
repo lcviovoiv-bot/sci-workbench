@@ -1,0 +1,3 @@
+- insert:
+    - id: kilosort
+      name: '@sci-workbench/dsh-kilosort'

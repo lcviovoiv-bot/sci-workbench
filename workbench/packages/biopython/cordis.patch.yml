@@ -1,0 +1,3 @@
+- insert:
+    - id: biopython
+      name: '@sci-workbench/dsh-biopython'

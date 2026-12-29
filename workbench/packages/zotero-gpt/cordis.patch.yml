@@ -1,0 +1,3 @@
+- insert:
+    - id: zotero-gpt
+      name: '@sci-workbench/dsh-zotero-gpt'

@@ -1,0 +1,3 @@
+- insert:
+    - id: graphgen
+      name: '@sci-workbench/dsh-graphgen'

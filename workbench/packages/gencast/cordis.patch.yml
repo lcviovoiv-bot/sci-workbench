@@ -1,0 +1,3 @@
+- insert:
+    - id: gencast
+      name: '@sci-workbench/dsh-gencast'

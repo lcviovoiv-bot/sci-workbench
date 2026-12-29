@@ -1,0 +1,3 @@
+- insert:
+    - id: cell2sentence
+      name: '@sci-workbench/dsh-cell2sentence'

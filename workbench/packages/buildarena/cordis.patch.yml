@@ -1,0 +1,3 @@
+- insert:
+    - id: buildarena
+      name: '@sci-workbench/dsh-buildarena'

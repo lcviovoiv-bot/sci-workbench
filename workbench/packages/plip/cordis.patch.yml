@@ -1,0 +1,3 @@
+- insert:
+    - id: plip
+      name: '@sci-workbench/dsh-plip'

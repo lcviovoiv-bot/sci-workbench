@@ -1,0 +1,3 @@
+- insert:
+    - id: part-particle-transformer
+      name: '@sci-workbench/dsh-part-particle-transformer'

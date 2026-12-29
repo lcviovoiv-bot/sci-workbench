@@ -1,0 +1,3 @@
+- insert:
+    - id: scholar-loop
+      name: '@sci-workbench/dsh-scholar-loop'

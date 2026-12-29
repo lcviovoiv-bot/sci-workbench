@@ -1,0 +1,3 @@
+- insert:
+    - id: virdis
+      name: '@sci-workbench/dsh-virdis'

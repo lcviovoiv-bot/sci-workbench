@@ -1,0 +1,3 @@
+- insert:
+    - id: tooluniverse
+      name: '@sci-workbench/dsh-tooluniverse'

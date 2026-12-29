@@ -1,0 +1,3 @@
+- insert:
+    - id: torchmd-net
+      name: '@sci-workbench/dsh-torchmd-net'

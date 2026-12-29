@@ -1,0 +1,3 @@
+- insert:
+    - id: pantheonos
+      name: '@sci-workbench/dsh-pantheonos'

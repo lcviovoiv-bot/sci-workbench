@@ -1,0 +1,3 @@
+- insert:
+    - id: qinyan-academic-skills
+      name: '@sci-workbench/dsh-qinyan-academic-skills'

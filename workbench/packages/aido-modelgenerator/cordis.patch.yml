@@ -1,0 +1,3 @@
+- insert:
+    - id: aido-modelgenerator
+      name: '@sci-workbench/dsh-aido-modelgenerator'

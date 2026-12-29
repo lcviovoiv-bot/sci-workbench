@@ -1,0 +1,3 @@
+- insert:
+    - id: runcell-science
+      name: '@sci-workbench/dsh-runcell-science'

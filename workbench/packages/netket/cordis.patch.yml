@@ -1,0 +1,3 @@
+- insert:
+    - id: netket
+      name: '@sci-workbench/dsh-netket'

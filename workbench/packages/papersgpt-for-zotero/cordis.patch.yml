@@ -1,0 +1,3 @@
+- insert:
+    - id: papersgpt-for-zotero
+      name: '@sci-workbench/dsh-papersgpt-for-zotero'

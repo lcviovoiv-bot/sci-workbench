@@ -1,0 +1,3 @@
+- insert:
+    - id: athena-r1
+      name: '@sci-workbench/dsh-athena-r1'

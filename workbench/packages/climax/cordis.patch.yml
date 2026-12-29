@@ -1,0 +1,3 @@
+- insert:
+    - id: climax
+      name: '@sci-workbench/dsh-climax'

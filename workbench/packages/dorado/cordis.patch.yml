@@ -1,0 +1,3 @@
+- insert:
+    - id: dorado
+      name: '@sci-workbench/dsh-dorado'

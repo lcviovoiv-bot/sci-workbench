@@ -1,0 +1,3 @@
+- insert:
+    - id: open-coscientist-agents-langgraph
+      name: '@sci-workbench/dsh-open-coscientist-agents-langgraph'

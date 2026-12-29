@@ -1,0 +1,3 @@
+- insert:
+    - id: csswitch-linux
+      name: '@sci-workbench/dsh-csswitch-linux'

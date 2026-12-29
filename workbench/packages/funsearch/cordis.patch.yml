@@ -1,0 +1,3 @@
+- insert:
+    - id: funsearch
+      name: '@sci-workbench/dsh-funsearch'

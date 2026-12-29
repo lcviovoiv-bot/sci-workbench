@@ -1,0 +1,3 @@
+- insert:
+    - id: galactica
+      name: '@sci-workbench/dsh-galactica'

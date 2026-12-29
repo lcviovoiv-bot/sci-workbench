@@ -1,3 +1,0 @@
-- insert:
-    - id: ai4s-deepchem
-      name: '@sci-workbench/dsh-ai4s-deepchem'

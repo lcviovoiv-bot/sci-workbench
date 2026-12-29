@@ -1,0 +1,3 @@
+- insert:
+    - id: diffsbdd
+      name: '@sci-workbench/dsh-diffsbdd'

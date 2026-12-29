@@ -1,0 +1,3 @@
+- insert:
+    - id: spikeinterface
+      name: '@sci-workbench/dsh-spikeinterface'

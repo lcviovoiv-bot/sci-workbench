@@ -1,0 +1,3 @@
+- insert:
+    - id: weathernext
+      name: '@sci-workbench/dsh-weathernext'

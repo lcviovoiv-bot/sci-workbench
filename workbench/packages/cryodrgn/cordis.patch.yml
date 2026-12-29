@@ -1,0 +1,3 @@
+- insert:
+    - id: cryodrgn
+      name: '@sci-workbench/dsh-cryodrgn'

@@ -1,0 +1,3 @@
+- insert:
+    - id: openmm
+      name: '@sci-workbench/dsh-openmm'

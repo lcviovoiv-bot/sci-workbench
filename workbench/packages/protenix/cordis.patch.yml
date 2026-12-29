@@ -1,0 +1,3 @@
+- insert:
+    - id: protenix
+      name: '@sci-workbench/dsh-protenix'

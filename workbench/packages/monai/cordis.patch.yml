@@ -1,0 +1,3 @@
+- insert:
+    - id: monai
+      name: '@sci-workbench/dsh-monai'

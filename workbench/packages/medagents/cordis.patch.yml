@@ -1,0 +1,3 @@
+- insert:
+    - id: medagents
+      name: '@sci-workbench/dsh-medagents'

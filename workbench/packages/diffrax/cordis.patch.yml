@@ -1,0 +1,3 @@
+- insert:
+    - id: diffrax
+      name: '@sci-workbench/dsh-diffrax'

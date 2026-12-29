@@ -1,0 +1,3 @@
+- insert:
+    - id: immunostruct
+      name: '@sci-workbench/dsh-immunostruct'

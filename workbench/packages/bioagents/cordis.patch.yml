@@ -1,0 +1,3 @@
+- insert:
+    - id: bioagents
+      name: '@sci-workbench/dsh-bioagents'
