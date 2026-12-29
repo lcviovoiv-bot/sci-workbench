@@ -53,7 +53,8 @@ GitHub Actions 工作流见 [`../.github/workflows/sci-workbench-ci.yml`](../.gi
 
 ## 延伸文档
 
-- [Tier A/B/C 分级路线图（40 项已实现）](./docs/tier-roadmap.md)
+- [Tier A/B/C 分级路线图（44 项已实现）](./docs/tier-roadmap.md)
+- [开源插件贡献指南与一键脚手架](./docs/contributing-plugins.md)
 - [架构说明](./docs/architecture.md)
 - [部署与环境变量](./docs/deployment.md)
 - [插件开发与分级规范](./docs/plugin-development.md)

@@ -20,6 +20,7 @@ import { verifyNmrSpectrum } from './src/toolkits/nmr-verify.js'
 import { analyzeSurvival } from './src/toolkits/survival-km.js'
 import { analyzeClimateSeries } from './src/toolkits/climate-xarray.js'
 import { buildLabHandoffArchive } from './src/toolkits/lab-handoff.js'
+import { probeRuntimeEnvironment } from './src/toolkits/runtime-probe.js'
 
 const PACKAGE_DIR = fileURLToPath(new URL('.', import.meta.url))
 const DEFAULT_MARKET_DIR = resolve(PACKAGE_DIR, '..', '..', 'market')
@@ -199,6 +200,28 @@ export function apply(ctx, rawConfig = {}) {
           outputDir: args.output_dir,
           projectName: args.project_name,
           author: args.author,
+        })
+      },
+    })
+    toolsSvc.register({
+      name: 'sci_runtime_probe',
+      description: 'Auto-detect local Python or R runtime environments (PATH, Conda, virtualenv, Homebrew) and check whether a specific scientific package is installed, returning graceful fallback install instructions when absent.',
+      parameters: {
+        type: 'object',
+        properties: {
+          runtime: { type: 'string', enum: ['python', 'r'], description: 'Target runtime (default: python).' },
+          package_name: { type: 'string', description: 'Optional Python import name or R package name to probe.' },
+          pip_name: { type: 'string', description: 'Optional pip package name if different from import name.' },
+          conda_name: { type: 'string', description: 'Optional conda-forge package name.' },
+        },
+        additionalProperties: false,
+      },
+      async execute(args) {
+        return await probeRuntimeEnvironment({
+          runtime: args.runtime ?? 'python',
+          packageName: args.package_name ?? '',
+          pipName: args.pip_name,
+          condaName: args.conda_name,
         })
       },
     })
