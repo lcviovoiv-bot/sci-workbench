@@ -8,6 +8,7 @@
 import {
   configureGateway,
   getGatewayStatus,
+  hydrateDshProviderOnStartup,
   redeemGatewayCode,
 } from './src/gateway-auth.js'
 
@@ -394,6 +395,10 @@ export function apply(ctx, rawConfig = {}) {
           type: 'string',
           description: 'User-provided API key (required in byok mode).',
         },
+        model_id: {
+          type: 'string',
+          description: 'Default OpenAI-compatible model ID (e.g. deepseek-chat).',
+        },
         account_label: {
           type: 'string',
           description: 'Optional display label for this account.',
@@ -410,8 +415,9 @@ export function apply(ctx, rawConfig = {}) {
         loginCode: args.login_code,
         baseUrl: args.base_url,
         apiKey: args.api_key,
+        modelId: args.model_id,
         accountLabel: args.account_label,
-      })
+      }, { settings: liveSettings ?? ctx.settings })
     },
   })
 
@@ -434,12 +440,23 @@ export function apply(ctx, rawConfig = {}) {
     },
   })
 
-  // Optional local HTTP API for the Web UI login / top-up / BYOK modal.
+  // Hydrate saved BYOK credentials into DSH's live llm-pi-ai settings on startup.
+  let liveSettings = ctx.settings ?? null
+  hydrateDshProviderOnStartup({ settings: liveSettings }).catch(() => {})
+  if (typeof ctx.inject === 'function') {
+    ctx.inject(['settings'], (inner) => {
+      liveSettings = inner.settings ?? liveSettings
+      hydrateDshProviderOnStartup({ settings: liveSettings }).catch(() => {})
+    })
+  }
+
+  // Optional local HTTP API for the Web UI BYOK configuration modal.
   const attachGatewayHttp = (targetCtx) => {
     if (!targetCtx || typeof targetCtx.on !== 'function') return
     targetCtx.on('webserver/request', async (req, res, next) => {
       const handled = await handleGatewayHttpRequest(req, res, {
         allowLocalHttp: process.env.SCI_WORKBENCH_ALLOW_LOCAL_GATEWAY === '1',
+        settings: liveSettings ?? ctx.settings,
       })
       if (!handled) return next()
     })
@@ -538,12 +555,13 @@ export async function handleGatewayHttpRequest(req, res, options = {}) {
     }
     if (pathname === '/sci-gateway/configure') {
       const result = await configureGateway({
-        mode: body.mode,
+        mode: body.mode || 'byok',
         gatewayUrl: body.gateway_url ?? body.gatewayUrl,
         account: body.account,
         loginCode: body.login_code ?? body.loginCode,
         baseUrl: body.base_url ?? body.baseUrl,
         apiKey: body.api_key ?? body.apiKey,
+        modelId: body.model_id ?? body.modelId,
         accountLabel: body.account_label ?? body.accountLabel,
       }, options)
       sendJson(res, result.ok ? 200 : 400, result)

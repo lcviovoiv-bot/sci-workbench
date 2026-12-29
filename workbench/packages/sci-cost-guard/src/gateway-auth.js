@@ -13,6 +13,9 @@ import { dirname, join, resolve } from 'node:path'
 import { homedir } from 'node:os'
 
 const DEFAULT_TIMEOUT_MS = 10000
+export const DEFAULT_PROVIDER_ID = 'sci-byok'
+export const DEFAULT_API_KEY_ENV = 'SCI_WORKBENCH_API_KEY'
+export const DEFAULT_MODEL_ID = 'deepseek-chat'
 
 const PRIVATE_IP_PATTERNS = [
   /^10\./,
@@ -89,10 +92,12 @@ export async function writeAuthConfig(record, configPath = defaultAuthConfigPath
   await mkdir(dir, { recursive: true })
   const payload = {
     version: 1,
-    mode: record.mode ?? 'gateway',
-    gatewayUrl: record.gatewayUrl,
+    mode: record.mode ?? 'byok',
+    gatewayUrl: record.gatewayUrl ?? null,
     baseUrl: record.baseUrl,
     apiKey: record.apiKey,
+    modelId: (typeof record.modelId === 'string' && record.modelId.trim()) ? record.modelId.trim() : DEFAULT_MODEL_ID,
+    providerId: (typeof record.providerId === 'string' && record.providerId.trim()) ? record.providerId.trim() : DEFAULT_PROVIDER_ID,
     accountLabel: record.accountLabel ?? null,
     updatedAt: new Date().toISOString(),
   }
@@ -103,6 +108,77 @@ export async function writeAuthConfig(record, configPath = defaultAuthConfigPath
     // Best-effort on platforms that ignore POSIX modes.
   }
   return payload
+}
+
+export function buildDshProviderPatch(record, options = {}) {
+  const providerId = record.providerId || DEFAULT_PROVIDER_ID
+  const apiKeyEnv = options.apiKeyEnv || DEFAULT_API_KEY_ENV
+  const modelId = record.modelId || DEFAULT_MODEL_ID
+  const displayName = record.accountLabel ? `SciWorkbench (${record.accountLabel})` : 'SciWorkbench BYOK'
+  return {
+    providers: {
+      [providerId]: {
+        displayName,
+        api: 'openai-completions',
+        baseURL: record.baseUrl,
+        apiKeyEnv,
+        models: [
+          {
+            id: modelId,
+            name: modelId,
+          },
+        ],
+      },
+    },
+  }
+}
+
+export async function syncToDshProvider(record, options = {}) {
+  if (!record || !record.baseUrl || !record.apiKey) {
+    return { synced: false, settingsUpdated: false, providerId: null, apiKeyEnv: null, modelId: null }
+  }
+  const env = options.env ?? process.env
+  const apiKeyEnv = options.apiKeyEnv || DEFAULT_API_KEY_ENV
+  const providerId = record.providerId || DEFAULT_PROVIDER_ID
+  const modelId = record.modelId || DEFAULT_MODEL_ID
+
+  env[apiKeyEnv] = record.apiKey
+  const patch = buildDshProviderPatch({ ...record, providerId, modelId }, { apiKeyEnv })
+
+  if (options.configPath) {
+    try {
+      const snapPath = join(dirname(options.configPath), 'sci-provider-sync.json')
+      await writeFile(
+        snapPath,
+        `${JSON.stringify({ namespace: 'llm-pi-ai', patch, updatedAt: new Date().toISOString() }, null, 2)}\n`,
+        'utf8',
+      )
+    } catch {
+      // Best-effort diagnostic snapshot
+    }
+  }
+
+  let settingsUpdated = false
+  if (options.settings && typeof options.settings.update === 'function') {
+    try {
+      await options.settings.update('llm-pi-ai', patch)
+      settingsUpdated = true
+    } catch {
+      // Host profile may not mount llm-pi-ai; env var remains hydrated
+    }
+  }
+
+  return { synced: true, settingsUpdated, providerId, apiKeyEnv, modelId, patch }
+}
+
+export async function hydrateDshProviderOnStartup(options = {}) {
+  const configPath = options.configPath ?? defaultAuthConfigPath()
+  const stored = await readAuthConfig(configPath)
+  if (!stored || !stored.apiKey || !stored.baseUrl) {
+    return { hydrated: false, synced: false }
+  }
+  const res = await syncToDshProvider(stored, { ...options, configPath })
+  return { hydrated: true, ...res }
 }
 
 async function fetchJsonWithTimeout(url, init = {}, timeoutMs = DEFAULT_TIMEOUT_MS, fetchImpl = fetch) {
@@ -163,11 +239,13 @@ export async function getGatewayStatus(options = {}) {
       mode: 'unconfigured',
       gatewayUrl: null,
       baseUrl: null,
+      modelId: DEFAULT_MODEL_ID,
+      providerId: DEFAULT_PROVIDER_ID,
       maskedKey: null,
       accountLabel: null,
       balanceProbeOk: false,
       balanceCny: null,
-      message: '尚未配置模型通道。请使用登录/邀请码自动获取 API 令牌，或在高级设置填写自有 BYOK Key。',
+      message: '尚未配置模型接口。请填写 OpenAI 兼容 Base URL 与自有 API Key（BYOK）。',
     }
   }
 
@@ -207,9 +285,11 @@ export async function getGatewayStatus(options = {}) {
   return {
     ok: true,
     configured: true,
-    mode: stored.mode ?? 'gateway',
+    mode: stored.mode ?? 'byok',
     gatewayUrl: stored.gatewayUrl ?? null,
     baseUrl: stored.baseUrl,
+    modelId: stored.modelId ?? DEFAULT_MODEL_ID,
+    providerId: stored.providerId ?? DEFAULT_PROVIDER_ID,
     maskedKey: maskApiKey(stored.apiKey),
     accountLabel: stored.accountLabel ?? null,
     balanceProbeOk,
@@ -237,16 +317,26 @@ export async function configureGateway(input = {}, options = {}) {
       gatewayUrl: null,
       baseUrl: urlCheck.url,
       apiKey: input.apiKey.trim(),
+      modelId: input.modelId || DEFAULT_MODEL_ID,
+      providerId: input.providerId || DEFAULT_PROVIDER_ID,
       accountLabel: input.accountLabel || 'BYOK',
     }, configPath)
+    const sync = await syncToDshProvider(saved, { ...options, configPath })
     return {
       ok: true,
       code: 'CONFIGURED_BYOK',
       mode: 'byok',
       baseUrl: saved.baseUrl,
+      modelId: saved.modelId,
+      providerId: saved.providerId,
+      apiKeyEnv: sync.apiKeyEnv,
+      providerSynced: sync.synced,
+      settingsUpdated: sync.settingsUpdated,
       maskedKey: maskApiKey(saved.apiKey),
       balanceCny: null,
-      message: '已保存自有 API Key（BYOK 模式），可直接开始对话。',
+      message: sync.settingsUpdated
+        ? `已保存自有 API Key 并同步至 DSH 模型通道（${saved.providerId} / ${saved.modelId}），可直接开始对话。`
+        : `已保存自有 API Key（${saved.modelId}）并注入运行时环境变量，可直接开始对话。`,
     }
   }
 

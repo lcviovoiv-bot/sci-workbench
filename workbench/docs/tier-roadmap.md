@@ -1,14 +1,14 @@
 # AI4S 插件分级路线图（Tier A / Tier B / Tier C）
 
-本文档将 `workbench/inventory/ai4s-projects.json` 中的 704 项 AI4S 项目按可交付能力分为三级，明确首批 20 个真实可执行科研工具（Tier A）的改造范围与验收标准。
+本文档将 `workbench/inventory/ai4s-projects.json` 中的 704 项 AI4S 项目按可交付能力分为三级，当前已完成 **40 个真实可执行科研工具（Tier A）** 的领域化引擎改造与端到端单测覆盖，全部 659 个开源插件均采用原项目命名（无 `ai4s-` 前缀）。
 
 ## 分级定义
 
-- **Tier A（真实可执行，首批 20 项）**：替换通用同构模板，提供领域专属参数 Schema、输入文件校验、真实本地 Python/CLI 或远程服务编排、结构化输出与合成数据端到端测试。
+- **Tier A（真实可执行，已完成 40 项）**：替换通用同构模板，提供领域专属参数 Schema、输入文件校验、真实本地 Python/CLI 或远程服务编排、结构化输出与合成数据端到端测试。
 - **Tier B（Catalog + BYOD 适配器，其余开源项目）**：保留目录索引、许可证与合规门禁、`plan` / `byod_fetch` / 受限命令与 SSRF 防护后的 `endpoint_url` 适配。
 - **Tier C（仅目录，45 项：24 闭源 + 21 仅论文方案）**：仅保留在 `inventory/` 清单中供检索与对比，不生成可安装插件包。
 
-## 首批 Tier A（Top 20 真实可执行清单）
+## 已实现 Tier A 清单（40 项真实可执行）
 
 所有 `packageSlug` 均与 `workbench/inventory/ai4s-projects.json` 一一对应：
 

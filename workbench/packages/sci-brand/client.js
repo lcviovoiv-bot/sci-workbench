@@ -109,17 +109,19 @@ window.__ModuleLoader__.load({
       const [redemptionKey, setRedemptionKey] = useState('')
       const [byokUrl, setByokUrl] = useState(status?.baseUrl || '')
       const [byokKey, setByokKey] = useState('')
+      const [modelId, setModelId] = useState(status?.modelId || 'deepseek-chat')
       const [busy, setBusy] = useState(false)
       const [feedback, setFeedback] = useState(null)
 
       useEffect(() => {
         if (open) {
-          setTab(initialTab || (status?.configured ? 'redeem' : 'gateway'))
+          setTab(initialTab || 'byok')
           if (status?.gatewayUrl) setGatewayUrl(status.gatewayUrl)
           if (status?.baseUrl) setByokUrl(status.baseUrl)
+          if (status?.modelId) setModelId(status.modelId)
           setFeedback(null)
         }
-      }, [open, initialTab, status?.configured, status?.gatewayUrl, status?.baseUrl])
+      }, [open, initialTab, status?.configured, status?.gatewayUrl, status?.baseUrl, status?.modelId])
 
       if (!open) return null
 
@@ -210,7 +212,7 @@ window.__ModuleLoader__.load({
             },
           },
           h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' } },
-            h('strong', { style: { fontSize: '15px' } }, isZh ? 'SciWorkbench 模型通道与算力充值' : 'SciWorkbench Gateway & Top-Up'),
+            h('strong', { style: { fontSize: '15px' } }, isZh ? 'SciWorkbench 模型接口配置（BYOK）' : 'SciWorkbench Model Provider (BYOK)'),
             h('button', {
               type: 'button',
               onClick: onClose,
@@ -218,9 +220,8 @@ window.__ModuleLoader__.load({
             }, '×'),
           ),
           h('div', { style: { display: 'flex', gap: '4px', padding: '4px', borderRadius: '10px', background: 'rgba(30, 41, 59, 0.7)', marginBottom: '14px' } },
-            h('button', { type: 'button', style: tabBtnStyle(tab === 'gateway'), onClick: () => setTab('gateway') }, isZh ? '一键登录' : 'Login'),
-            h('button', { type: 'button', style: tabBtnStyle(tab === 'redeem'), onClick: () => setTab('redeem') }, isZh ? '兑换码充值' : 'Redeem Code'),
-            h('button', { type: 'button', style: tabBtnStyle(tab === 'byok'), onClick: () => setTab('byok') }, isZh ? '高级 BYOK' : 'BYOK'),
+            h('button', { type: 'button', style: tabBtnStyle(tab === 'byok'), onClick: () => setTab('byok') }, isZh ? '自有 Key (BYOK)' : 'BYOK Provider'),
+            h('button', { type: 'button', style: tabBtnStyle(tab === 'gateway'), onClick: () => setTab('gateway') }, isZh ? '课题组自建网关' : 'Lab Gateway'),
           ),
           tab === 'gateway' && h('div', null,
             h('label', { style: labelStyle }, isZh ? '认证网关地址 (HTTPS)' : 'Gateway URL (HTTPS)',
@@ -252,15 +253,17 @@ window.__ModuleLoader__.load({
           ),
           tab === 'byok' && h('div', null,
             h('label', { style: labelStyle }, isZh ? 'OpenAI 兼容 Base URL' : 'OpenAI-Compatible Base URL',
-              h('input', { style: inputStyle, value: byokUrl, placeholder: isZh ? '输入 OpenAI 兼容 HTTPS 接口地址' : 'Enter OpenAI-compatible HTTPS base URL', onChange: (e) => setByokUrl(e.target.value) })),
+              h('input', { style: inputStyle, value: byokUrl, placeholder: isZh ? '输入 OpenAI 兼容 HTTPS 接口地址（如 DeepSeek / OpenAI）' : 'Enter OpenAI-compatible HTTPS base URL', onChange: (e) => setByokUrl(e.target.value) })),
+            h('label', { style: labelStyle }, isZh ? '默认模型 ID' : 'Default Model ID',
+              h('input', { style: inputStyle, value: modelId, placeholder: 'deepseek-chat', onChange: (e) => setModelId(e.target.value) })),
             h('label', { style: labelStyle }, 'API Key',
               h('input', { type: 'password', style: inputStyle, value: byokKey, placeholder: 'sk-...', onChange: (e) => setByokKey(e.target.value) })),
             h('button', {
               type: 'button',
               disabled: busy,
-              onClick: () => postJson('/sci-gateway/configure', { mode: 'byok', base_url: byokUrl, api_key: byokKey }),
+              onClick: () => postJson('/sci-gateway/configure', { mode: 'byok', base_url: byokUrl, api_key: byokKey, model_id: modelId }),
               style: { width: '100%', padding: '9px', borderRadius: '8px', border: 'none', background: '#0891b2', color: '#fff', fontWeight: 600, cursor: 'pointer', marginTop: '4px' },
-            }, busy ? (isZh ? '正在保存...' : 'Saving...') : (isZh ? '保存自有 Key' : 'Save BYOK Credentials')),
+            }, busy ? (isZh ? '正在同步至 DSH...' : 'Syncing to DSH...') : (isZh ? '保存并同步到工作台模型' : 'Save & Sync to DSH Provider')),
           ),
           feedback && h('div', {
             style: {
@@ -286,18 +289,18 @@ window.__ModuleLoader__.load({
           zh: {
             title: 'SciWorkbench · 科研智能工作台',
             heroHeadline: '科研智能工作台',
-            unconfiguredBanner: '尚未配置模型通道 · 点击一键登录、兑换码充值或填写自有 BYOK Key',
-            configureBtn: '登录 / 充值',
-            connectedBtn: '通道已就绪',
+            unconfiguredBanner: '尚未配置模型接口 · 点击填写 OpenAI 兼容 Base URL 与自有 API Key（自动同步 DSH）',
+            configureBtn: '配置模型 Key',
+            connectedBtn: '模型已就绪',
             filledToast: '已将模板提示词填入输入框，按回车即可运行',
             copiedToast: '已复制模板提示词，请粘贴到输入框发送',
           },
           en: {
             title: 'SciWorkbench · Research Studio',
             heroHeadline: 'SciWorkbench Research Studio',
-            unconfiguredBanner: 'Model gateway not configured · Sign in, redeem a top-up code, or set BYOK',
-            configureBtn: 'Sign In / Top-Up',
-            connectedBtn: 'Gateway Ready',
+            unconfiguredBanner: 'Model provider not configured · Click to enter your OpenAI-compatible Base URL & API Key',
+            configureBtn: 'Configure API Key',
+            connectedBtn: 'Model Ready',
             filledToast: 'Starter prompt inserted into the composer — press Enter to run',
             copiedToast: 'Starter prompt copied to clipboard — paste to run',
           },
@@ -336,6 +339,23 @@ window.__ModuleLoader__.load({
             refreshGateway()
           }, [refreshGateway])
 
+          // Auto-open BYOK setup modal when user presses Enter to send while unconfigured.
+          useEffect(() => {
+            if (typeof document === 'undefined' || !gwStatus || gwStatus.configured) return
+            const onKeyDown = (e) => {
+              if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.target && e.target.tagName === 'TEXTAREA') {
+                if (String(e.target.value || '').trim().length > 0) {
+                  e.preventDefault()
+                  e.stopPropagation()
+                  setModalTab('byok')
+                  setModalOpen(true)
+                }
+              }
+            }
+            document.addEventListener('keydown', onKeyDown, true)
+            return () => document.removeEventListener('keydown', onKeyDown, true)
+          }, [gwStatus])
+
           const handleCardClick = (tpl) => {
             const filled = fillComposerInput(tpl.recommendedPrompt || '')
             setToast(filled ? t('filledToast') : t('copiedToast'))
@@ -360,7 +380,7 @@ window.__ModuleLoader__.load({
               h('span', { style: { letterSpacing: '-0.015em' } }, headline),
               h('button', {
                 type: 'button',
-                onClick: () => { setModalTab(gwStatus?.configured ? 'redeem' : 'gateway'); setModalOpen(true) },
+                onClick: () => { setModalTab('byok'); setModalOpen(true) },
                 style: {
                   fontSize: '12px',
                   fontWeight: 600,
