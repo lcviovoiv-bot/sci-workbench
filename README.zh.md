@@ -23,6 +23,18 @@ VERIFY_MARKET_COMMITS=1 node --test workbench/tests/*.test.mjs
 node workbench/eval/run-eval.mjs --mock
 ```
 
+### 如何贡献 / 提交 PR
+欢迎高校师生与开源开发者提交 PR（新增 Tier A 科研插件、修复 Bug、补充评测用例或文档）！
+
+1. **Fork** 本仓库并从 `main` 拉出新分支（如 `git checkout -b feat/my-plugin`）。
+2. 所有改动保持在 `workbench/` 目录下（不要改动上游 `packages/*` 与根目录 `.gitignore`）；插件源码必须放在 `src/`（**不要建 `lib/`**）。
+3. 新增或升级插件请遵循 [`workbench/docs/plugin-development.md`](workbench/docs/plugin-development.md)（标注 `commercial-safe` / `academic-byod` 合规分级、无 `shell: true` 安全调用、附带合成数据单测）。
+4. 提 PR（目标分支选 `main`）前在本地跑通校验：
+   ```bash
+   node --test workbench/tests/*.test.mjs
+   ./workbench/scripts/start-workbench.sh --check
+   ```
+
 更多说明见 [`workbench/README.md`](workbench/README.md)、[`workbench/docs/tier-roadmap.md`](workbench/docs/tier-roadmap.md) 与 [`workbench/docs/architecture.md`](workbench/docs/architecture.md)。
 
 ---

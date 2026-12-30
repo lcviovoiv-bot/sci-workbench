@@ -23,6 +23,18 @@ VERIFY_MARKET_COMMITS=1 node --test workbench/tests/*.test.mjs
 node workbench/eval/run-eval.mjs --mock
 ```
 
+### Contributing / Pull Requests
+Community PRs (new Tier A scientific plugins, bug fixes, eval tasks, and docs) are welcome!
+
+1. **Fork** this repository and create a branch from `main` (e.g. `git checkout -b feat/my-plugin`).
+2. Keep all changes under `workbench/` (do not modify upstream `packages/*` or root `.gitignore`). Place plugin source files in `src/` (never `lib/`).
+3. Follow [`workbench/docs/plugin-development.md`](workbench/docs/plugin-development.md) for compliance tiers (`commercial-safe` vs `academic-byod`), safe execution (`shell: false`), and synthetic-data unit tests.
+4. Run local verification before opening a PR against `main`:
+   ```bash
+   node --test workbench/tests/*.test.mjs
+   ./workbench/scripts/start-workbench.sh --check
+   ```
+
 See [`workbench/README.md`](workbench/README.md), [`workbench/docs/tier-roadmap.md`](workbench/docs/tier-roadmap.md), and [`workbench/docs/architecture.md`](workbench/docs/architecture.md) for full documentation.
 
 ---
