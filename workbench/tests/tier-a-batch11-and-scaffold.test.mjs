@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
-import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
+import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import test from 'node:test'
@@ -145,4 +146,35 @@ test('new-tier-a-plugin.mjs enforces original naming (rejects ai4s- prefix) and 
   } finally {
     await rm(tmp, { recursive: true, force: true })
   }
+})
+
+test('Tier A documentation stays in sync with the implemented tier-a.js packages', async () => {
+  const packagesDir = join(WORKBENCH_DIR, 'packages')
+  const packageEntries = await readdir(packagesDir, { withFileTypes: true })
+  const tierAPackages = []
+  for (const entry of packageEntries) {
+    if (!entry.isDirectory()) continue
+    if (existsSync(join(packagesDir, entry.name, 'src', 'tier-a.js'))) {
+      tierAPackages.push(entry.name)
+    }
+  }
+  tierAPackages.sort()
+  assert.equal(tierAPackages.length, 44, 'expected 44 Tier A packages with src/tier-a.js')
+
+  const roadmap = await readFile(join(WORKBENCH_DIR, 'docs', 'tier-roadmap.md'), 'utf8')
+  assert.ok(roadmap.includes('**44 个真实可执行科研工具（Tier A）**'))
+  assert.ok(roadmap.includes('## 已实现 Tier A 清单（44 项真实可执行）'))
+  for (const slug of tierAPackages) {
+    assert.ok(roadmap.includes(`| \`${slug}\` |`), `tier-roadmap.md is missing row for ${slug}`)
+  }
+
+  const workbenchReadme = await readFile(join(WORKBENCH_DIR, 'README.md'), 'utf8')
+  assert.ok(workbenchReadme.includes('含 44 个 Tier A 真实可执行引擎'))
+  assert.ok(workbenchReadme.includes('**44 个 Tier A 插件**'))
+
+  const repoRoot = resolve(WORKBENCH_DIR, '..')
+  const rootReadme = await readFile(join(repoRoot, 'README.md'), 'utf8')
+  const rootReadmeZh = await readFile(join(repoRoot, 'README.zh.md'), 'utf8')
+  assert.ok(rootReadme.includes('44 Tier A Executable Scientific Plugins'))
+  assert.ok(rootReadmeZh.includes('44 个 Tier A 真实可执行科研插件'))
 })

@@ -1,14 +1,14 @@
 # AI4S 插件分级路线图（Tier A / Tier B / Tier C）
 
-本文档将 `workbench/inventory/ai4s-projects.json` 中的 704 项 AI4S 项目按可交付能力分为三级，当前已完成 **40 个真实可执行科研工具（Tier A）** 的领域化引擎改造与端到端单测覆盖，全部 659 个开源插件均采用原项目命名（无 `ai4s-` 前缀）。
+本文档将 `workbench/inventory/ai4s-projects.json` 中的 704 项 AI4S 项目按可交付能力分为三级，当前已完成 **44 个真实可执行科研工具（Tier A）** 的领域化引擎改造与端到端单测覆盖，全部 659 个开源插件均采用原项目命名（无 `ai4s-` 前缀）。
 
 ## 分级定义
 
-- **Tier A（真实可执行，已完成 40 项）**：替换通用同构模板，提供领域专属参数 Schema、输入文件校验、真实本地 Python/CLI 或远程服务编排、结构化输出与合成数据端到端测试。
+- **Tier A（真实可执行，已完成 44 项）**：替换通用同构模板，提供领域专属参数 Schema、输入文件校验、真实本地 Python/CLI 或远程服务编排、结构化输出与合成数据端到端测试。
 - **Tier B（Catalog + BYOD 适配器，其余开源项目）**：保留目录索引、许可证与合规门禁、`plan` / `byod_fetch` / 受限命令与 SSRF 防护后的 `endpoint_url` 适配。
 - **Tier C（仅目录，45 项：24 闭源 + 21 仅论文方案）**：仅保留在 `inventory/` 清单中供检索与对比，不生成可安装插件包。
 
-## 已实现 Tier A 清单（40 项真实可执行）
+## 已实现 Tier A 清单（44 项真实可执行）
 
 所有 `packageSlug` 均与 `workbench/inventory/ai4s-projects.json` 一一对应：
 
@@ -54,6 +54,10 @@
 | 38 | `scgpt` | 单细胞基础模型 | `commercial-safe` | **已实现** | scGPT 细胞嵌入抽取脚本生成与多分类准确率、Macro/Weighted F1 评估 | 内置评估引擎 + Python 代码生成 |
 | 39 | `chgnet` | 磁性材料势函数 | `commercial-safe` | **已实现** | CHGNet 结构弛豫与磁矩预测脚本生成及铁磁/反铁磁/亚铁磁序自动判别 | 内置磁性分析引擎 + Python 代码生成 |
 | 40 | `astropy` | 天体物理计算 | `commercial-safe` | **已实现** | FlatLambdaCDM 宇宙学光度/角直径距离数值积分与 ICRS→银道坐标精确转换 | 内置数值与天球坐标引擎 |
+| 41 | `scikit-learn` | 科学计算与统计 | `commercial-safe` | **已实现** | OLS 回归评估（slope/intercept/R²/RMSE）与分类指标（precision/recall/F1/accuracy）与可复现 Python 脚本生成 | 内置统计评估引擎 + Python 代码生成 |
+| 42 | `qiskit` | 量子计算 | `commercial-safe` | **已实现** | 两量子比特量子门电路确定性模拟、概率分布与可复现 Qiskit Python 脚本生成 | 内置量子电路模拟引擎 + Python 代码生成 |
+| 43 | `pennylane` | 量子机器学习 | `commercial-safe` | **已实现** | 单比特 VQE（RY 参数化）解析梯度优化与可复现 PennyLane Python 脚本生成 | 内置变分优化引擎 + Python 代码生成 |
+| 44 | `nilearn` | 神经影像学 | `commercial-safe` | **已实现** | fMRI ROI 功能连接 Pearson 相关矩阵、Fisher-Z 强连接对提取与可复现 Nilearn Python 脚本生成 | 内置相关算法引擎 + Python 代码生成 |
 
 ## 单个 Tier A 插件验收门禁
 
