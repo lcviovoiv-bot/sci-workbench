@@ -1,14 +1,14 @@
 # AI4S 插件分级路线图（Tier A / Tier B / Tier C）
 
-本文档将 `workbench/inventory/ai4s-projects.json` 中的 704 项 AI4S 项目按可交付能力分为三级，当前已完成 **53 个真实可执行科研工具（Tier A）** 的领域化引擎改造与端到端单测覆盖，全部 659 个开源插件均采用原项目命名（无 `ai4s-` 前缀）。
+本文档将 `workbench/inventory/ai4s-projects.json` 中的 704 项 AI4S 项目按可交付能力分为三级，当前已完成 **62 个真实可执行科研工具（Tier A）** 的领域化引擎改造与端到端单测覆盖，全部 659 个开源插件均采用原项目命名（无 `ai4s-` 前缀）。
 
 ## 分级定义
 
-- **Tier A（真实可执行，已完成 53 项）**：替换通用同构模板，提供领域专属参数 Schema、输入文件校验、真实本地 Python/CLI 或远程服务编排、结构化输出与合成数据端到端测试。
+- **Tier A（真实可执行，已完成 62 项）**：替换通用同构模板，提供领域专属参数 Schema、输入文件校验、真实本地 Python/CLI 或远程服务编排、结构化输出与合成数据端到端测试。
 - **Tier B（Catalog + BYOD 适配器，其余开源项目）**：保留目录索引、许可证与合规门禁、`plan` / `byod_fetch` / 受限命令与 SSRF 防护后的 `endpoint_url` 适配。
 - **Tier C（仅目录，45 项：24 闭源 + 21 仅论文方案）**：仅保留在 `inventory/` 清单中供检索与对比，不生成可安装插件包。
 
-## 已实现 Tier A 清单（53 项真实可执行）
+## 已实现 Tier A 清单（62 项真实可执行）
 
 所有 `packageSlug` 均与 `workbench/inventory/ai4s-projects.json` 一一对应：
 
@@ -67,6 +67,15 @@
 | 51 | `plantcv` | 农业人工智能 | `commercial-safe` | **已实现** | RGB 像素 ExG / 归一化 ExG 植被分割与植被覆盖率统计 | 内置 RGB 表型引擎 |
 | 52 | `prov-gigapath` | 计算病理学与数字病理学 | `commercial-safe` | **已实现** | 切片 tile 肿瘤占比、阳性率、tissue 加权汇总与 tile 清单 | 内置病理 tile 引擎 |
 | 53 | `biomni` | 领域科研智能体 | `commercial-safe` | **已实现** | 差异表达证据分诊：log2FC/p 值筛选、上调/下调候选基因排序与显著基因清单 | 内置生物医学分诊引擎 |
+| 54 | `ai-researcher` | 自主研究系统 | `commercial-safe` | **已实现** | 研究任务 DAG、拓扑执行顺序、关键路径与总时长 | 内置 DAG 编排引擎 |
+| 55 | `jupyter-ai` | 交互式研究环境 | `commercial-safe` | **已实现** | .ipynb 单元格分类、已执行单元、输出与导入模块统计 | 内置 Notebook 静态分析引擎 |
+| 56 | `deepqmc` | 物理机器学习 | `commercial-safe` | **已实现** | exp(-αr) 氢原子变分能量、精确基态基线与 JAX/DeepQMC 脚本生成 | 内置变分解析引擎 + 脚本生成 |
+| 57 | `chronos` | 一般科学模型 | `commercial-safe` | **已实现** | 时间序列 holdout 朴素基线 RMSE/MAE/MAPE 与 Chronos 可复现脚本 | 内置回测基线 + Python 脚本生成 |
+| 58 | `mle-bench` | 评估与基准测试 | `commercial-safe` | **已实现** | 竞赛提交评分：accuracy、F1、RMSE、MAE、R² | 内置评分引擎 |
+| 59 | `birdnet-analyzer` | 生态建模 | `commercial-safe` | **已实现** | 置信度阈值过滤、物种计数与活跃时长汇总 | 内置声学统计引擎 |
+| 60 | `scholarcopilot` | 科学写作与协作 | `commercial-safe` | **已实现** | CSV→BibTeX 导出、重复键检测与字段完整性校验 | 内置文献导出引擎 |
+| 61 | `pptagent` | 幻灯片和演示文稿生成 | `commercial-safe` | **已实现** | Markdown 大纲→幻灯片标题与要点/结构 JSON 生成 | 内置大纲解析引擎 |
+| 62 | `torchdiffeq` | 神经微分方程 | `commercial-safe` | **已实现** | RK4 线性 ODE 求解、解析解误差与 torchdiffeq 脚本生成 | 内置数值求解引擎 + Python 脚本生成 |
 
 ## 单个 Tier A 插件验收门禁
 

@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "MLE-Bench",
-    "description": "[商用安全集成 | Tier B 目录+BYOD | MIT] 在 75 场精心策划的 Kaggle 式 ML 工程竞赛中对 AI 智能体进行基准评估，其中包括可重复的基于 Docker 的评分工具、人类基线和端到端任务生命周期"
+    "description": "[商用安全集成 | Tier A 真实可执行 | MIT] 在 75 场精心策划的 Kaggle 式 ML 工程竞赛中对 AI 智能体进行基准评估，其中包括可重复的基于 Docker 的评分工具、人类基线和端到端任务生命周期"
   }
 }

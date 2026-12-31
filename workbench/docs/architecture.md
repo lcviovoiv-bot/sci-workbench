@@ -23,7 +23,7 @@ SciWorkbench 以 **零侵入上游 `packages/*`** 为核心边界，所有扩展
 
 5. **AI4S 插件目录层（`packages/<plugin>`）**
    - 由 `scripts/generate-plugins.mjs` 从 `inventory/` 批量生成 659 个同构插件包。
-   - 已按 **53 个 Tier A（真实可执行）/ 606 个 Tier B（Catalog + BYOD 适配器）/ 45 个 Tier C（仅目录：24 闭源 + 21 仅论文方案）** 分层；未实现专属引擎的插件保留 Catalog + BYOD 能力，Tier A 清单与验收门禁见 [`tier-roadmap.md`](./tier-roadmap.md)。
+   - 已按 **62 个 Tier A（真实可执行）/ 597 个 Tier B（Catalog + BYOD 适配器）/ 45 个 Tier C（仅目录：24 闭源 + 21 仅论文方案）** 分层；未实现专属引擎的插件保留 Catalog + BYOD 能力，Tier A 清单与验收门禁见 [`tier-roadmap.md`](./tier-roadmap.md)。
 
 ## 运行隔离红线
 

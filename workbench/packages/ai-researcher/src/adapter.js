@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto'
 import { mkdir, readFile, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
+import { executeTierA, TIER_A_TASKS } from './tier-a.js'
 import { deriveGitCloneUrl, validateRunArgs } from './validator.js'
 
 const execFileAsync = promisify(execFile)
@@ -159,7 +160,7 @@ export async function executeAdapter(rawArgs = {}, options = {}) {
         ? `3. Invoke remote inference endpoint: POST ${validated.endpointUrl}`
         : validated.commandOverride
           ? `3. Execute allowlisted local command: ${validated.commandOverride} ${validated.commandArgs.join(' ')}`.trim()
-          : '3. Provide endpoint_url or allowlisted command_override (e.g. python3/docker/uv) to execute.',
+          : `3. Run built-in Tier A task via action: 'run' with params.task in [${TIER_A_TASKS.join(', ')}], or provide endpoint_url / command_override.`,
     ]
     return {
       ...base,
@@ -296,6 +297,21 @@ export async function executeAdapter(rawArgs = {}, options = {}) {
     }
   }
 
+
+  if (typeof validated.params?.task === 'string' && validated.params.task.trim() !== '') {
+    const tierResult = await executeTierA({
+      inputPath: validated.inputPath,
+      inputSha256,
+      outputDir: validated.outputDir,
+      params: validated.params,
+      timeoutMs: validated.timeoutMs,
+      signal,
+    })
+    return {
+      ...base,
+      ...tierResult,
+    }
+  }
 
   return {
     ...base,

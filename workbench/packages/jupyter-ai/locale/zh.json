@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Jupyter AI",
-    "description": "[商用安全集成 | Tier B 目录+BYOD | BSD-3-Clause] 官方 Jupyter 扩展，带有“%%ai”魔法命令和侧边栏聊天助手，连接多个模型提供者和本地推理"
+    "description": "[商用安全集成 | Tier A 真实可执行 | BSD-3-Clause] 官方 Jupyter 扩展，带有“%%ai”魔法命令和侧边栏聊天助手，连接多个模型提供者和本地推理"
   }
 }

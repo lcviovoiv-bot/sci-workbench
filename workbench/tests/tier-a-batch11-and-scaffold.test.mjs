@@ -159,22 +159,22 @@ test('Tier A documentation stays in sync with the implemented tier-a.js packages
     }
   }
   tierAPackages.sort()
-  assert.equal(tierAPackages.length, 53, 'expected 53 Tier A packages with src/tier-a.js')
+  assert.equal(tierAPackages.length, 62, 'expected 62 Tier A packages with src/tier-a.js')
 
   const roadmap = await readFile(join(WORKBENCH_DIR, 'docs', 'tier-roadmap.md'), 'utf8')
-  assert.ok(roadmap.includes('**53 个真实可执行科研工具（Tier A）**'))
-  assert.ok(roadmap.includes('## 已实现 Tier A 清单（53 项真实可执行）'))
+  assert.ok(roadmap.includes('**62 个真实可执行科研工具（Tier A）**'))
+  assert.ok(roadmap.includes('## 已实现 Tier A 清单（62 项真实可执行）'))
   for (const slug of tierAPackages) {
     assert.ok(roadmap.includes(`| \`${slug}\` |`), `tier-roadmap.md is missing row for ${slug}`)
   }
 
   const workbenchReadme = await readFile(join(WORKBENCH_DIR, 'README.md'), 'utf8')
-  assert.ok(workbenchReadme.includes('含 53 个 Tier A 真实可执行引擎'))
-  assert.ok(workbenchReadme.includes('**53 个 Tier A 插件**'))
+  assert.ok(workbenchReadme.includes('含 62 个 Tier A 真实可执行引擎'))
+  assert.ok(workbenchReadme.includes('**62 个 Tier A 插件**'))
 
   const repoRoot = resolve(WORKBENCH_DIR, '..')
   const rootReadme = await readFile(join(repoRoot, 'README.md'), 'utf8')
   const rootReadmeZh = await readFile(join(repoRoot, 'README.zh.md'), 'utf8')
-  assert.ok(rootReadme.includes('53 Tier A Executable Scientific Plugins'))
-  assert.ok(rootReadmeZh.includes('53 个 Tier A 真实可执行科研插件'))
+  assert.ok(rootReadme.includes('62 Tier A Executable Scientific Plugins'))
+  assert.ok(rootReadmeZh.includes('62 个 Tier A 真实可执行科研插件'))
 })
