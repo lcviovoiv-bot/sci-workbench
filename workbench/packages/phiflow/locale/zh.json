@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "PhiFlow",
-    "description": "[商用安全集成 | Tier B 目录+BYOD | MIT] 用于机器学习的可微偏微分方程求解框架，具有内置流体模拟，支持 PyTorch/JAX/TensorFlow 后端并支持在物理模拟中进行神经网络训练"
+    "description": "[商用安全集成 | Tier A 真实可执行 | MIT] 用于机器学习的可微偏微分方程求解框架，具有内置流体模拟，支持 PyTorch/JAX/TensorFlow 后端并支持在物理模拟中进行神经网络训练"
   }
 }

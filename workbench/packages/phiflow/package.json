@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-phiflow",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] PhiFlow (SciML & Scientific Computing - 神经算子和模型发现).",
+  "description": "[Commercial-Safe | Tier A Executable | MIT] PhiFlow (SciML & Scientific Computing - 神经算子和模型发现).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

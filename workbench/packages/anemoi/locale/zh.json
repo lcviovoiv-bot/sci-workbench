@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Anemoi",
-    "description": "[商用安全集成 | Tier B 目录+BYOD | Apache-2.0] ECMWF 的统一开源框架，用于构建数据驱动的天气模型，具有用于从 GRIB/NetCDF 档案（anemoi 数据集）创建 ML 就绪训练数据集的模块化包"
+    "description": "[商用安全集成 | Tier A 真实可执行 | Apache-2.0] ECMWF 的统一开源框架，用于构建数据驱动的天气模型，具有用于从 GRIB/NetCDF 档案（anemoi 数据集）创建 ML 就绪训练数据集的模块化包"
   }
 }

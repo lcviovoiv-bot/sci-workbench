@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-docling",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | Tier B Catalog+BYOD | MIT] Docling (Literature & Knowledge Graphs - 高性能文档处理).",
+  "description": "[Commercial-Safe | Tier A Executable | MIT] Docling (Literature & Knowledge Graphs - 高性能文档处理).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",
