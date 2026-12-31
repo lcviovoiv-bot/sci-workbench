@@ -12,6 +12,7 @@ import { executeAdapter as runDocling } from '../packages/docling/src/adapter.js
 import { executeAdapter as runAutoviz } from '../packages/autoviz/src/adapter.js'
 import { executeAdapter as runPlantcv } from '../packages/plantcv/src/adapter.js'
 import { executeAdapter as runProvGigapath } from '../packages/prov-gigapath/src/adapter.js'
+import { executeAdapter as runBiomni } from '../packages/biomni/src/adapter.js'
 
 function approx(actual, expected, tolerance = 1e-5) {
   assert.ok(Math.abs(actual - expected) <= tolerance, `${actual} should be within ${tolerance} of ${expected}`)
@@ -215,6 +216,38 @@ test('Batch 12 Prov-GigaPath computes tumor fractions and weighted tissue fracti
     approx(res.summary.positiveFraction, 0.5)
     approx(res.summary.weightedTumorFraction, 0.422727)
     assert.ok(res.summary.highTumorFraction >= 0 && res.summary.highTumorFraction <= 1)
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+})
+
+test('Batch 12 Biomni triages differential expression into up and down genes', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'sci-b12-biomni-'))
+  try {
+    const csv = join(dir, 'de.csv')
+    await writeFile(csv, [
+      'gene,log2fc,pvalue',
+      'TP53,2.0,0.001',
+      'EGFR,-1.0,0.01',
+      'MYC,0.5,0.001',
+      'BRCA1,-2.5,0.02',
+      'GAPDH,0.1,0.02',
+      '',
+    ].join('\n'), 'utf8')
+    const res = await runBiomni({
+      action: 'run',
+      input_path: csv,
+      output_dir: join(dir, 'out'),
+      params: { task: 'analyze_differential_expression' },
+    })
+    assert.equal(res.summary.geneCount, 5)
+    assert.equal(res.summary.significantCount, 3)
+    assert.equal(res.summary.upCount, 1)
+    assert.equal(res.summary.downCount, 2)
+    assert.equal(res.summary.topUp[0].gene, 'TP53')
+    assert.equal(res.summary.topDown[0].gene, 'BRCA1')
+    const csvArtifact = await readFile(join(dir, 'out', 'biomni_significant_genes.csv'), 'utf8')
+    assert.ok(csvArtifact.includes('TP53,2,0.001,up'))
   } finally {
     await rm(dir, { recursive: true, force: true })
   }

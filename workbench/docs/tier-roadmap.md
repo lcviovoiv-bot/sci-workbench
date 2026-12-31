@@ -1,14 +1,14 @@
 # AI4S 插件分级路线图（Tier A / Tier B / Tier C）
 
-本文档将 `workbench/inventory/ai4s-projects.json` 中的 704 项 AI4S 项目按可交付能力分为三级，当前已完成 **52 个真实可执行科研工具（Tier A）** 的领域化引擎改造与端到端单测覆盖，全部 659 个开源插件均采用原项目命名（无 `ai4s-` 前缀）。
+本文档将 `workbench/inventory/ai4s-projects.json` 中的 704 项 AI4S 项目按可交付能力分为三级，当前已完成 **53 个真实可执行科研工具（Tier A）** 的领域化引擎改造与端到端单测覆盖，全部 659 个开源插件均采用原项目命名（无 `ai4s-` 前缀）。
 
 ## 分级定义
 
-- **Tier A（真实可执行，已完成 52 项）**：替换通用同构模板，提供领域专属参数 Schema、输入文件校验、真实本地 Python/CLI 或远程服务编排、结构化输出与合成数据端到端测试。
+- **Tier A（真实可执行，已完成 53 项）**：替换通用同构模板，提供领域专属参数 Schema、输入文件校验、真实本地 Python/CLI 或远程服务编排、结构化输出与合成数据端到端测试。
 - **Tier B（Catalog + BYOD 适配器，其余开源项目）**：保留目录索引、许可证与合规门禁、`plan` / `byod_fetch` / 受限命令与 SSRF 防护后的 `endpoint_url` 适配。
 - **Tier C（仅目录，45 项：24 闭源 + 21 仅论文方案）**：仅保留在 `inventory/` 清单中供检索与对比，不生成可安装插件包。
 
-## 已实现 Tier A 清单（52 项真实可执行）
+## 已实现 Tier A 清单（53 项真实可执行）
 
 所有 `packageSlug` 均与 `workbench/inventory/ai4s-projects.json` 一一对应：
 
@@ -66,6 +66,7 @@
 | 50 | `autoviz` | 数据分析与可视化 | `commercial-safe` | **已实现** | CSV 字段类型推理、缺失/重复计数、IQR 离群、Describe 统计、相关系数 | 内置数据剖面引擎 |
 | 51 | `plantcv` | 农业人工智能 | `commercial-safe` | **已实现** | RGB 像素 ExG / 归一化 ExG 植被分割与植被覆盖率统计 | 内置 RGB 表型引擎 |
 | 52 | `prov-gigapath` | 计算病理学与数字病理学 | `commercial-safe` | **已实现** | 切片 tile 肿瘤占比、阳性率、tissue 加权汇总与 tile 清单 | 内置病理 tile 引擎 |
+| 53 | `biomni` | 领域科研智能体 | `commercial-safe` | **已实现** | 差异表达证据分诊：log2FC/p 值筛选、上调/下调候选基因排序与显著基因清单 | 内置生物医学分诊引擎 |
 
 ## 单个 Tier A 插件验收门禁
 
