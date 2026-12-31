@@ -1,22 +1,22 @@
 # 子领域代表性项目覆盖矩阵（2026-12-31）
 
 > 依据 `workbench/inventory/ai4s-projects.json` 704 项目录与 `workbench/packages/*/src/tier-a.js` 自动统计。
-> 当前 **62 个 Tier A 可执行项目**，覆盖 **全部 10 个一级学科**；按 `(discipline, subDiscipline)` 口径覆盖 39 / 105 个小领域。
+> 当前 **71 个 Tier A 可执行项目**，覆盖 **全部 10 个一级学科**；按 `(discipline, subDiscipline)` 口径覆盖 48 / 105 个小领域。
 
 ## 一级学科覆盖
 
 | Discipline | Tier A | Inventory | Coverage |
 | --- | ---: | ---: | ---: |
-| benchmarks-data | 4 | 20 | 20.0% |
+| benchmarks-data | 5 | 20 | 25.0% |
 | bioinformatics | 25 | 235 | 10.6% |
-| chemistry | 3 | 26 | 11.5% |
-| earth-climate | 2 | 42 | 4.8% |
-| general-science | 5 | 79 | 6.3% |
-| literature-knowledge | 3 | 46 | 6.5% |
+| chemistry | 4 | 26 | 15.4% |
+| earth-climate | 3 | 42 | 7.1% |
+| general-science | 8 | 79 | 10.1% |
+| literature-knowledge | 4 | 46 | 8.7% |
 | materials | 5 | 25 | 20.0% |
 | physics-astronomy | 2 | 23 | 8.7% |
 | scientific-agents | 3 | 113 | 2.7% |
-| sciml-compute | 10 | 95 | 10.5% |
+| sciml-compute | 12 | 95 | 12.6% |
 
 ## Batch 12（跨领域代表性项目）
 
@@ -32,7 +32,7 @@
 | bioinformatics / 农业人工智能 | `plantcv` | RGB 像素 ExG / 归一化 ExG 植被分割与覆盖率 |
 | scientific-agents / 领域科研智能体 | `biomni` | 差异表达表 log2FC / p 值筛选与候选基因排序 |
 
-## Batch 13（智能体、交互式研究与科学计算代表性项目）
+## Batch 13（智能体、交互式研究与科学计算代表）
 
 | 小领域 | 项目 | 已实现的确定性能力 |
 | --- | --- | --- |
@@ -46,19 +46,30 @@
 | literature-knowledge / 幻灯片和演示文稿生成 | `pptagent` | Markdown 大纲 → 幻灯片/要点提纲与结构预览 |
 | sciml-compute / 神经微分方程 | `torchdiffeq` | RK4 线性 ODE 求解、解析解误差与收敛报告 |
 
+## Batch 14（领域知识、基准与科研合成代表）
+
+| 小领域 | 项目 | 已实现的确定性能力 |
+| --- | --- | --- |
+| sciml-compute / 特定领域模型 | `biogpt` | 生物医学缩写—全称抽取、出现频次统计与 CSV 导出 |
+| general-science / 自动代码生成 | `paper2code` | 论文标题、代码块、表格、仓库链接与可复现蓝图提取 |
+| general-science / 研究工作台和插件 | `scientific-agent-skills` | 技能注册表审计：重复名、缺失描述、分类与标签过滤 |
+| sciml-compute / 科学机器学习框架 | `modelingtoolkit-jl` | Lotka-Volterra RK4 积分、守恒量 H 漂移监测 |
+| benchmarks-data / 物理学 | `particle-data-group` | 粒子四动量求和、不变量质量与 m² 误差 |
+| literature-knowledge / 知识图谱构建 | `itext2kg` | 文本实体共现图、节点/边与权重 |
+| general-science / 社会科学研究与模拟 | `edsl` | 问卷交叉表、加权、占比与边际分布 |
+| earth-climate / 地球物理学与地震学 | `seisbench` | P/S 震相拾取 MAE/RMSE/bias 与容差命中率（含 GPL 许可门禁） |
+| chemistry / 化学合成 | `aizynthfinder` | 逆合成反应网络 AND-OR 最低成本路线规划 |
+
 ## 下一批优先方向（尚未有 Tier A 代表的小领域，按目录规模）
 
-- `sciml-compute / 特定领域模型`（8 项）：`biogpt`、`bionemo-framework` 等
-- `general-science / 自动代码生成`（6 项）：`paper2code`、`celsus` 等
-- `general-science / 研究工作台和插件`（6 项）：`scientific-agent-skills`、`bioskills` 等
-- `sciml-compute / 科学机器学习框架`（6 项）：`flux-jl`、`modelingtoolkit-jl` 等
-- `benchmarks-data / 物理学`（5 项）：`particle-data-group`、`the-well` 等
-- `literature-knowledge / 知识图谱构建`（5 项）：`itext2kg`、`graphgen` 等
 - `scientific-agents / 商业化科研 Agent 平台`（5 项）
-- `general-science / 社会科学研究与模拟`（4 项）：`edsl`、`agentsociety` 等
-- `general-science / 文献管理插件`（4 项）：`better-bibtex-for-zotero` 等
+- `general-science / 文献管理插件`（4 项）：`better-bibtex-for-zotero`、`llm-for-zotero` 等
 - `general-science / 图表到代码和再现性`（4 项）：`chartcoder` 等
-- `chemistry / 化学合成`（3 项）：`aizynthfinder`、`synthemol` 等
-- `earth-climate / 地球物理学与地震学`（3 项）：`seisbench`、`phasenet` 等
+- `chemistry / 实验室自动化与机器人`（3 项）：`pylabrobot`、`baybe` 等
+- `chemistry / 化学 LLM`（3 项）：`chemmcp`、`llm4chemistry` 等
+- `scientific-agents / 学术评审与评估`（3 项）：`agentreview`、`llm-peer-review` 等
+- `scientific-agents / 端到端科研工作台`（3 项）：`internagents`、`deepscience` 等
+- `sciml-compute / 机械、航空航天和工业工程`（3 项）：`agentfem`、`alloy`、`noether`
+- `sciml-compute / 机器学习`（3 项）：`jax`、`pytorch`、`tensorflow`
 
 选择原则：每次按“尚未有 Tier A 的小领域 + 领域规模 + 实际可采用”的三元组挑选一个旗舰项目代表；重型模型以**规格描述 + 输出解析 + 可复现脚本**的 Tier A 路径实现，确保无 GPU 也能跑确定性单测。

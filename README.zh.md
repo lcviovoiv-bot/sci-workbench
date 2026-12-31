@@ -6,7 +6,7 @@
 
 ### 核心特性
 - **零命令行开箱启动**：macOS 双击 [`workbench/Start-SciWorkbench.command`](workbench/Start-SciWorkbench.command)，Windows 双击 [`workbench/Start-SciWorkbench.bat`](workbench/Start-SciWorkbench.bat)，或运行 `./workbench/scripts/start-workbench.sh`（默认隔离在 `~/.dsh-sci-workbench`，不污染桌面版 `~/.dsh`）。
-- **62 个 Tier A 真实可执行科研插件 + 659 个 AI4S 开源生态**：覆盖生信、结构生物、化学信息、材料计算、物理天文、气象、文献综述与统计分析，严格区分 `commercial-safe` 与 `academic-byod` 合规门禁，全链路输出 SHA-256 校验值。
+- **71 个 Tier A 真实可执行科研插件 + 659 个 AI4S 开源生态**：覆盖生信、结构生物、化学信息、材料计算、物理天文、气象、文献综述与统计分析，严格区分 `commercial-safe` 与 `academic-byod` 合规门禁，全链路输出 SHA-256 校验值。
 - **开箱科研工具集**：顶刊绘图（Nature / Science / Cell / ACS / IEEE 矢量 SVG + 可复现 Python）、1H NMR 核验、Kaplan-Meier 生存分析、气候 xarray 趋势分析、课题组毕业交接归档、首屏 4 大示例模板与算力防失控熔断。
 - **轻量 `.tgz` 秒装分发**：通过 `workbench/scripts/pack-plugins.mjs` 与 `sci-v*` Release，663 个插件全量仅 ~6.6 MB。
 

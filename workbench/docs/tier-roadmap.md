@@ -1,14 +1,14 @@
 # AI4S 插件分级路线图（Tier A / Tier B / Tier C）
 
-本文档将 `workbench/inventory/ai4s-projects.json` 中的 704 项 AI4S 项目按可交付能力分为三级，当前已完成 **62 个真实可执行科研工具（Tier A）** 的领域化引擎改造与端到端单测覆盖，全部 659 个开源插件均采用原项目命名（无 `ai4s-` 前缀）。
+本文档将 `workbench/inventory/ai4s-projects.json` 中的 704 项 AI4S 项目按可交付能力分为三级，当前已完成 **71 个真实可执行科研工具（Tier A）** 的领域化引擎改造与端到端单测覆盖，全部 659 个开源插件均采用原项目命名（无 `ai4s-` 前缀）。
 
 ## 分级定义
 
-- **Tier A（真实可执行，已完成 62 项）**：替换通用同构模板，提供领域专属参数 Schema、输入文件校验、真实本地 Python/CLI 或远程服务编排、结构化输出与合成数据端到端测试。
+- **Tier A（真实可执行，已完成 71 项）**：替换通用同构模板，提供领域专属参数 Schema、输入文件校验、真实本地 Python/CLI 或远程服务编排、结构化输出与合成数据端到端测试。
 - **Tier B（Catalog + BYOD 适配器，其余开源项目）**：保留目录索引、许可证与合规门禁、`plan` / `byod_fetch` / 受限命令与 SSRF 防护后的 `endpoint_url` 适配。
 - **Tier C（仅目录，45 项：24 闭源 + 21 仅论文方案）**：仅保留在 `inventory/` 清单中供检索与对比，不生成可安装插件包。
 
-## 已实现 Tier A 清单（62 项真实可执行）
+## 已实现 Tier A 清单（71 项真实可执行）
 
 所有 `packageSlug` 均与 `workbench/inventory/ai4s-projects.json` 一一对应：
 
@@ -76,6 +76,15 @@
 | 60 | `scholarcopilot` | 科学写作与协作 | `commercial-safe` | **已实现** | CSV→BibTeX 导出、重复键检测与字段完整性校验 | 内置文献导出引擎 |
 | 61 | `pptagent` | 幻灯片和演示文稿生成 | `commercial-safe` | **已实现** | Markdown 大纲→幻灯片标题与要点/结构 JSON 生成 | 内置大纲解析引擎 |
 | 62 | `torchdiffeq` | 神经微分方程 | `commercial-safe` | **已实现** | RK4 线性 ODE 求解、解析解误差与 torchdiffeq 脚本生成 | 内置数值求解引擎 + Python 脚本生成 |
+| 63 | `biogpt` | 特定领域模型 | `commercial-safe` | **已实现** | 生物医学缩写-全称抽取、出现频次统计与 CSV 导出 | 内置文本抽取引擎 |
+| 64 | `paper2code` | 自动代码生成 | `commercial-safe` | **已实现** | 论文标题/代码块/表格/仓库链接提取与可复现蓝图 | 内置论文蓝图抽取引擎 |
+| 65 | `scientific-agent-skills` | 研究工作台和插件 | `commercial-safe` | **已实现** | 技能注册表校验：重复名、缺失描述、分类与标签过滤 | 内置技能注册审计引擎 |
+| 66 | `modelingtoolkit-jl` | 科学机器学习框架 | `commercial-safe` | **已实现** | Lotka-Volterra RK4 积分、守恒量 H 漂移 | 内置 RK4 求解引擎 |
+| 67 | `particle-data-group` | 物理学 | `commercial-safe` | **已实现** | 粒子四动量矢量求和、不变量质量与 m² 误差 | 内置四动量代数引擎 |
+| 68 | `itext2kg` | 知识图谱构建 | `commercial-safe` | **已实现** | 文本实体句子共现图、节点/边与权重 | 内置共现图 |
+| 69 | `edsl` | 社会科学研究与模拟 | `commercial-safe` | **已实现** | 问卷交叉表、加权、占比与边际分布 | 内置调查统计引擎 |
+| 70 | `seisbench` | 地球物理学与地震学 | `academic-byod` | **已实现** | P/S 震相拾取 MAE/RMSE/bias 与容差命中率 | 内置拾取评估引擎 |
+| 71 | `aizynthfinder` | 化学合成 | `commercial-safe` | **已实现** | 逆合成反应网络 AND-OR 最低成本规划、可用反应路线 | 内置路线规划引擎 |
 
 ## 单个 Tier A 插件验收门禁
 
