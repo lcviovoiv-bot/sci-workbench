@@ -1,14 +1,14 @@
 # AI4S 插件分级路线图（Tier A / Tier B / Tier C）
 
-本文档将 `workbench/inventory/ai4s-projects.json` 中的 704 项 AI4S 项目按可交付能力分为三级，当前已完成 **71 个真实可执行科研工具（Tier A）** 的领域化引擎改造与端到端单测覆盖，全部 659 个开源插件均采用原项目命名（无 `ai4s-` 前缀）。
+本文档将 `workbench/inventory/ai4s-projects.json` 中的 704 项 AI4S 项目按可交付能力分为三级，当前已完成 **80 个真实可执行科研工具（Tier A）** 的领域化引擎改造与端到端单测覆盖，全部 659 个开源插件均采用原项目命名（无 `ai4s-` 前缀）。
 
 ## 分级定义
 
-- **Tier A（真实可执行，已完成 71 项）**：替换通用同构模板，提供领域专属参数 Schema、输入文件校验、真实本地 Python/CLI 或远程服务编排、结构化输出与合成数据端到端测试。
+- **Tier A（真实可执行，已完成 80 项）**：替换通用同构模板，提供领域专属参数 Schema、输入文件校验、真实本地 Python/CLI 或远程服务编排、结构化输出与合成数据端到端测试。
 - **Tier B（Catalog + BYOD 适配器，其余开源项目）**：保留目录索引、许可证与合规门禁、`plan` / `byod_fetch` / 受限命令与 SSRF 防护后的 `endpoint_url` 适配。
 - **Tier C（仅目录，45 项：24 闭源 + 21 仅论文方案）**：仅保留在 `inventory/` 清单中供检索与对比，不生成可安装插件包。
 
-## 已实现 Tier A 清单（71 项真实可执行）
+## 已实现 Tier A 清单（80 项真实可执行）
 
 所有 `packageSlug` 均与 `workbench/inventory/ai4s-projects.json` 一一对应：
 
@@ -85,6 +85,15 @@
 | 69 | `edsl` | 社会科学研究与模拟 | `commercial-safe` | **已实现** | 问卷交叉表、加权、占比与边际分布 | 内置调查统计引擎 |
 | 70 | `seisbench` | 地球物理学与地震学 | `academic-byod` | **已实现** | P/S 震相拾取 MAE/RMSE/bias 与容差命中率 | 内置拾取评估引擎 |
 | 71 | `aizynthfinder` | 化学合成 | `commercial-safe` | **已实现** | 逆合成反应网络 AND-OR 最低成本规划、可用反应路线 | 内置路线规划引擎 |
+| 72 | `better-bibtex-for-zotero` | 文献管理插件 | `commercial-safe` | **已实现** | 作者-年份-题名规范化引文键、冲突后缀与导出 CSV | 内置引文键引擎 |
+| 73 | `structeval` | 图表到代码和再现性 | `commercial-safe` | **已实现** | SVG 元素直方图、宽高比与文本 Dice 的结构一致性 0–100 评分 | 内置 SVG 结构评分引擎 |
+| 74 | `pylabrobot` | 实验室自动化与机器人 | `commercial-safe` | **已实现** | 命名孔位液体转移模拟、最小体积校验、体积守恒账本 | 内置移液协议引擎 |
+| 75 | `chemmcp` | 化学 LLM | `commercial-safe` | **已实现** | 化学式递归解析（嵌套括号/方括号）、原子计数与摩尔质量 | 内置化学式解析引擎 |
+| 76 | `agentreview` | 学术评审与评估 | `commercial-safe` | **已实现** | 按论文汇总审稿均分、标准差、阈值与重复审稿人检测 | 内置评审汇总引擎 |
+| 77 | `runcell-science` | 端到端科研工作台 | `commercial-safe` | **已实现** | 两次 artifact 清单 diff：新增/删除/修改/未变更与 SHA-256 对比 | 内置 artifact diff 引擎 |
+| 78 | `agentfem` | 机械、航空航天和工业工程 | `commercial-safe` | **已实现** | 1D 线性杆单元刚度矩阵组装、高斯消元与解析解误差校验 | 内置 FEM 求解引擎 |
+| 79 | `jax` | 机器学习 | `commercial-safe` | **已实现** | 线性回归梯度下降解析梯度校验、MSE 收敛记录与 JAX 脚本 | 内置梯度下降引擎 |
+| 80 | `baybe` | 实验室自动化与机器人 | `commercial-safe` | **已实现** | 可复现拉丁超立方实验设计、参数化边界与种子生成 | 内置空间填充设计引擎 |
 
 ## 单个 Tier A 插件验收门禁
 

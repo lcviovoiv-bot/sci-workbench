@@ -9,10 +9,10 @@
 - [`packages/sci-cost-guard/`](./packages/sci-cost-guard/) (`@sci-workbench/dsh-cost-guard`)：单轮推理步数、工具调用次数与会话 Token 熔断守卫、只读 `sci_budget_status` 查询工具，以及纯开源 BYOK 凭据安全落盘（`0600`）与 DSH 原生 `llm-pi-ai` Provider 自动同步。
 - [`packages/sci-plot/`](./packages/sci-plot/) (`@sci-workbench/dsh-sci-plot`)：内置 Nature / Science / Cell / ACS / IEEE 五套期刊样式，支持 `bar` / `scatter` / `line` / `box` / `volcano` / `heatmap`，输出矢量 `.svg`、可复现 `.py` 脚本与 `.provenance.json` SHA-256 溯源清单。
 
-## 659 个开源科研插件（全部采用原名，含 71 个 Tier A 真实可执行引擎）
+## 659 个开源科研插件（全部采用原名，含 80 个 Tier A 真实可执行引擎）
 
 - [`inventory/`](./inventory/)：全局科研工具总表（704 项：659 开源 / 24 闭源 / 21 仅论文方案）。
-- [`packages/<plugin>/`](./packages/)：659 个原名插件包（如 `biopython`、`scanpy`、`rdkit`、`openmm`、`lammps`、`pymatgen`、`mace`、`gnina`、`quantum-espresso`、`esm3`、`scipy`、`astropy` 等），其中 **71 个 Tier A 插件** 内置确定性解析/计算引擎或可复现 Python/CLI 编排并附带 SHA-256 溯源，详见 [分级路线图](./docs/tier-roadmap.md)。
+- [`packages/<plugin>/`](./packages/)：659 个原名插件包（如 `biopython`、`scanpy`、`rdkit`、`openmm`、`lammps`、`pymatgen`、`mace`、`gnina`、`quantum-espresso`、`esm3`、`scipy`、`astropy` 等），其中 **80 个 Tier A 插件** 内置确定性解析/计算引擎或可复现 Python/CLI 编排并附带 SHA-256 溯源，详见 [分级路线图](./docs/tier-roadmap.md)。
 - [`market/index.json`](./market/index.json)：符合 DSH `format: 1` 规范的科研插件市场索引（4 个核心包 + 659 个科研插件）；支持通过 [`scripts/pack-plugins.mjs`](./scripts/pack-plugins.mjs) 一键打包为轻量 `.tgz`（全量 663 包约 `6.57 MB`）。
 
 ## 快速启动
@@ -53,8 +53,8 @@ GitHub Actions 工作流见 [`../.github/workflows/sci-workbench-ci.yml`](../.gi
 
 ## 延伸文档
 
-- [Tier A/B/C 分级路线图（71 项已实现）](./docs/tier-roadmap.md)
-- [子领域代表性覆盖矩阵（10 个一级学科 / 71 个 Tier A）](./docs/tier-coverage.md)
+- [Tier A/B/C 分级路线图（80 项已实现）](./docs/tier-roadmap.md)
+- [子领域代表性覆盖矩阵（10 个一级学科 / 80 个 Tier A）](./docs/tier-coverage.md)
 - [开源插件贡献指南与一键脚手架](./docs/contributing-plugins.md)
 - [架构说明](./docs/architecture.md)
 - [部署与环境变量](./docs/deployment.md)
