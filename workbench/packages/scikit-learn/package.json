@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-scikit-learn",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | Tier B Catalog+BYOD | BSD-3-Clause] Scikit-learn (SciML & Scientific Computing - 科学计算).",
+  "description": "[Commercial-Safe | Tier A Executable | BSD-3-Clause] Scikit-learn (SciML & Scientific Computing - 科学计算).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",
