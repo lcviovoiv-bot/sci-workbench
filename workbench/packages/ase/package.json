@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-ase",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | Tier B Catalog+BYOD | LGPL-2.1] ASE (Chemistry & Cheminformatics - 专业框架).",
+  "description": "[Commercial-Safe | Tier A Executable | LGPL-2.1] ASE (Chemistry & Cheminformatics - 专业框架).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

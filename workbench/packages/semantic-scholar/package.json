@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-semantic-scholar",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | Tier B Catalog+BYOD | ODC-By-1.0] Semantic Scholar (General Science & Workbench - 文献与知识管理).",
+  "description": "[Commercial-Safe | Tier A Executable | ODC-By-1.0] Semantic Scholar (General Science & Workbench - 文献与知识管理).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

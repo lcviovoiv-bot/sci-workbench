@@ -43,7 +43,7 @@ export const PROJECT_METADATA = Object.freeze({
     "julia",
     "nextflow",
     "snakemake",
-    "ai4s-skills"
+    "skills"
   ]
 })
 

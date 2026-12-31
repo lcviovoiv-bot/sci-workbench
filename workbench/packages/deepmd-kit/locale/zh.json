@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "DeepMD-kit",
-    "description": "[商用安全集成 | Tier B 目录+BYOD | LGPL-3.0] 用于多体势能表示和分子动力学的深度学习包，通过与 LAMMPS、GROMACS、AMBER、OpenMM 和 i-PI 的 GPU 加速模型接口实现深度势框架"
+    "description": "[商用安全集成 | Tier A 真实可执行 | LGPL-3.0] 用于多体势能表示和分子动力学的深度学习包，通过与 LAMMPS、GROMACS、AMBER、OpenMM 和 i-PI 的 GPU 加速模型接口实现深度势框架"
   }
 }

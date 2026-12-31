@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "LAMMPS",
-    "description": "[学术自备与许可核验 | Tier B 目录+BYOD | GPL-2.0] 大规模原子/分子并行模拟器（GPL-2.0），支持与 MACE、DeepMD-kit、NequIP 等 AI 势函数无缝耦合。"
+    "description": "[学术自备与许可核验 | Tier A 真实可执行 | GPL-2.0] 大规模原子/分子并行模拟器（GPL-2.0），支持与 MACE、DeepMD-kit、NequIP 等 AI 势函数无缝耦合。"
   }
 }

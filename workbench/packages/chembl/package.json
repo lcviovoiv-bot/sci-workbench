@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-chembl",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Tier B Catalog+BYOD | CC-BY-SA-3.0] ChEMBL (Benchmarks & Open Datasets - 生物学与医学).",
+  "description": "[Academic BYOD | Tier A Executable | CC-BY-SA-3.0] ChEMBL (Benchmarks & Open Datasets - 生物学与医学).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

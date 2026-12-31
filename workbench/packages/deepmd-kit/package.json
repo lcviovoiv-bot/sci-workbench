@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-deepmd-kit",
   "version": "0.1.0",
-  "description": "[Commercial-Safe | Tier B Catalog+BYOD | LGPL-3.0] DeepMD-kit (Chemistry & Cheminformatics - 材料发现).",
+  "description": "[Commercial-Safe | Tier A Executable | LGPL-3.0] DeepMD-kit (Chemistry & Cheminformatics - 材料发现).",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

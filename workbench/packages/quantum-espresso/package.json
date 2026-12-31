@@ -1,7 +1,7 @@
 {
   "name": "@sci-workbench/dsh-quantum-espresso",
   "version": "0.1.0",
-  "description": "[Academic BYOD | Tier B Catalog+BYOD | GPL-2.0] Open-source integrated suite of computer codes for electronic-structure calculations and materials modeling at nanoscale.",
+  "description": "[Academic BYOD | Tier A Executable | GPL-2.0] Open-source integrated suite of computer codes for electronic-structure calculations and materials modeling at nanoscale.",
   "license": "MIT",
   "type": "module",
   "main": "./index.js",

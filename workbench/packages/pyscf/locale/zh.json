@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "PySCF",
-    "description": "[商用安全集成 | Tier B 目录+BYOD | Apache-2.0] 开源 Python 量子化学计算框架，支持 HF、DFT、CCSD(T)、CASSCF 与周期性体系，广泛用于 ML 量子化学数据生成与 AI4S 工作流。"
+    "description": "[商用安全集成 | Tier A 真实可执行 | Apache-2.0] 开源 Python 量子化学计算框架，支持 HF、DFT、CCSD(T)、CASSCF 与周期性体系，广泛用于 ML 量子化学数据生成与 AI4S 工作流。"
   }
 }
